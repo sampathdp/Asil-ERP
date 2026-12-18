@@ -1,0 +1,18 @@
+# Secrets: real environment files are never committed (templates are).
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local tool caches
+/graft/
+
+# Backups must never land in the repository
+*.sql.gz
+*.tar.gz

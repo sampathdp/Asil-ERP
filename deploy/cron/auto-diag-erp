@@ -1,0 +1,9 @@
+# Auto Diag ERP - Laravel scheduler (prunes idempotency keys, expired tokens,
+# password resets, failed jobs). Install to /etc/cron.d/auto-diag-erp.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+* * * * * autodiag cd /srv/auto-diag-erp/current/backend && php artisan schedule:run >> /dev/null 2>&1
+
+# Nightly database backup at 01:30 (server time). See scripts/backup-database.sh.
+30 1 * * * autodiag /srv/auto-diag-erp/current/scripts/backup-database.sh >> /var/log/auto-diag-erp/backup.log 2>&1

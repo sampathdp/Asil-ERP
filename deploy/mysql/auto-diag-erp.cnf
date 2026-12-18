@@ -1,0 +1,20 @@
+# Auto Diag ERP - MySQL 8.4 LTS server settings (merge into my.cnf / conf.d).
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_0900_ai_ci
+default-time-zone = '+00:00'
+sql_mode = STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY
+transaction_isolation = REPEATABLE-READ
+innodb_flush_log_at_trx_commit = 1
+sync_binlog = 1
+
+# Binary log for point-in-time recovery (keep 7 days).
+log_bin = mysql-bin
+binlog_expire_logs_seconds = 604800
+
+# Listen only locally unless the database is on its own host behind a firewall.
+bind-address = 127.0.0.1
+
+# Size for the host: roughly 50-70% of RAM on a dedicated database server.
+innodb_buffer_pool_size = 1G
+max_connections = 200
