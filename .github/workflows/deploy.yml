@@ -11,7 +11,8 @@ name: Deploy to Production
 #   /asil-erp/frontend        start.js + app/ (.next/standalone) + tmp/restart.txt
 #   /public_html/backend      Laravel public/ (index.php, ops.php, .htaccess)
 #
-# Secrets:   FTP_HOST, FTP_USERNAME, FTP_PASSWORD, OPS_TOKEN (same value as OPS_TOKEN in the server .env)
+# Secrets:   FTP_HOST, FTP_USERNAME, FTP_PASSWORD, OPS_TOKEN (same value as OPS_TOKEN in the server .env,
+#            >= 40 chars: openssl rand -hex 32), FIRST_ADMIN_PASSWORD (first install only)
 # Variables: SITE_URL (e.g. https://erp.example.lk), optional REMOTE_WEB_DIR, REMOTE_APP_DIR
 #
 # Prerequisites in the repo (steps skip themselves when missing):
@@ -27,14 +28,21 @@ on:
         description: "First install: run ALL migrations and the production seeders"
         type: boolean
         default: false
-      admin_username:
-        description: "First install: also create this super administrator (generated password is printed once in the log)"
+      admin_email:
+        description: "First install: also create this super administrator (password = secret FIRST_ADMIN_PASSWORD)"
         type: string
         default: ""
+      admin_name:
+        description: "First install: full name of that administrator"
+        type: string
+        default: "Super Admin"
       full_upload:
         description: "Re-upload every file (use if files on the server were changed or removed by hand)"
         type: boolean
         default: false
+
+permissions:
+  contents: read
 
 # Never run two deploys against the same FTP account at once.
 concurrency:
@@ -46,6 +54,9 @@ env:
   REMOTE_WEB_DIR: ${{ vars.REMOTE_WEB_DIR || '/public_html' }}
   REMOTE_APP_DIR: ${{ vars.REMOTE_APP_DIR || '/asil-erp' }}
   BACKEND_PATH: backend
+  # FTPS is mandatory. Certificate checking is on; set repo variable FTP_VERIFY_CERT=no ONLY if the
+  # host's certificate does not match FTP_HOST (shared hosting often does not).
+  FTP_VERIFY_CERT: ${{ vars.FTP_VERIFY_CERT || 'yes' }}
   FULL_UPLOAD: ${{ inputs.full_upload || false }}
 
 jobs:
@@ -114,24 +125,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: frontend/pnpm-lock.yaml
 
       - name: Install dependencies
         working-directory: frontend
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
         working-directory: frontend
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Type check
         working-directory: frontend
-        run: npm run typecheck
+        run: pnpm run typecheck
 
   deploy-backend:
     name: Build & Deploy Backend (Laravel)
@@ -208,10 +224,12 @@ jobs:
 
       - name: Configure lftp
         run: |
-          cat > ~/.lftprc <<'EOF2'
+          cat > ~/.lftprc <<EOF2
           set ftp:ssl-allow yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-list yes
           set ftp:ssl-protect-data yes
-          set ssl:verify-certificate no
+          set ssl:verify-certificate ${FTP_VERIFY_CERT}
           set net:max-retries 5
           set net:reconnect-interval-base 5
           set net:reconnect-interval-multiplier 1
@@ -246,7 +264,7 @@ jobs:
           sleep 3
           ops="$SITE_URL/$BACKEND_PATH/ops.php"
           for action in fix-storage reset; do
-            out=$(curl -sS -w $'\n%{http_code}' -H "X-Ops-Token: $OPS_TOKEN" "$ops?action=$action")
+            out=$(curl -sS --proto '=https' --tlsv1.2 -w $'\n%{http_code}' -X POST -H "X-Ops-Token: $OPS_TOKEN" "$ops?action=$action")
             echo "$out" | sed '$d'
             code=$(echo "$out" | tail -n1)
             if [ "$code" != "200" ]; then
@@ -276,15 +294,19 @@ jobs:
             echo "__EOF__"
           } >> "$GITHUB_OUTPUT"
 
+      # The admin password comes from the FIRST_ADMIN_PASSWORD secret (masked in logs) and the
+      # account must change it at first login. create-admin refuses to run if any user exists.
       - name: First install - migrate all, seed, create admin
         if: steps.ops.outputs.present == 'true' && github.event_name == 'workflow_dispatch' && inputs.first_install
         env:
           OPS_TOKEN: ${{ secrets.OPS_TOKEN }}
-          ADMIN_USERNAME: ${{ inputs.admin_username }}
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+          ADMIN_NAME: ${{ inputs.admin_name }}
+          ADMIN_PASSWORD: ${{ secrets.FIRST_ADMIN_PASSWORD }}
         run: |
           ops="$SITE_URL/$BACKEND_PATH/ops.php"
           call() {
-            out=$(curl -sS -w $'\n%{http_code}' -X POST -H "X-Ops-Token: $OPS_TOKEN" "$@")
+            out=$(curl -sS --proto '=https' --tlsv1.2 -w $'\n%{http_code}' -X POST -H "X-Ops-Token: $OPS_TOKEN" "$@")
             code=$(echo "$out" | tail -n1); json=$(echo "$out" | sed '$d')
             echo "$json"
             if [ "$code" != "200" ] || echo "$json" | jq -e 'has("error")' >/dev/null 2>&1; then
@@ -293,9 +315,10 @@ jobs:
           }
           call "$ops?action=migrate-all"
           call "$ops?action=seed"
-          if [ -n "$ADMIN_USERNAME" ]; then
-            echo "::warning::The generated admin password appears below. Sign in, change it, then delete this workflow run's logs."
-            call --data-urlencode "username=$ADMIN_USERNAME" "$ops?action=create-admin"
+          if [ -n "$ADMIN_EMAIL" ]; then
+            [ -n "$ADMIN_PASSWORD" ] || { echo "::error::Set the secret FIRST_ADMIN_PASSWORD"; exit 1; }
+            call --data-urlencode "email=$ADMIN_EMAIL" --data-urlencode "name=$ADMIN_NAME" \
+                 --data-urlencode "password=$ADMIN_PASSWORD" "$ops?action=create-admin"
           fi
 
       # Never fails the deploy: a migration error is surfaced as a warning and applied by hand.
@@ -308,7 +331,7 @@ jobs:
         run: |
           paths=$(printf '%s' "$NEW_MIGRATIONS" | paste -sd, -)
           echo "Applying migrations: $paths"
-          out=$(curl -sS -w $'\n%{http_code}' -X POST -H "X-Ops-Token: $OPS_TOKEN" \
+          out=$(curl -sS --proto '=https' --tlsv1.2 -w $'\n%{http_code}' -X POST -H "X-Ops-Token: $OPS_TOKEN" \
             --data-urlencode "paths=$paths" \
             "$SITE_URL/$BACKEND_PATH/ops.php?action=migrate")
           code=$(printf '%s' "$out" | tail -n1)
@@ -326,7 +349,7 @@ jobs:
 
       - name: Health check
         run: |
-          code=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE_URL/$BACKEND_PATH/up")
+          code=$(curl -sS --proto '=https' --tlsv1.2 -o /dev/null -w '%{http_code}' "$SITE_URL/$BACKEND_PATH/up")
           echo "GET /$BACKEND_PATH/up -> $code"
           [ "$code" = "200" ] || { echo "::error::Laravel health check failed"; exit 1; }
 
@@ -339,21 +362,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: frontend/pnpm-lock.yaml
 
       - name: Install dependencies
         working-directory: frontend
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Audit frontend dependencies (high and above)
         working-directory: frontend
         continue-on-error: true
-        run: npm audit --audit-level=high
+        run: pnpm audit --audit-level high
 
       # NEXT_PUBLIC_API_URL feeds the CSP connect-src in next.config.ts at build time.
       # API_BASE_URL (server-side calls) is read at runtime from the cPanel app environment.
@@ -361,7 +389,7 @@ jobs:
         working-directory: frontend
         env:
           NEXT_PUBLIC_API_URL: ${{ vars.SITE_URL }}/backend
-        run: npm run build
+        run: pnpm run build
 
       # cPanel's Node.js selector reserves node_modules in the app root for its own symlink,
       # so the standalone bundle goes into app/ and start.js loads it.
@@ -381,10 +409,12 @@ jobs:
 
       - name: Configure lftp
         run: |
-          cat > ~/.lftprc <<'EOF2'
+          cat > ~/.lftprc <<EOF2
           set ftp:ssl-allow yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-list yes
           set ftp:ssl-protect-data yes
-          set ssl:verify-certificate no
+          set ssl:verify-certificate ${FTP_VERIFY_CERT}
           set net:max-retries 5
           set net:reconnect-interval-base 5
           set net:reconnect-interval-multiplier 1
@@ -412,6 +442,6 @@ jobs:
       - name: Smoke test
         run: |
           sleep 10
-          code=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE_URL/login")
+          code=$(curl -sS --proto '=https' --tlsv1.2 -o /dev/null -w '%{http_code}' "$SITE_URL/login")
           echo "GET /login -> $code"
           [ "$code" = "200" ] || { echo "::error::frontend did not answer 200 on /login"; exit 1; }

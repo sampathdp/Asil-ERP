@@ -22,6 +22,8 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle (.next/standalone) for the cPanel FTP deploy.
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   // Session guard is client-side (AppShell), so pages can't be validated for
