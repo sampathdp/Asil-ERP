@@ -132,7 +132,7 @@ class OpeningStockPostingTest extends TestCase
             ->assertStatus(422)->assertJsonPath('code', 'INVALID_STATE_TRANSITION');
 
         // A future as-of date is refused.
-        $future = $this->submittedBatch($warehouse, [[$noCost, '1', '5']], now()->addDays(3)->toDateString());
+        $future = $this->submittedBatch($warehouse, [[$noCost, '1', '5']], \Illuminate\Support\Carbon::now('Asia/Colombo')->addDays(3)->toDateString());
         $this->postJson("/api/v1/opening-stock-batches/{$future->ulid}/post")
             ->assertStatus(422)->assertJsonPath('code', 'TRANSACTION_DATE_IN_FUTURE');
     }
@@ -227,7 +227,7 @@ class OpeningStockPostingTest extends TestCase
         $creator = $this->inventoryUser([INV::ADJUSTMENTS_CREATE]);
         $approver = $this->inventoryUser([INV::ADJUSTMENTS_APPROVE]);
         $actions = app(ManageStockAdjustments::class);
-        $adjustment = $actions->create($creator, $warehouse, now()->toDateString(), AdjustmentReason::Damaged, null);
+        $adjustment = $actions->create($creator, $warehouse, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), AdjustmentReason::Damaged, null);
         $actions->addLine($adjustment, ['product_id' => $product->ulid, 'direction' => 'decrease', 'quantity' => $quantity]);
         $actions->submit($creator, $adjustment);
         $actions->approve($approver, $adjustment);

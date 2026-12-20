@@ -27,6 +27,12 @@ require app_path('Modules/Products/Http/routes.php');
 require app_path('Modules/Pricing/Http/routes.php');
 require app_path('Modules/Warehouses/Http/routes.php');
 require app_path('Modules/Inventory/Http/routes.php');
+require app_path('Modules/Suppliers/Http/routes.php');
+require app_path('Modules/Purchasing/Http/routes.php');
+require app_path('Modules/Imports/Http/routes.php');
+require app_path('Modules/Sales/Http/routes.php');
+require app_path('Modules/CustomerReturns/Http/routes.php');
+require app_path('Modules/AccountsReceivable/Http/routes.php');
 
 Route::middleware('authenticated')->group(function (): void {
     Route::get('dashboard/summary', [DashboardController::class, 'summary'])

@@ -14,6 +14,8 @@ enum FileCategory: string
     case BusinessRegistration = 'business_registration';
     case PaymentSlip = 'payment_slip';
     case FinancialDocument = 'financial_document';
+    case SupplierDocument = 'supplier_document';
+    case ImportDocument = 'import_document';
 
     public function isSensitive(): bool
     {
@@ -28,6 +30,8 @@ enum FileCategory: string
             self::BusinessRegistration => 'Business registration (BR)',
             self::PaymentSlip => 'Payment slip',
             self::FinancialDocument => 'Financial document',
+            self::SupplierDocument => 'Supplier document',
+            self::ImportDocument => 'Import document',
         };
     }
 }

@@ -14,6 +14,10 @@ enum PostingType: string
     case TransferReceipt = 'transfer_receipt';
     case TransferLoss = 'transfer_loss';
     case Reversal = 'reversal';
+    case PurchaseReceipt = 'purchase_receipt';
+    case LandedCostAdjustment = 'landed_cost_adjustment';
+    case SalesDispatch = 'sales_dispatch';
+    case CustomerReturn = 'customer_return';
 
     public function label(): string
     {
@@ -24,6 +28,10 @@ enum PostingType: string
             self::TransferReceipt => 'Transfer receipt',
             self::TransferLoss => 'Transfer shortage',
             self::Reversal => 'Reversal',
+            self::PurchaseReceipt => 'Purchase receipt',
+            self::LandedCostAdjustment => 'Landed cost adjustment',
+            self::SalesDispatch => 'Sales dispatch',
+            self::CustomerReturn => 'Customer return',
         };
     }
 }

@@ -4,6 +4,7 @@ namespace App\Modules\Inventory\Services;
 
 use App\Modules\Inventory\Data\MovementInstruction;
 use App\Modules\Inventory\Data\PostingInstruction;
+use App\Modules\Inventory\Enums\MovementType;
 use App\Modules\Inventory\Models\ProductCostPool;
 use App\Modules\Inventory\Models\StockBalance;
 use App\Modules\Inventory\Models\StockMovement;
@@ -99,6 +100,11 @@ final class StockLedger
             /** @var Warehouse $warehouse */
             $warehouse = $warehouses->get($line->warehouseId);
             $pool = $pools[$line->productId];
+            if ($line->type->isValueOnly()) {
+                $this->postValueOnly($posting, $instruction, $line, $product, $warehouse, $pool, $currency, $now, $transactionDate);
+
+                continue;
+            }
             $balance = $line->type->affectsBalance() ? $balances[$this->balanceKey($line)] : null;
 
             $poolQuantity = BigDecimal::of($pool->quantity);
@@ -226,6 +232,14 @@ final class StockLedger
                 throw new LogicException('A stock movement refers to a location of another warehouse.');
             }
 
+            if ($line->type->isValueOnly()) {
+                if (! $line->quantity->isZero() || $line->totalValue === null || ! $line->totalValue->isPositive()) {
+                    throw new LogicException('A value-only movement carries a positive total value and no quantity.');
+                }
+
+                continue;
+            }
+
             $quantity = $line->quantity;
             if (! $quantity->isPositive() || $quantity->strippedOfTrailingZeros()->getScale() > CostCalculator::SCALE) {
                 throw new BusinessRuleViolation('Quantities must be greater than zero with at most 4 decimals.', 'QUANTITY_INVALID', [
@@ -254,6 +268,69 @@ final class StockLedger
                 }
             }
         }
+    }
+
+    /**
+     * Value-only movement (ADR-048): changes the product's cost pool value
+     * and nothing else. No quantity, no warehouse balance. Adding value needs
+     * stock in the pool to carry it; removing value never exceeds the pool.
+     */
+    private function postValueOnly(
+        StockPosting $posting,
+        PostingInstruction $instruction,
+        MovementInstruction $line,
+        Product $product,
+        Warehouse $warehouse,
+        ProductCostPool $pool,
+        string $currency,
+        Carbon $now,
+        Carbon $transactionDate,
+    ): void {
+        $poolQuantity = BigDecimal::of($pool->quantity);
+        $poolValue = BigDecimal::of($pool->total_value);
+        $value = ($line->totalValue ?? throw new LogicException('Missing value.'))->toScale(CostCalculator::SCALE);
+
+        if ($line->type === MovementType::LandedCostIn) {
+            if (! $poolQuantity->isPositive()) {
+                throw new BusinessRuleViolation("{$product->part_number} has no stock to carry the landed cost.", 'NO_STOCK_TO_ABSORB', [
+                    "{$line->field}.product_id" => ['There is no stock of this product.'],
+                ]);
+            }
+            $poolValue = $poolValue->plus($value);
+        } else {
+            if ($value->isGreaterThan($poolValue)) {
+                throw new BusinessRuleViolation("The cost pool of {$product->part_number} holds less value than the adjustment removes.", 'POOL_VALUE_TOO_LOW');
+            }
+            $poolValue = $poolValue->minus($value);
+        }
+
+        $movement = new StockMovement;
+        $movement->organization_id = $instruction->organizationId;
+        $movement->branch_id = $warehouse->branch_id;
+        $movement->stock_posting_id = $posting->id;
+        $movement->product_id = $product->id;
+        $movement->warehouse_id = $warehouse->id;
+        $movement->warehouse_location_id = null;
+        $movement->unit_of_measure_id = $product->unit_of_measure_id;
+        $movement->movement_type = $line->type;
+        $movement->quantity_in = '0.0000';
+        $movement->quantity_out = '0.0000';
+        $movement->unit_cost = '0.0000';
+        $movement->total_value = $this->store($value);
+        $movement->currency_code = $currency;
+        $movement->balance_quantity_after = null;
+        $movement->pool_quantity_after = $this->store($poolQuantity);
+        $movement->pool_value_after = $this->store($poolValue);
+        $movement->reverses_movement_id = $line->reversesMovementId;
+        $movement->source_line_ulid = $line->sourceLineUlid;
+        $movement->reference_number = $instruction->referenceNumber;
+        $movement->transaction_date = $transactionDate;
+        $movement->posted_by = $instruction->postedBy;
+        $movement->posted_at = $now;
+        $movement->save();
+
+        $pool->total_value = $this->store($poolValue);
+        $pool->last_movement_id = $movement->id;
     }
 
     private function value(MovementInstruction $line, Product $product, BigDecimal $poolQuantity, BigDecimal $poolValue): BigDecimal

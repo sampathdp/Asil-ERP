@@ -13,6 +13,9 @@ enum OrganizationSettingKey: string
     case AllowNegativeStock = 'inventory.allow_negative_stock';
     case QuotationValidityDays = 'sales.quotation_validity_days';
     case DefaultCreditDays = 'finance.default_credit_days';
+    case PurchasePriceToleranceBps = 'purchasing.price_tolerance_bps';
+    case PurchaseQuantityToleranceBps = 'purchasing.quantity_tolerance_bps';
+    case PurchaseOverReceiptBps = 'purchasing.over_receipt_bps';
 
     public function label(): string
     {
@@ -20,6 +23,9 @@ enum OrganizationSettingKey: string
             self::AllowNegativeStock => 'Allow stock to go below zero',
             self::QuotationValidityDays => 'Quotation validity (days)',
             self::DefaultCreditDays => 'Default customer credit period (days)',
+            self::PurchasePriceToleranceBps => 'Invoice price tolerance (basis points, 100 = 1%)',
+            self::PurchaseQuantityToleranceBps => 'Invoice quantity tolerance (basis points, 100 = 1%)',
+            self::PurchaseOverReceiptBps => 'Over-receipt allowance on purchase orders (basis points, 100 = 1%)',
         };
     }
 
@@ -30,7 +36,8 @@ enum OrganizationSettingKey: string
     {
         return match ($this) {
             self::AllowNegativeStock => 'boolean',
-            self::QuotationValidityDays, self::DefaultCreditDays => 'integer',
+            self::QuotationValidityDays, self::DefaultCreditDays,
+            self::PurchasePriceToleranceBps, self::PurchaseQuantityToleranceBps, self::PurchaseOverReceiptBps => 'integer',
         };
     }
 
@@ -40,6 +47,7 @@ enum OrganizationSettingKey: string
             self::AllowNegativeStock => false,
             self::QuotationValidityDays => 14,
             self::DefaultCreditDays => 30,
+            self::PurchasePriceToleranceBps, self::PurchaseQuantityToleranceBps, self::PurchaseOverReceiptBps => 0,
         };
     }
 
@@ -52,6 +60,7 @@ enum OrganizationSettingKey: string
             self::AllowNegativeStock => ['boolean'],
             self::QuotationValidityDays => ['integer', 'min:1', 'max:365'],
             self::DefaultCreditDays => ['integer', 'min:0', 'max:365'],
+            self::PurchasePriceToleranceBps, self::PurchaseQuantityToleranceBps, self::PurchaseOverReceiptBps => ['integer', 'min:0', 'max:10000'],
         };
     }
 }

@@ -186,9 +186,22 @@ State changes with business meaning are explicit endpoints, not a writable `stat
 | POST | `/stock-transfers/{id}/close-short` (idempotent, needs `reason`) | `stock_transfers.approve` (either side) |
 | GET | `/inventory-reports/current-stock`, `/warehouse-stock`, `/location-stock`, `/movements`, `/adjustments`, `/opening-stock`, `/transfers` | `inventory.view_reports` |
 | GET | `/inventory-reports/valuation` | `inventory.view_reports` + `inventory.view_costs` |
+| GET | `/suppliers`, `/suppliers/{id}`, `/suppliers/{id}/history`, `/suppliers/{id}/approval-history` | `suppliers.view` (history hides event groups the caller cannot see) |
+| POST / PUT | `/suppliers` (idempotent), `/suppliers/{id}` | `suppliers.create` / `suppliers.update` (`suppliers.update_approved` once approved) |
+| POST | `/suppliers/{id}/submit`, `/{id}/resubmit` | `suppliers.submit` |
+| POST | `/suppliers/{id}/approve`, `/{id}/reject` (needs `reason`) | `suppliers.approve` / `suppliers.reject` |
+| POST | `/suppliers/{id}/activate`, `/{id}/deactivate` (needs `reason`) | `suppliers.change_status` |
+| GET / POST / PUT | `/suppliers/{id}/contacts` (POST idempotent), `/{contact}`; POST `/{contact}/primary`, `/activate`, `/deactivate` | `suppliers.view_contacts` / `manage_contacts` |
+| GET / POST | `/suppliers/{id}/documents` (POST idempotent); POST `/{doc}/remove` (needs `reason`); GET `/{doc}/download` | `suppliers.view_documents` / `manage_documents` |
+| GET / PUT | `/suppliers/{id}/terms` (PUT idempotent, new version), `/terms/history` | `suppliers.view_terms` / `manage_terms` |
+| GET / POST / PUT | `/suppliers/{id}/bank-accounts` (POST idempotent), `/{bank}`; POST `/{bank}/default`, `/activate`, `/deactivate` | `suppliers.view_bank_details` / `manage_bank_details` |
+| GET / PUT | `/suppliers/{id}/account` (notes only) | `suppliers.view_accounts` / `manage_accounts` |
+| GET | `/suppliers/{id}/account/balance`, `/account/statement` | `suppliers.view_balances` |
+| GET | `/suppliers/{id}/account/transactions` | `suppliers.view_transactions` |
+| GET | `/suppliers/summary`, `/suppliers/reports/summary`, `/status`, `/type-country`, `/listing` | `suppliers.view_reports` (same filters as the list; counts only) |
 | GET | `/health/live`, `/health/ready` | public |
 
-Records of another organisation return `404` in the Stage 1 and Stage 2.1 modules (policies use `denyAsNotFound`), so ids cannot be probed. Inventory records outside a branch-bound user's warehouses also return `404`. Without `inventory.view_costs`, every cost and value field in inventory responses is `null`. Inventory reports add `meta.totals` (computed over all matching rows, not only the current page) next to `meta.pagination`.
+Records of another organisation return `404` in the Stage 1 and Stage 2.1 modules (policies use `denyAsNotFound`), so ids cannot be probed. Inventory records outside a branch-bound user's warehouses also return `404`. Without `inventory.view_costs`, every cost and value field in inventory responses is `null`. Supplier sub-resources need `suppliers.view` as well as their own permission. Balances are `available: false` with null amounts until purchasing can post; clients must show "not available", not zero. Inventory reports add `meta.totals` (computed over all matching rows, not only the current page) next to `meta.pagination`.
 
 ## Changing the contract
 
@@ -196,3 +209,23 @@ Records of another organisation return `404` in the Stage 1 and Stage 2.1 module
 2. `php artisan scramble:export --path=../docs/api/openapi.json`
 3. `cd frontend && pnpm gen:api` and fix TypeScript errors.
 4. Commit the regenerated `openapi.json` and `schema.ts` with the change.
+
+## Purchasing endpoints (Stage 2.3)
+
+Under `/api/v1/purchasing`: `purchase-orders`, `goods-received-notes`, `supplier-invoices`, `supplier-payments`, `supplier-credit-notes` and `reports/*`. Workflow steps are `POST .../{id}/{action}`; business-rule failures return 409/422 with a stable `code` (e.g. `DUPLICATE_SUPPLIER_INVOICE`, `FX_NOT_SUPPORTED`). Money is `{ amount, currency }`, or `null` when the caller lacks `purchasing.view_prices`. Exporting the OpenAPI document for this module needs `php -d memory_limit=-1`.
+
+## Imports (Stage 2.4)
+
+Endpoints live under `/api/v1/imports` and follow the standard envelope. Error codes: `SELF_APPROVAL` (403), `SHIPMENT_LOCKED`, `DUPLICATE_ITEM`, `QUANTITY_EXCEEDS_ORDER`, `QUANTITIES_OUTSTANDING`, `GRN_ALREADY_LINKED`, `COST_LOCKED`, `ALLOCATION_BASIS_MISSING`, `MANUAL_ALLOCATION_MISMATCH`, `SHIPMENT_NOT_RECEIVED`, `LANDED_COST_ALREADY_POSTED`, `NO_STOCK_TO_ABSORB`, `POOL_VALUE_TOO_LOW`. Monetary fields are decimal strings; users without the financial permission receive `null` for prices and values. Report endpoint: `GET /imports/reports/{report}` with `filter[date_from]`, `filter[date_to]`, `page`, `per_page`.
+
+## Sales endpoints (Stage 2.6)
+
+`/api/v1/sales/{quotations,orders,picks,dispatches,invoices}` with workflow actions as `POST .../{id}/{action}`, `GET .../{id}/approvals` for history, lookups `customers` and `availability`, and `reports/*`. Business-rule failures return `{success:false, message, code, errors}` with 422, 409 for conflicts (`OVER_RETURN`, `OVER_CREDIT`) and 403 for self-approval.
+
+## Customer return endpoints (Stage 2.7)
+
+`/api/v1/customer-returns` (returns), `/customer-returns/credit-notes`, `/customer-returns/reasons`, `/customer-returns/invoices`, `/customer-returns/eligible-lines`, `/customer-returns/reports/*`. Static paths are declared before `{customer_return}`.
+
+## Accounts receivable endpoints (Stage 2.8)
+
+`/api/v1/accounts-receivable/{dashboard,customers,payments,bank-transfers,collections,cheques,credit-notes,credit-postings,adjustments,discrepancies,reports/*}` and `invoices/{id}/{post,reverse}`. Money-moving posts (`payments`, `verify`, `allocations`, `cheques/{id}/clear`, postings) require an `Idempotency-Key`. Reports return rows and totals as decimal strings.

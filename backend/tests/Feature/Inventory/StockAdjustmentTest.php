@@ -39,7 +39,7 @@ class StockAdjustmentTest extends TestCase
         $this->actingAs($preparer);
         $created = $this->withHeader('Idempotency-Key', $this->key())->postJson('/api/v1/stock-adjustments', [
             'warehouse_id' => $main->ulid,
-            'transaction_date' => now()->toDateString(),
+            'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(),
             'reason' => 'count_variance',
             'notes' => 'Cycle count',
         ])->assertCreated()->assertJsonPath('data.status', 'draft');
@@ -139,14 +139,14 @@ class StockAdjustmentTest extends TestCase
         $pieces = $this->makeProduct('PCS-1');
         $this->actingAs($this->inventoryUser(self::PREPARE));
 
-        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => now()->toDateString(), 'reason' => 'other'])
+        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), 'reason' => 'other'])
             ->assertStatus(422)->assertJsonValidationErrors('notes');
-        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => now()->addDay()->toDateString(), 'reason' => 'lost_or_stolen'])
+        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->addDay()->toDateString(), 'reason' => 'lost_or_stolen'])
             ->assertStatus(422)->assertJsonPath('code', 'TRANSACTION_DATE_IN_FUTURE');
-        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => now()->toDateString(), 'reason' => 'shrinkage'])
+        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), 'reason' => 'shrinkage'])
             ->assertStatus(422)->assertJsonValidationErrors('reason');
 
-        $id = (string) $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => now()->toDateString(), 'reason' => 'damaged'])
+        $id = (string) $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $main->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), 'reason' => 'damaged'])
             ->assertCreated()->json('data.id');
 
         $line = fn (array $data) => $this->postJson("/api/v1/stock-adjustments/{$id}/lines", $data + ['product_id' => $pieces->ulid, 'direction' => 'decrease']);
@@ -276,9 +276,9 @@ class StockAdjustmentTest extends TestCase
         $this->postJson("/api/v1/stock-adjustments/{$adjustment->ulid}/approve")->assertStatus(404);
         $this->assertSame([], array_column($this->getJson('/api/v1/stock-adjustments')->assertOk()->json('data'), 'id'));
         $this->actingAs($this->inventoryUser(self::PREPARE, ['branch_id' => $outlet->id]));
-        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $head->ulid, 'transaction_date' => now()->toDateString(), 'reason' => 'damaged'])
+        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $head->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), 'reason' => 'damaged'])
             ->assertStatus(422)->assertJsonValidationErrors('warehouse_id');
-        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $outletStore->ulid, 'transaction_date' => now()->toDateString(), 'reason' => 'damaged'])
+        $this->postJson('/api/v1/stock-adjustments', ['warehouse_id' => $outletStore->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), 'reason' => 'damaged'])
             ->assertCreated();
 
         // Another organisation sees nothing.
@@ -297,7 +297,7 @@ class StockAdjustmentTest extends TestCase
     {
         $actions = app(ManageStockAdjustments::class);
         $creator = $this->inventoryUser(self::PREPARE, ['organization_id' => $warehouse->organization_id]);
-        $adjustment = $actions->create($creator, $warehouse, now()->toDateString(), AdjustmentReason::from($reason), null);
+        $adjustment = $actions->create($creator, $warehouse, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), AdjustmentReason::from($reason), null);
         foreach ($lines as $line) {
             $actions->addLine($adjustment, [
                 'product_id' => $line[0]->ulid,

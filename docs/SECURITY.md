@@ -71,6 +71,13 @@ Default roles: Super Admin / Owner (everything), Admin (all permissions except m
 - Inventory authorisation is enforced by policies on every endpoint, including branch scoping for branch-bound users (out-of-scope records return 404) and cost hiding without `inventory.view_costs`.
 - `erp:inventory-reconcile` runs daily and logs an error when balances or cost pools differ from the ledger.
 
+## Supplier data protection
+
+- Bank account numbers and IBANs are encrypted at rest (Laravel `encrypted` cast) and hidden from serialisation; responses carry a masked value unless the caller has `suppliers.view_bank_details`. Audit records and logs contain masked values only.
+- Supplier documents use the sensitive `supplier_document` category: private storage, authorised and logged downloads, no public URLs. Bank confirmation documents follow the bank-details permission.
+- `supplier_status_history`, `supplier_terms` and `supplier_ledger_entries` are append-only (model guards, MySQL triggers under the same `AUDIT_DB_TRIGGERS` switch). There is no endpoint that writes a balance or a ledger entry; the ledger writer refuses every entry type until purchasing enables it by configuration.
+- Credit limits, credit filters and credit counts need `suppliers.view_terms`; balances need `suppliers.view_balances`. New supplier permissions are not granted to existing roles automatically.
+
 ## Audit log immutability
 
 - Actions write `audit_logs` explicitly inside their transaction, so a change and its audit record commit or roll back together. Old/new values contain only the changed attributes; password and token fields are redacted.
@@ -114,3 +121,30 @@ Default roles: Super Admin / Owner (everything), Admin (all permissions except m
 
 - Run `composer audit` and `pnpm audit --prod` in CI and before every release.
 - Add packages only with a clear need; record significant additions in [DECISIONS.md](DECISIONS.md).
+
+## Purchasing (Stage 2.3)
+
+Maker-checker applies to every purchasing approval, with no override. Posting, reversing, allocating and viewing bank details are separate permissions. Payment bank account and cheque numbers are encrypted at rest and masked without `supplier_payments.view_bank_details`; audit records carry masked values. Prices and financial reports need `purchasing.view_prices` and `purchasing_reports.view_financials`. Purchasing permissions are granted to Admin only; other roles must be assigned explicitly.
+
+## Imports (Stage 2.4)
+
+Shipments are scoped by organisation and by the user's warehouses (destination warehouse). Prices, charges and landed-cost figures need the financial permissions; reports hide money columns without `import_reports.view_financials`. Exchange rates, shipments and landed-cost calculations use maker-checker with no override. Approved exchange rates, postings and history rows cannot be edited or deleted (model guards; postings and history are append-only). Documents use private storage with audited downloads and keep removed documents in the history.
+
+## Sales and customer returns (Stages 2.6 and 2.7)
+
+- Documents outside the user's organisation, warehouses or representative scope return 404.
+- Maker-checker: approval by someone other than the creator or submitter; posting a return by someone other than the inspector.
+- Prices, costs and report money are removed from responses without the matching permission.
+- Price and credit overrides need their own permission and a stored reason; both are audited.
+- Stock is written only through `StockLedger`; double posting is blocked by unique posting keys and row locks.
+- New permissions are granted to Admin only. Other roles must be assigned them deliberately.
+
+## Accounts receivable (Stage 2.8)
+
+- The ledger is append-only (model guard and database triggers); corrections are reversals.
+- Maker-checker: credit notes are posted by someone other than the issuer; adjustments are approved by someone other than the creator; a representative cannot verify their own collection.
+- Unverified bank transfers and uncleared cheques are never treated as cash.
+- Cash and transfers need separate verify permissions. Discrepancies need their own approval permission.
+- Every state change stores a reason where required and is audited. Account numbers are shown masked.
+- Reports and records follow organisation, branch and representative scope; out-of-scope records return 404.
+- New permissions are granted to Admin only.

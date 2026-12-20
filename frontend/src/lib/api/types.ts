@@ -52,6 +52,45 @@ export type ProductStockReportRow = Schemas["ProductStockReportResource"];
 export type WarehouseStockReportRow = Schemas["WarehouseStockReportResource"];
 export type StockAdjustmentReportRow = Schemas["StockAdjustmentReportResource"];
 export type StockTransferReportRow = Schemas["StockTransferReportResource"];
+export type Supplier = Schemas["SupplierResource"];
+export type SupplierStatus = Schemas["SupplierStatus"];
+export type SupplierType = Schemas["SupplierType"];
+export type SupplierTerms = Schemas["SupplierTermsResource"];
+export type SupplierContact = Schemas["SupplierContactResource"];
+export type SupplierDocument = Schemas["SupplierDocumentResource"];
+export type SupplierDocumentType = Schemas["SupplierDocumentType"];
+export type SupplierBankAccount = Schemas["SupplierBankAccountResource"];
+export type SupplierAccount = Schemas["SupplierAccountResource"];
+export type SupplierLedgerEntry = Schemas["SupplierLedgerEntryResource"];
+export type SupplierStatusHistoryEntry = Schemas["SupplierStatusHistoryResource"];
+export type PaymentTermsType = Schemas["PaymentTermsType"];
+export type PaymentMethod = Schemas["PaymentMethod"];
+
+/** GET /suppliers/{id}/account/balance. `available` is a real boolean (the generated type says string). */
+export interface SupplierBalance {
+  available: boolean;
+  currency_code: string;
+  unavailable_reason: string | null;
+  balance: MoneyValue | null;
+  outstanding_payable: MoneyValue | null;
+  credit_limit: MoneyValue | null;
+  outstanding_invoices: { available: boolean; items: unknown[]; unavailable_reason: string | null };
+}
+
+/** GET /suppliers/summary. Counts only. */
+export interface SupplierSummary {
+  total: number;
+  by_status: Record<SupplierStatus, number>;
+  active: number;
+  inactive: number;
+  pending_approval: number;
+  rejected: number;
+  by_type: Record<string, number>;
+  credit_suppliers: number | null;
+  local: number;
+  foreign: number;
+  by_country: { country_code: string; total: number }[];
+}
 
 /** { amount: "1250.0000", currency: "LKR" } - amounts are decimal strings, never numbers. */
 export interface MoneyValue {

@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Building2, ShieldCheck, UserCheck, UserX, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { BusinessInsights } from "@/components/dashboard/business-insights";
 import { RequirePermission } from "@/components/layout/require-permission";
 import { Card, CardHeader, PageHeader } from "@/components/ui/surface";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/states";
@@ -35,6 +36,9 @@ export function DashboardView() {
     <RequirePermission anyOf={[Permission.DashboardView]}>
       <PageHeader title={`Welcome, ${user?.name.split(" ")[0] ?? ""}`} description={user?.organization.name} />
 
+      <div className="mb-8"><BusinessInsights /></div>
+
+      <h2 className="mb-3 text-sm font-semibold tracking-wide text-muted uppercase">Administration</h2>
       {summary.isError ? (
         <Card><ErrorState error={summary.error} onRetry={() => summary.refetch()} /></Card>
       ) : (

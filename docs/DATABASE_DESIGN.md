@@ -127,6 +127,12 @@ Full design in [STAGE2_INVENTORY.md](STAGE2_INVENTORY.md). Summary:
 
 **stock_adjustments** / **stock_adjustment_lines**, **stock_transfers** / **stock_transfer_lines**, **stock_transfer_receipts** / **stock_transfer_receipt_lines**: documents with `number` (document sequences `stock_adjustment` ADJ, `stock_transfer` TRF), status, actor/time columns per transition and links to their postings. Lines hold quantities as `DECIMAL(19,4)`.
 
+### Stage 2.2 suppliers module
+
+Full design in [STAGE2_SUPPLIERS.md](STAGE2_SUPPLIERS.md). Summary:
+
+**suppliers** (`code` unique per organisation; unique `(organization_id, country_code, business_registration_number)`), **supplier_status_history** (append-only, triggers `trg_supplier_status_history_no_update/no_delete`), **supplier_contacts** (virtual `active_primary_supplier_id`, unique: one active primary), **supplier_documents** (virtual `active_file_record_id`, unique; soft removal), **supplier_terms** (append-only, effective-dated, `credit_limit DECIMAL(19,4)` CHECK >= 0, ISO 4217 `currency_code`), **supplier_bank_accounts** (`account_number` and `iban` encrypted, `account_number_last4`, virtual `active_default_supplier_id`, unique), **supplier_accounts** (one per supplier, no balance column), **supplier_ledger_entries** (append-only, `chk` amount > 0 and direction debit/credit, unique `(organization_id, source_type, source_id, entry_type)` and unique `reverses_entry_id`). Document sequence `supplier_reference` (SUP, 5 digits, never resets) is backfilled for existing organisations.
+
 ### Framework tables
 
 `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `migrations`.
@@ -151,3 +157,23 @@ Full design in [STAGE2_INVENTORY.md](STAGE2_INVENTORY.md). Summary:
 - Additive changes in production; destructive changes in two releases (stop using, then drop).
 - Every migration has a working `down()` for development (verified with `migrate:reset`).
 - Large-table changes are tested against a production-sized copy for lock time before release.
+
+## Purchasing tables (Stage 2.3)
+
+`purchase_orders`, `purchase_order_lines`, `purchase_order_revisions`, `purchasing_status_history`, `goods_received_notes`, `goods_received_note_lines`, `supplier_invoices`, `supplier_invoice_lines`, `supplier_invoice_receipts`, `supplier_invoice_matches`, `supplier_payments`, `supplier_payment_allocations`, `supplier_credit_notes`, `supplier_credit_note_lines`. Money is `decimal(19,4)`, ids are ULIDs, numbers are unique per organisation. Invoice and credit-note numbers are unique per supplier among active documents through a generated column. CHECK constraints bound `amount_settled` and `allocated_amount`. Bank and cheque numbers are encrypted text. Column details: [STAGE2_PURCHASING.md](STAGE2_PURCHASING.md) section 6.
+
+## Import tables (Stage 2.4)
+
+`import_exchange_rates`, `import_cost_categories`, `import_shipments`, `import_shipment_purchase_orders` and `import_shipment_invoices` (rate snapshots), `import_shipment_items`, `import_shipment_grn_links` (unique per goods received note), `import_shipment_costs`, `import_landed_cost_calculations` (JSON `snapshot` and `warnings`), `import_landed_cost_lines`, `import_cost_allocations`, `import_landed_cost_postings` (unique per calculation and kind, append-only), `import_shipment_status_history` (append-only), `import_attachments`. `stock_movements` allows a zero-quantity row only for `landed_cost_in` and `landed_cost_out`. Document sequences: IMP, LCC, LCA. Details in [STAGE2_IMPORTS.md](STAGE2_IMPORTS.md) section 11.
+
+## Sales tables (Stage 2.6)
+
+`stock_reservations`, `sales_orders`, `sales_order_items`, `sales_quotations`, `sales_quotation_items`, `sales_picks`, `sales_pick_items`, `sales_dispatches`, `sales_dispatch_items`, `sales_invoices`, `sales_invoice_items`, `sales_status_history`. CHECK constraints bound every progress quantity (reserved, dispatched, invoiced, returned) by the quantity before it. `warehouse_locations.is_saleable` is added.
+
+## Customer return tables (Stage 2.7)
+
+`customer_return_reasons`, `customer_returns`, `customer_return_items`, `customer_return_dispositions`, `customer_credit_notes`, `customer_credit_note_items`. Returned and credited quantities are bounded by CHECK constraints. A stock posting id on the return and a unique posting key make a double post impossible.
+
+## Accounts receivable tables (Stage 2.8)
+
+`customer_receivable_accounts`, `customer_receivable_entries` (append-only by trigger), `customer_invoice_receivables`, `customer_payments`, `customer_payment_events`, `customer_cheques`, `customer_credit_postings`, `customer_allocations`, `customer_adjustments`, `customer_collection_discrepancies`, `customer_receipt_prints`. Money is DECIMAL(19,4). Lock order: payment, cheque, account, invoice receivables by ascending id.

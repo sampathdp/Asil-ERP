@@ -91,6 +91,7 @@ export function WarehouseLocationsCard({ warehouseId, canManage }: { warehouseId
                 <span className="ml-2 text-xs text-muted">{location.type_label}</span>
               </div>
               <div className="flex items-center gap-2">
+                {location.is_saleable === false && <span className="rounded-full bg-warning-soft px-2 py-0.5 text-xs text-warning">Not saleable</span>}
                 <ActiveBadge active={location.is_active} />
                 {canManage && (
                   <Button variant="ghost" size="sm" icon={<Pencil className="size-4" />} onClick={() => setEditing(location)} aria-label={`Edit ${location.name}`} />
@@ -118,6 +119,7 @@ const schema = z.object({
   type: z.enum(["zone", "aisle", "rack", "shelf", "bin"]),
   parent_id: z.string(),
   is_active: z.boolean(),
+  is_saleable: z.boolean(),
 });
 type Values = z.infer<typeof schema>;
 
@@ -143,6 +145,7 @@ function LocationFormDialog({
       type: location?.type ?? "zone",
       parent_id: location?.parent_id ?? "",
       is_active: location?.is_active ?? true,
+      is_saleable: location?.is_saleable ?? true,
     },
   });
   const { errors, isSubmitting } = form.formState;
@@ -158,7 +161,7 @@ function LocationFormDialog({
       void queryClient.invalidateQueries({ queryKey: ["warehouses", "detail", warehouseId] });
       onClose();
     } catch (error) {
-      applyApiErrors(error, form.setError, ["code", "name", "type", "parent_id", "is_active"]);
+      applyApiErrors(error, form.setError, ["code", "name", "type", "parent_id", "is_active", "is_saleable"]);
     }
   });
 
@@ -201,6 +204,10 @@ function LocationFormDialog({
         <label className="flex items-center gap-2 text-sm sm:col-span-2">
           <Checkbox {...form.register("is_active")} />
           Active (stock can be recorded here)
+        </label>
+        <label className="flex items-center gap-2 text-sm sm:col-span-2">
+          <Checkbox {...form.register("is_saleable")} />
+          Saleable (untick for quarantine, damaged or scrap holding areas. Stock here is never offered to sales orders. Only changeable while the location is empty.)
         </label>
       </form>
     </Dialog>

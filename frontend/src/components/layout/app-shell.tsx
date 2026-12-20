@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, LogOut, Menu, UserRound, Wrench, X } from "lucide-react";
+import { ChevronDown, ChevronRight, LogOut, Menu, UserRound, Wrench, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -62,6 +62,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 function Sidebar({ className, onClose }: { className?: string; onClose?: () => void }) {
   const { canAny } = useAuth();
   const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
+  const toggle = (title: string) =>
+    setCollapsed((current) => {
+      const next = new Set(current);
+      if (next.has(title)) next.delete(title);
+      else next.add(title);
+      return next;
+    });
 
   return (
     <aside className={cn("w-64 shrink-0 flex-col bg-sidebar text-sidebar-ink", className)} aria-label="Main navigation">
@@ -85,10 +93,21 @@ function Sidebar({ className, onClose }: { className?: string; onClose?: () => v
         {navigation.map((section) => {
           const items = section.items.filter((item) => canAny(item.permissions));
           if (items.length === 0) return null;
+          const isOpen = !collapsed.has(section.title);
+          const listId = `nav-section-${section.title.replace(/\W+/g, "-").toLowerCase()}`;
           return (
             <div key={section.title}>
-              <p className="px-3 pb-2 text-[11px] font-semibold tracking-wider text-sidebar-ink/50 uppercase">{section.title}</p>
-              <ul className="space-y-0.5">
+              <button
+                type="button"
+                onClick={() => toggle(section.title)}
+                aria-expanded={isOpen}
+                aria-controls={listId}
+                className="flex w-full items-center justify-between rounded px-3 pb-2 text-[11px] font-semibold tracking-wider text-sidebar-ink/50 uppercase hover:text-sidebar-ink"
+              >
+                {section.title}
+                <ChevronDown className={cn("size-3.5 transition-transform", !isOpen && "-rotate-90")} aria-hidden />
+              </button>
+              <ul id={listId} hidden={!isOpen} className="space-y-0.5">
                 {items.map((item) => {
                   const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                   return (

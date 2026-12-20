@@ -35,6 +35,7 @@ Each module lives in `backend/app/Modules/<Module>` and owns its models, actions
 | **Pricing** | Stage 1. Append-only, effective-dated selling prices per product and price type; `PriceResolver` answers "price on date X". |
 | **Warehouses** | Stage 1. Warehouses per branch, stock location tree, opening stock preparation (draft/submitted). Declares `WarehouseStockGuard` (default: allow). |
 | **Inventory** | Stage 2.1. Append-only stock ledger (`stock_postings`, `stock_movements`), transactionally maintained balances and moving-average cost pools, opening stock posting and reversal, stock adjustments, warehouse transfers, reconciliation, inventory reports. `StockLedger` is the only writer of stock. Binds the Products/Warehouses stock guards. |
+| **Suppliers** | Stage 2.2. Suppliers with a six-state lifecycle and approval history, contacts, documents, effective-dated terms, encrypted bank details, supplier account and append-only payables ledger foundation (`SupplierLedger` is the only writer; entry types are disabled until purchasing exists). `SupplierDirectory` is the only way purchasing should obtain a usable supplier. Depends on Organization, System, Files, Audit, Shared; nothing depends on it yet. |
 
 ### Dependency direction
 
@@ -135,3 +136,19 @@ Controllers contain no business logic. An action:
 - Move cache, queue and sessions to Redis when load requires it: configuration only (`CACHE_STORE`, `QUEUE_CONNECTION`, `SESSION_DRIVER`).
 - File storage uses Laravel's filesystem abstraction; switching `FILES_DISK` to an S3-compatible private bucket needs no code change.
 - A module can be extracted into a service later because it already talks to others through contracts, the permission registry and events.
+
+## Purchasing module (Stage 2.3)
+
+`app/Modules/Purchasing` owns purchase orders, goods received notes, supplier invoices, payments and credit notes. It depends on Suppliers (`SupplierDirectory`, `SupplierTermsResolver`, `SupplierLedger`), Inventory (`StockLedger`, `PostingReverser`, `InventoryScope`), Products, Warehouses, System (`DocumentNumberGenerator`) and Audit. It never writes stock or supplier balances itself. See [STAGE2_PURCHASING.md](STAGE2_PURCHASING.md).
+
+## Imports module (Stage 2.4)
+
+`Modules/Imports` depends on Inventory (`StockLedger`, `CostCalculator`), Purchasing (orders, receipts, invoices), Suppliers, Warehouses, Files, System (sequences) and Shared. Purchasing does not depend on Imports: it reads exchange rates through `Shared\Contracts\ReceiptExchangeRates`, which Imports binds in `ImportsServiceProvider`. Landed cost never touches `product_cost_pools` directly; it posts value-only movements through `StockLedger::post()`. See [STAGE2_IMPORTS.md](STAGE2_IMPORTS.md).
+
+## Sales and Customer Returns modules (Stages 2.6 and 2.7)
+
+`Sales` and `CustomerReturns` depend on Inventory (`StockLedger`, `ReservationService`), Pricing, Customers, SalesRepresentatives, Warehouses and Shared. Neither writes stock tables directly. Receivables are reached only through `Shared\Contracts\CustomerReceivables` (null binding until Stage 2.8). Details: [STAGE2_SALES.md](STAGE2_SALES.md), [STAGE2_CUSTOMER_RETURNS.md](STAGE2_CUSTOMER_RETURNS.md).
+
+## Accounts receivable (Stage 2.8)
+
+`AccountsReceivable` owns the customer subledger. `ReceivableLedger` is the only writer of ledger rows; `InvoiceSettlement` is the only writer of invoice balances. It implements `Shared\Contracts\CustomerReceivables` for Sales credit control and exposes `ReceivablesJournal` as the future general-ledger seam (null binding today). Sales and Customer Returns remain independent of it.

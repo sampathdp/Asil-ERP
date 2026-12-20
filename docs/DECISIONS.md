@@ -185,3 +185,143 @@ Each record states the context, the decision and its consequences. Add new recor
 
 **Decision.** `ListQuery` exposes the query with search and filters applied (no sorting or paging), so reports compute `meta.totals` over every matching row with the same allow-listed filters as the page.
 **Consequences.** Totals and rows can never disagree about which records match.
+
+## ADR-036: Supplier lifecycle has six states and its own enum
+
+**Decision.** Suppliers move draft, pending_approval, approved, rejected, active, inactive (`SupplierStatus`). Approval does not make a supplier usable: activation is a separate step, and only `active` suppliers may be used on new purchasing documents (`SupplierDirectory`). Reject and deactivate require a reason; every transition is recorded in the append-only `supplier_status_history` and the audit log. Suppliers are never deleted. The Stage 1 `ApprovalStatus` is unchanged.
+**Consequences.** Purchasing cannot pick up a supplier that has only been approved on paper. Activation needs `suppliers.change_status`.
+
+## ADR-037: Supplier codes from the document sequence, series created outside the transaction
+
+**Decision.** Codes `SUP-00001` come from a new `supplier_reference` document type (no reset). The series row is created with `insertOrIgnore` before the creating transaction; the generator then locks it inside the transaction. A migration backfills the series for existing organisations.
+**Consequences.** Found by the multi-process test: creating the row inside the transaction deadlocked on first concurrent use. Codes are gap-free and unique per organisation.
+
+## ADR-038: Effective-dated, append-only commercial terms
+
+**Decision.** Terms are never updated. A change inserts a new `supplier_terms` row with `effective_from` (not in the past); the row in force on a date is the latest one on or before it. Credit limits are `decimal(19,4)`, currency is an ISO 4217 code, and no exchange rates are stored. Changes to an approved supplier need a reason; terms are locked while the supplier is pending approval.
+**Consequences.** A purchasing document can reference the exact terms it used. Future-dated terms can be scheduled; back-dating is refused.
+
+## ADR-039: Supplier account is a payables foundation with no posting path yet
+
+**Decision.** A `supplier_accounts` row is created at approval. `supplier_ledger_entries` is append-only (model guard, triggers, CHECK amount > 0) and written only by `SupplierLedger`, which refuses every entry type not listed in `erp.suppliers.ledger.enabled_entry_types` (empty by default). Balances are calculated from entries, never stored or typed in. While nothing can be posted the API and screens say "not available" instead of showing zero. Opening balances are not implemented until an accounting design exists.
+**Consequences.** Stage 2.3/2.4 enable entry types by configuration plus a posting call; no schema change is needed. No manual balance can exist.
+
+## ADR-040: Protected bank details and sensitive supplier documents
+
+**Decision.** Bank account numbers and IBANs are encrypted at rest and shown masked unless the caller has `suppliers.view_bank_details`; audit records carry masked values only. Documents use the sensitive `supplier_document` file category, are attached by file id and downloaded through an authorised, logged endpoint (no public URLs). Removal is soft and needs a reason.
+**Consequences.** A database dump does not expose account numbers; bank confirmation documents follow the bank permission.
+
+## ADR-041: Granular supplier permissions, explicit role assignment
+
+**Decision.** 21 `suppliers.*` permissions separate viewing, editing (draft vs approved), workflow, contacts, documents, terms, bank details, account, balances, transactions and reports. Admin is synced to all; other existing roles receive nothing automatically, and the seeder's Manager defaults apply only to newly created roles.
+**Consequences.** Administrators must assign supplier permissions deliberately; sensitive data stays hidden by default.
+
+## ADR-042: Receipts post stock only; invoices post the liability
+
+**Decision.** A goods received note posts stock through `StockLedger::post()` at the order line's net unit cost (discount applied, tax excluded) and creates no supplier liability. The supplier invoice posts the `purchase_invoice` ledger entry. Invoice price differences are matching variances and are not revalued into stock.
+**Consequences.** Stock value and the payable can differ until landed cost / price-variance accounting is designed (Stage 2.4+). No goods-received-not-invoiced accrual exists.
+
+## ADR-043: Documents in the supplier's currency; receipts blocked on foreign currency
+
+**Decision.** Documents use the supplier terms currency. Posting a receipt whose order currency differs from the organisation base currency fails with `FX_NOT_SUPPORTED`, because stock cost is base-currency and no rate is stored.
+**Consequences.** Foreign-currency suppliers can be ordered from and invoiced, but not received, until exchange rates are introduced.
+
+## ADR-044: Maker-checker without override, one generic status history
+
+**Decision.** The user who created or submitted a purchasing document cannot approve it; there is no override permission. All state changes go to one `purchasing_status_history` table (document type + id) and the audit log. Order revisions are immutable JSON documents approved by a different user.
+**Consequences.** Small organisations need two people with approval rights. One history table keeps the schema small; per-document history is a filter.
+
+## ADR-045: Three-way matching with basis-point tolerances
+
+**Decision.** Invoices are matched to order and posted receipts on submit. Tolerances are organisation settings in basis points (default 0). Variances are stored as findings; approval with variances needs an `exception_reason`. Matching never changes stock or the order.
+**Consequences.** Default behaviour is strict. Changing a tolerance affects only invoices matched afterwards (use `rematch`).
+
+## ADR-046: Payment allocations are never deleted; cheques post at clearance
+
+**Decision.** Allocations are `planned`, `applied` or `released` and are kept for audit. `InvoiceSettlement` is the only code that changes `invoice.amount_settled`, guarded by CHECK constraints. Cheques reserve allocations but post to the ledger only on clearance; a later bounce reverses the entry. Advance payments keep the unallocated remainder on the payment.
+**Consequences.** The ledger shows money that has actually left (or cleared); the payment shows what is still unallocated. A bounced cheque restores the invoice balance.
+
+## ADR-047: Duplicate protection through generated unique keys
+
+**Decision.** A virtual column makes (supplier, normalised invoice number) and (supplier, normalised credit note number) unique among active documents only (not cancelled, rejected or reversed), so a corrected resubmission is possible but a concurrent duplicate is not.
+**Consequences.** The application also checks first and returns a friendly `DUPLICATE_SUPPLIER_INVOICE` (409); the database is the final arbiter.
+
+## ADR-048: Landed cost enters the pool through value-only ledger movements
+
+**Decision.** `MovementType` gains `landed_cost_in` and `landed_cost_out` (posting type `landed_cost_adjustment`). They carry zero quantity, change only `product_cost_pools.total_value` and leave warehouse balances alone. `StockLedger::post()` remains the only writer; it rejects a value-only line that has a quantity or a non-positive value, refuses `landed_cost_in` when the pool holds no stock (`NO_STOCK_TO_ABSORB`) and `landed_cost_out` above the pool value (`POOL_VALUE_TOO_LOW`). A migration relaxes the direction CHECK constraint for these two types only, and `InventoryReconciler` counts them in pool value but not in balances.
+**Consequences.** Moving-average cost rises or falls without a fake quantity movement, history stays append-only, and a reversal is a second movement, never an edit.
+
+## ADR-049: Foreign-currency receipts are valued through a Shared contract
+
+**Decision.** Purchasing depends on `Shared\Contracts\ReceiptExchangeRates`; the default `NoReceiptExchangeRates` returns nothing, and Imports binds `ShipmentExchangeRates`, which finds the approved rate snapshot of the shipment a goods received note is linked to. `ManageGoodsReceipts::post` multiplies the line cost by that rate (4 decimals, half-up) for the stock movement and keeps the stored line cost in the order currency. Without a linked shipment rate the receipt is still refused with `FX_NOT_SUPPORTED`.
+**Consequences.** Stage 2.3 behaviour is unchanged unless a shipment holds a rate. Purchasing never imports the Imports module. Rates are approved, dated and immutable once used; an exchange-rate table is the only place rates live, and each link stores a snapshot.
+
+## ADR-050: Cost classification is a reviewable default, not an accounting ruling
+
+**Decision.** Each charge category carries an editable default treatment (capitalized, non-recoverable tax, recoverable tax, financial, expense) and allocation method. Only capitalized and non-recoverable-tax charges change inventory cost. A charge's treatment must be confirmed by a user with `import_costs.review` before a calculation can be submitted. No tax rates are hard-coded; customs amounts come from the entered assessment, and an estimate is labelled as an estimate.
+**Consequences.** The seeded defaults are a starting point the business and its accountant can change. FX differences, recoverable tax and expenses are recorded and reported, never posted anywhere.
+
+## ADR-051: Landed cost is absorbed only into stock still on hand
+
+**Decision.** A calculation posts only after goods are received. Per line, the part of the allocated cost that reaches the pool is `allocated x min(received, shipped) x min(poolQty, receivedForProduct) / (shipped x receivedForProduct)`, rounded half-up; the remainder is stored as "unabsorbed" on the calculation, flagged for accounting, with no accounting entry. Reversal removes the same share, capped at the pool value.
+**Consequences.** Cost of goods already sold is not rewritten. Receipts that arrive after posting need a reversal and a new calculation. One calculation can be open per shipment, and a charge belongs to at most one active calculation.
+
+## ADR-052: Reservations are ledger rows with locking reads
+
+**Decision.** A sales reservation is a row in `stock_reservations` (active, consumed, released). Availability is on hand in saleable locations minus active reservations. Reserving takes `lockForUpdate` on the balance and reservation aggregates inside a transaction.
+**Consequences.** Concurrent orders cannot over-reserve, even under MySQL REPEATABLE READ. A reservation is not a stock movement and never changes a balance.
+
+## ADR-053: Returned goods re-enter at the original dispatch cost
+
+**Decision.** A restocked unit is posted as a `customer_return` movement with `totalValue` equal to the original dispatch cost times quantity. Quarantine and damaged units carry the same value.
+**Consequences.** Returning goods does not distort the moving average with today's cost. If the cost is unknown the post is refused. The business may later choose current average cost instead.
+
+## ADR-054: Scrap raises a draft stock adjustment
+
+**Decision.** Scrapped goods are not written off by the return. Posting creates a draft stock adjustment (reason Damaged) that needs its own approval.
+**Consequences.** Write-off authority stays with the Inventory approval flow. The returned units wait in a non-saleable location until then.
+
+## ADR-055: Sales and returns stop at the financial boundary
+
+**Decision.** Issued invoices and credit notes carry `financial_posting_status = pending_ar_integration`. Sales depends on `Shared\Contracts\CustomerReceivables`, bound to `NoCustomerReceivables` until Stage 2.8.
+**Consequences.** No receivable, refund, settlement or ledger entry is created. Credit control checks only the credit limit; outstanding and overdue balances need Stage 2.8.
+
+## ADR-056: Non-saleable locations
+
+**Decision.** `warehouse_locations.is_saleable` marks quarantine, damaged and scrap areas. Availability, automatic dispatch picking and explicit dispatches ignore or refuse them. The flag cannot change while the location holds stock.
+**Consequences.** Stock held for inspection is on hand but never sold. Moving it back to saleable stock uses a normal transfer.
+
+## ADR-057: Return quantities are held from creation
+
+**Decision.** A return holds quantity on the invoice, dispatch and order lines from the moment it is created, adjusted at receipt and inspection. Locks are taken in a fixed order.
+**Consequences.** Two returns cannot claim the same units, and a document with returns cannot be cancelled or reversed. Releasing happens on cancel, reject, shortfall and rejection.
+
+## ADR-058: Credit is limited to accepted, posted quantity
+
+**Decision.** A credit note is created only from a completed return and only for received minus rejected minus already credited quantity, at the invoice price. Cancelling releases the credited quantity.
+**Consequences.** A unit can be credited once. Tax is not recalculated.
+
+## ADR-059: Append-only receivable subledger
+
+**Decision.** Customer balances come from `customer_receivable_entries`, which is never updated or deleted. Corrections are opposite reversal rows. A unique source key makes posting idempotent.
+**Consequences.** History is complete and balances can be rebuilt and reconciled. Corrections need a reason and a permission.
+
+## ADR-060: A cheque reduces the receivable only when it clears
+
+**Decision.** Receiving, accepting or depositing a cheque does not touch the ledger. Clearance posts the payment. Dishonour never reduces the balance. Bank transfers likewise count only after verification.
+**Consequences.** Balances are never overstated by money that may bounce. Customers see pending items separately.
+
+## ADR-061: Allocation reserves before it settles
+
+**Decision.** Allocations are `planned`, `applied` or `released`. Invoice rows are locked in ascending id order after the payment, cheque and account.
+**Consequences.** Concurrent payments cannot over-settle an invoice. Reversal releases the allocation and restores the invoice balance.
+
+## ADR-062: General ledger through a contract only
+
+**Decision.** `ReceivablesJournal` is the only outbound accounting seam, bound to a null implementation. Ledger rows record `gl_status = pending`. No account codes or mappings are defined.
+**Consequences.** Accounting integration can be added without touching AR. Until then nothing claims to be in the general ledger.
+
+## ADR-063: Credit control uses the receivable ledger
+
+**Decision.** `CustomerReceivables` is bound to the real outstanding balance (never below zero). Sales credit checks include it.
+**Consequences.** Orders are refused when balance plus order exceeds the limit unless the override permission and reason are used.

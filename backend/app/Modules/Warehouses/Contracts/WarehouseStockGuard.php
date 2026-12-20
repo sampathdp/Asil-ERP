@@ -26,4 +26,9 @@ interface WarehouseStockGuard
      * Throw when the location still holds stock.
      */
     public function assertCanDeactivateLocation(WarehouseLocation $location): void;
+
+    /**
+     * Throw when the location holds stock, so flipping whether it counts as saleable would silently change availability.
+     */
+    public function assertCanChangeSaleability(WarehouseLocation $location): void;
 }

@@ -25,6 +25,7 @@ class WarehouseLocationResource extends ApiResource
             /** Public id of the parent location, null at the top level. */
             'parent_id' => $this->whenLoaded('parent', fn () => $this->parent?->ulid),
             'is_active' => $this->is_active,
+            'is_saleable' => $this->is_saleable,
         ];
     }
 }

@@ -59,6 +59,19 @@ return [
         'max_per_page' => 100,
     ],
 
+    'suppliers' => [
+        'ledger' => [
+            /*
+             * Supplier sub-ledger entry types that SupplierLedger::post() accepts
+             * (values of Suppliers\Enums\LedgerEntryType). Stage 2.3 (purchasing)
+             * enables exactly the types its documents post: purchase invoices,
+             * payments, credit notes and the reversal of those entries. Opening
+             * balances, supplier returns and manual adjustments stay disabled.
+             */
+            'enabled_entry_types' => array_values(array_filter(array_map('trim', explode(',', (string) env('SUPPLIER_LEDGER_ENTRY_TYPES', 'purchase_invoice,payment,credit_note,reversal'))))),
+        ],
+    ],
+
     'seed' => [
         // Organization created by the base seeder.
         'organization_code' => env('SEED_ORGANIZATION_CODE', 'ADS'),

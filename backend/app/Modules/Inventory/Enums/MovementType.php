@@ -24,6 +24,8 @@ enum MovementType: string
     case SalesDispatch = 'sales_dispatch';
     case CustomerReturn = 'customer_return';
     case SupplierReturn = 'supplier_return';
+    case LandedCostIn = 'landed_cost_in';
+    case LandedCostOut = 'landed_cost_out';
 
     public function isInbound(): bool
     {
@@ -35,12 +37,21 @@ enum MovementType: string
     }
 
     /**
+     * Value-only movements (landed cost, ADR-048) move no quantity: they add
+     * value to, or remove value from, the product's cost pool.
+     */
+    public function isValueOnly(): bool
+    {
+        return $this === self::LandedCostIn || $this === self::LandedCostOut;
+    }
+
+    /**
      * Whether the movement changes a warehouse/location balance. A transfer
      * shortage leaves the in-transit quantity, which is not in any warehouse.
      */
     public function affectsBalance(): bool
     {
-        return $this !== self::TransferLoss;
+        return $this !== self::TransferLoss && ! $this->isValueOnly();
     }
 
     /**
@@ -82,6 +93,8 @@ enum MovementType: string
             self::SalesDispatch => 'Sales dispatch',
             self::CustomerReturn => 'Customer return',
             self::SupplierReturn => 'Supplier return',
+            self::LandedCostIn => 'Landed cost (value added)',
+            self::LandedCostOut => 'Landed cost (value removed)',
         };
     }
 }

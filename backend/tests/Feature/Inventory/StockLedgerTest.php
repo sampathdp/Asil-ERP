@@ -220,7 +220,7 @@ class StockLedgerTest extends TestCase
         $other = $this->makeWarehouse('SEC');
         $transfers = app(ManageStockTransfers::class);
         $user = $this->inventoryUser([INV::TRANSFERS_CREATE]);
-        $transfer = $transfers->create($user, $main, $other, now()->toDateString(), null);
+        $transfer = $transfers->create($user, $main, $other, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), null);
         $transfers->addLine($transfer, ['product_id' => $product->ulid, 'source_location_id' => $bin->ulid, 'quantity' => '1']);
         $transfers->submit($user, $transfer);
         $transfers->approve($user, $transfer);
@@ -246,7 +246,7 @@ class StockLedgerTest extends TestCase
         $this->stockIn($main, $product, '5', '10');
         $adjustments = app(ManageStockAdjustments::class);
         $creator = $this->inventoryUser([INV::ADJUSTMENTS_CREATE]);
-        $adjustment = $adjustments->create($creator, $main, now()->toDateString(), AdjustmentReason::Damaged, null);
+        $adjustment = $adjustments->create($creator, $main, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), AdjustmentReason::Damaged, null);
         $adjustments->addLine($adjustment, ['product_id' => $product->ulid, 'direction' => 'decrease', 'quantity' => '2']);
         $adjustments->submit($creator, $adjustment);
         $adjustments->approve($this->inventoryUser([INV::ADJUSTMENTS_APPROVE]), $adjustment);

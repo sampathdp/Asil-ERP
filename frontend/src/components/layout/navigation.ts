@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  Undo2,
   BarChart3,
   Boxes,
   Building2,
@@ -15,6 +16,14 @@ import {
   Settings2,
   ShieldCheck,
   Store,
+  Truck,
+  ShoppingCart,
+  Receipt,
+  Banknote,
+  Calculator,
+  Container,
+  Landmark,
+  FileMinus,
   Tags,
   UserRoundCheck,
   Users,
@@ -78,6 +87,64 @@ export const navigation: NavSection[] = [
     ],
   },
   {
+    title: "Purchasing",
+    items: [
+      { label: "Supplier overview", href: "/suppliers", icon: Truck, permissions: [Permission.SuppliersView] },
+      { label: "Suppliers", href: "/suppliers/list", icon: Store, permissions: [Permission.SuppliersView] },
+      { label: "Purchasing overview", href: "/purchasing", icon: ShoppingCart, permissions: [Permission.PurchaseOrdersView, Permission.GoodsReceiptsView, Permission.SupplierInvoicesView, Permission.SupplierPaymentsView, Permission.SupplierCreditNotesView] },
+      { label: "Purchase orders", href: "/purchasing/orders", icon: ClipboardList, permissions: [Permission.PurchaseOrdersView] },
+      { label: "Goods received", href: "/purchasing/receipts", icon: PackageCheck, permissions: [Permission.GoodsReceiptsView] },
+      { label: "Supplier invoices", href: "/purchasing/invoices", icon: Receipt, permissions: [Permission.SupplierInvoicesView] },
+      { label: "Supplier payments", href: "/purchasing/payments", icon: Banknote, permissions: [Permission.SupplierPaymentsView] },
+      { label: "Supplier credit notes", href: "/purchasing/credit-notes", icon: FileMinus, permissions: [Permission.SupplierCreditNotesView] },
+      { label: "Purchasing reports", href: "/purchasing/reports", icon: BarChart3, permissions: [Permission.PurchasingReportsView] },
+    ],
+  },
+  {
+    title: "Sales",
+    items: [
+      { label: "Sales overview", href: "/sales", icon: ShoppingCart, permissions: [Permission.SalesQuotationsView, Permission.SalesOrdersView, Permission.SalesPickingView, Permission.SalesDispatchesView, Permission.SalesInvoicesView] },
+      { label: "Quotations", href: "/sales/quotations", icon: ScrollText, permissions: [Permission.SalesQuotationsView] },
+      { label: "Sales orders", href: "/sales/orders", icon: ClipboardList, permissions: [Permission.SalesOrdersView] },
+      { label: "Pick lists", href: "/sales/picks", icon: PackageCheck, permissions: [Permission.SalesPickingView] },
+      { label: "Dispatches", href: "/sales/dispatches", icon: Truck, permissions: [Permission.SalesDispatchesView] },
+      { label: "Sales invoices", href: "/sales/invoices", icon: Receipt, permissions: [Permission.SalesInvoicesView] },
+      { label: "Sales reports", href: "/sales/reports", icon: BarChart3, permissions: [Permission.SalesReportsView] },
+    ],
+  },
+  {
+    title: "Customer returns",
+    items: [
+      { label: "Returns overview", href: "/customer-returns", icon: Undo2, permissions: [Permission.CustomerReturnsView, Permission.CustomerCreditNotesView] },
+      { label: "Customer returns", href: "/customer-returns/returns", icon: PackageCheck, permissions: [Permission.CustomerReturnsView] },
+      { label: "Credit notes", href: "/customer-returns/credit-notes", icon: FileMinus, permissions: [Permission.CustomerCreditNotesView] },
+      { label: "Return reasons", href: "/customer-returns/reasons", icon: Tags, permissions: [Permission.CustomerReturnReasonsManage] },
+      { label: "Return reports", href: "/customer-returns/reports", icon: BarChart3, permissions: [Permission.CustomerReturnReportsView] },
+    ],
+  },
+  {
+    title: "Accounts receivable",
+    items: [
+      { label: "Receivables overview", href: "/accounts-receivable", icon: Landmark, permissions: [Permission.ReceivablesView] },
+      { label: "Customer accounts", href: "/accounts-receivable/customers", icon: Store, permissions: [Permission.ReceivablesView] },
+      { label: "Payments", href: "/accounts-receivable/payments", icon: Banknote, permissions: [Permission.CustomerPaymentsView] },
+      { label: "Bank transfers", href: "/accounts-receivable/bank-transfers", icon: ArrowLeftRight, permissions: [Permission.BankTransfersView] },
+      { label: "Collections", href: "/accounts-receivable/collections", icon: Receipt, permissions: [Permission.CollectionsView] },
+      { label: "Cheques", href: "/accounts-receivable/cheques", icon: ScrollText, permissions: [Permission.CustomerChequesView] },
+      { label: "Receivable reports", href: "/accounts-receivable/reports", icon: BarChart3, permissions: [Permission.ReceivableReportsView] },
+    ],
+  },
+  {
+    title: "Imports",
+    items: [
+      { label: "Imports overview", href: "/imports", icon: Container, permissions: [Permission.ImportShipmentsView] },
+      { label: "Shipments", href: "/imports/shipments", icon: Truck, permissions: [Permission.ImportShipmentsView] },
+      { label: "Landed costs", href: "/imports/landed-costs", icon: Calculator, permissions: [Permission.LandedCostsView] },
+      { label: "Exchange rates", href: "/imports/exchange-rates", icon: Landmark, permissions: [Permission.ImportRatesView] },
+      { label: "Import reports", href: "/imports/reports", icon: BarChart3, permissions: [Permission.ImportReportsView] },
+    ],
+  },
+  {
     title: "Administration",
     items: [
       { label: "Users", href: "/users", icon: Users, permissions: [Permission.UsersView] },
@@ -116,13 +183,64 @@ const titles: Record<string, string> = {
   reports: "Reports",
   "stock-adjustments": "Stock adjustments",
   "stock-transfers": "Warehouse transfers",
+  suppliers: "Suppliers",
+  purchasing: "Purchasing",
+  imports: "Imports",
+  shipments: "Shipments",
+  "landed-costs": "Landed costs",
+  "exchange-rates": "Exchange rates",
+  costs: "Charges",
+  "landed-cost": "Landed cost",
+  review: "Review",
+  orders: "Purchase orders",
+  receipts: "Goods received",
+  invoices: "Supplier invoices",
+  payments: "Supplier payments",
+  "credit-notes": "Supplier credit notes",
+  list: "Supplier list",
+  create: "New supplier",
+  edit: "Edit",
+  account: "Supplier account",
+};
+
+const salesTitles: Record<string, string> = {
+  sales: "Sales",
+  quotations: "Quotations",
+  orders: "Sales orders",
+  picks: "Pick lists",
+  dispatches: "Dispatches",
+  invoices: "Sales invoices",
+  create: "New",
+  reports: "Sales reports",
+};
+
+const returnsTitles: Record<string, string> = {
+  "customer-returns": "Customer returns",
+  returns: "Returns",
+  "credit-notes": "Credit notes",
+  reasons: "Return reasons",
+  reports: "Return reports",
+  create: "New",
+};
+
+const arTitles: Record<string, string> = {
+  "accounts-receivable": "Accounts receivable",
+  customers: "Customer accounts",
+  payments: "Payments",
+  "bank-transfers": "Bank transfers",
+  collections: "Collections",
+  cheques: "Cheques",
+  statements: "Statements",
+  receipt: "Receipt",
+  reports: "Receivable reports",
+  create: "New",
 };
 
 export function breadcrumbsFor(pathname: string): { label: string; href: string }[] {
   const segments = pathname.split("/").filter(Boolean);
   return segments.map((segment, index) => ({
     // Record ids (ULIDs) are shown as "Details" rather than a meaningless code.
-    label: titles[segment] ?? (/^[0-9A-HJKMNP-TV-Z]{26}$/i.test(segment) ? "Details" : segment),
+    label: (segments[0] === "sales" ? salesTitles[segment] : segments[0] === "customer-returns" ? returnsTitles[segment] : segments[0] === "accounts-receivable" ? arTitles[segment] : undefined) ?? titles[segment] ?? (/^[0-9A-HJKMNP-TV-Z]{26}$/i.test(segment) ? "Details" : segment),
     href: "/" + segments.slice(0, index + 1).join("/"),
   }));
 }

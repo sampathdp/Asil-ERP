@@ -28,6 +28,12 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
+        // Optional frozen clock (UTC) to exercise the UTC/Asia/Colombo date boundary,
+        // e.g. TEST_NOW="2026-12-20 20:00:00" (already the 21st in Colombo).
+        if (($frozen = getenv('TEST_NOW')) !== false && $frozen !== '') {
+            \Illuminate\Support\Carbon::setTestNow(\Illuminate\Support\Carbon::parse($frozen, 'UTC'));
+        }
+
         // Requests look like they come from the SPA so Sanctum treats them as stateful.
         $this->withHeaders([
             'Origin' => 'http://localhost:3000',

@@ -38,7 +38,7 @@ class StockTransferTest extends TestCase
         $created = $this->postJson('/api/v1/stock-transfers', [
             'source_warehouse_id' => $main->ulid,
             'destination_warehouse_id' => $outlet->ulid,
-            'transaction_date' => now()->toDateString(),
+            'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(),
         ])->assertCreated()->assertJsonPath('data.status', 'draft');
         $id = (string) $created->json('data.id');
         $number = (string) $created->json('data.number');
@@ -167,7 +167,7 @@ class StockTransferTest extends TestCase
 
         // Same warehouse is allowed between different locations only.
         $id = (string) $this->postJson('/api/v1/stock-transfers', [
-            'source_warehouse_id' => $main->ulid, 'destination_warehouse_id' => $main->ulid, 'transaction_date' => now()->toDateString(),
+            'source_warehouse_id' => $main->ulid, 'destination_warehouse_id' => $main->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(),
         ])->assertCreated()->json('data.id');
         $this->postJson("/api/v1/stock-transfers/{$id}/lines", ['product_id' => $product->ulid, 'source_location_id' => $a->ulid, 'destination_location_id' => $a->ulid, 'quantity' => '1'])
             ->assertStatus(422)->assertJsonPath('code', 'TRANSFER_SAME_LOCATION');
@@ -216,11 +216,11 @@ class StockTransferTest extends TestCase
 
         // The destination branch cannot raise a transfer out of someone else's warehouse.
         $this->actingAs($receiver);
-        $this->postJson('/api/v1/stock-transfers', ['source_warehouse_id' => $main->ulid, 'destination_warehouse_id' => $outlet->ulid, 'transaction_date' => now()->toDateString()])
+        $this->postJson('/api/v1/stock-transfers', ['source_warehouse_id' => $main->ulid, 'destination_warehouse_id' => $outlet->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString()])
             ->assertStatus(422)->assertJsonValidationErrors('source_warehouse_id');
 
         $this->actingAs($sender);
-        $id = (string) $this->postJson('/api/v1/stock-transfers', ['source_warehouse_id' => $main->ulid, 'destination_warehouse_id' => $outlet->ulid, 'transaction_date' => now()->toDateString()])
+        $id = (string) $this->postJson('/api/v1/stock-transfers', ['source_warehouse_id' => $main->ulid, 'destination_warehouse_id' => $outlet->ulid, 'transaction_date' => \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString()])
             ->assertCreated()->json('data.id');
         $line = (string) $this->postJson("/api/v1/stock-transfers/{$id}/lines", ['product_id' => $product->ulid, 'quantity' => '2'])->assertCreated()->json('data.id');
         $this->postJson("/api/v1/stock-transfers/{$id}/submit")->assertOk();
@@ -261,7 +261,7 @@ class StockTransferTest extends TestCase
     {
         $actions = app(ManageStockTransfers::class);
         $user = $this->inventoryUser(self::ALL, ['organization_id' => $source->organization_id]);
-        $transfer = $actions->create($user, $source, $destination, now()->toDateString(), null);
+        $transfer = $actions->create($user, $source, $destination, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), null);
         foreach ($lines as $line) {
             $actions->addLine($transfer, [
                 'product_id' => $line[0]->ulid,

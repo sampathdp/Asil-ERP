@@ -17,6 +17,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property LocationType $type
  * @property bool $is_active
+ * @property bool $is_saleable
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read Warehouse $warehouse
@@ -26,11 +27,11 @@ class WarehouseLocation extends Model
 {
     use HasPublicUlid;
 
-    protected $fillable = ['code', 'name', 'type', 'is_active'];
+    protected $fillable = ['code', 'name', 'type', 'is_active', 'is_saleable'];
 
     protected function casts(): array
     {
-        return ['type' => LocationType::class, 'is_active' => 'boolean'];
+        return ['type' => LocationType::class, 'is_active' => 'boolean', 'is_saleable' => 'boolean'];
     }
 
     /**

@@ -35,6 +35,7 @@ final class InventoryReconciler
     private function balances(int $organizationId): array
     {
         $loss = MovementType::TransferLoss->value;
+        $valueOnly = [MovementType::LandedCostIn->value, MovementType::LandedCostOut->value];
         $rows = DB::select('
             SELECT COALESCE(b.product_id, m.product_id) AS product_id,
                    COALESCE(b.warehouse_id, m.warehouse_id) AS warehouse_id,
@@ -44,7 +45,7 @@ final class InventoryReconciler
                 SELECT warehouse_id, IFNULL(warehouse_location_id, 0) AS location_key, product_id,
                        SUM(quantity_in - quantity_out) AS net
                 FROM stock_movements
-                WHERE organization_id = ? AND movement_type <> ?
+                WHERE organization_id = ? AND movement_type NOT IN (?, ?, ?)
                 GROUP BY warehouse_id, IFNULL(warehouse_location_id, 0), product_id
             ) m
             LEFT JOIN stock_balances b
@@ -56,9 +57,9 @@ final class InventoryReconciler
             WHERE b.organization_id = ? AND b.quantity_on_hand <> 0 AND NOT EXISTS (
                 SELECT 1 FROM stock_movements sm
                 WHERE sm.warehouse_id = b.warehouse_id AND IFNULL(sm.warehouse_location_id, 0) = b.location_key
-                  AND sm.product_id = b.product_id AND sm.movement_type <> ?
+                  AND sm.product_id = b.product_id AND sm.movement_type NOT IN (?, ?, ?)
             )
-        ', [$organizationId, $loss, $organizationId, $loss]);
+        ', [$organizationId, $loss, ...$valueOnly, $organizationId, $loss, ...$valueOnly]);
 
         return array_map(fn (object $row) => [
             'check' => 'balance_vs_ledger',
@@ -83,14 +84,14 @@ final class InventoryReconciler
             LEFT JOIN (
                 SELECT product_id,
                        SUM(quantity_in - quantity_out) AS qty,
-                       SUM(CASE WHEN quantity_in > 0 THEN total_value ELSE -total_value END) AS val
+                       SUM(CASE WHEN quantity_in > 0 OR movement_type = ? THEN total_value ELSE -total_value END) AS val
                 FROM stock_movements
                 WHERE organization_id = ? AND movement_type NOT IN (?, ?)
                 GROUP BY product_id
             ) m ON m.product_id = p.product_id
             WHERE p.organization_id = ?
               AND (p.quantity <> COALESCE(m.qty, 0) OR p.total_value <> COALESCE(m.val, 0))
-        ', [$organizationId, MovementType::TransferOut->value, MovementType::TransferIn->value, $organizationId]);
+        ', [MovementType::LandedCostIn->value, $organizationId, MovementType::TransferOut->value, MovementType::TransferIn->value, $organizationId]);
 
         $issues = [];
         foreach ($rows as $row) {

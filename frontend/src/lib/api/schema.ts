@@ -4,6 +4,143 @@
  */
 
 export interface paths {
+    "/accounts-receivable/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Receivables dashboard */
+        get: operations["v1.accounts-receivable.dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Customer receivable accounts with balance, overdue and available credit.
+         *     Filters: search, representative_id, has_balance
+         */
+        get: operations["v1.accounts-receivable.customers.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers/{customer}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.customers.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers/{customer}/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ledger entries with running balance. Filters: date_from, date_to */
+        get: operations["v1.accounts-receivable.customers.transactions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers/{customer}/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Raw ledger entries of the customer (newest first) */
+        get: operations["v1.accounts-receivable.customers.entries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers/{customer}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Receivable invoices of the customer. Filter: status (open|paid|overdue|partially_paid|unpaid|disputed) */
+        get: operations["v1.accounts-receivable.customers.invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers/{customer}/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Customer statement. Query: date_from, date_to, mode (all|outstanding) */
+        get: operations["v1.accounts-receivable.customers.statement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/customers/{customer}/ageing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.customers.ageing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/audit-logs": {
         parameters: {
             query?: never;
@@ -163,6 +300,105 @@ export interface paths {
         /** Update (or activate / deactivate) a branch */
         put: operations["v1.branches.update"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/cost-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configurable cost categories. Created with a starting set on first use */
+        get: operations["v1.imports.categories.index"];
+        put?: never;
+        post: operations["v1.imports.categories.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/cost-categories/{category}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["v1.imports.categories.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Charges of a shipment (freight, customs, insurance, handling and other), with their rate snapshots and classification */
+        get: operations["v1.imports.shipments.costs.index"];
+        put?: never;
+        post: operations["v1.imports.shipments.costs.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/costs/{cost}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.costs.show"];
+        put: operations["v1.imports.shipments.costs.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/costs/{cost}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.costs.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/costs/{cost}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm (or change, with a note) whether the charge enters inventory cost */
+        post: operations["v1.imports.shipments.costs.review"];
         delete?: never;
         options?: never;
         head?: never;
@@ -363,6 +599,669 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/customer-returns/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List customer credit notes. Search: number, customer, return number. Filters: status, customer_id, customer_return_id, date_from, date_to */
+        get: operations["v1.customer-returns.credit-notes.index"];
+        put?: never;
+        /** Credit accepted goods of a completed return. Never more than accepted and not yet credited. No refund or settlement is made */
+        post: operations["v1.customer-returns.credit-notes.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/credit-notes/{customerCreditNote}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.credit-notes.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/credit-notes/{customerCreditNote}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.credit-notes.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/credit-notes/{customerCreditNote}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.credit-notes.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/credit-notes/{customerCreditNote}/issue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.credit-notes.issue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/credit-notes/{customerCreditNote}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.credit-notes.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Issued invoices the user may raise a return against. Search: invoice number, customer. Needs customer_returns.create */
+        get: operations["v1.customer-returns.invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/eligible-lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The lines of an issued invoice with how much of each can still be returned */
+        get: operations["v1.customer-returns.eligible-lines"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List customer returns. Search: number, customer name or code, invoice number.
+         *     Filters: status, customer_id, sales_invoice_id, date_from, date_to. Sort: created_at, return_date, number
+         */
+        get: operations["v1.customer-returns.index"];
+        put?: never;
+        post: operations["v1.customer-returns.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.show"];
+        put: operations["v1.customer-returns.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/return-to-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.return-to-draft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.customer-returns.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record the quantities that physically arrived. Moves no stock */
+        post: operations["v1.customer-returns.receive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/inspect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Inspect the goods: rejected quantity and the disposition of the rest. Moves no stock */
+        post: operations["v1.customer-returns.inspect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/{customerReturn}/dispose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post the inspected goods to stock (through the stock ledger) and complete the return. Never by the inspector */
+        post: operations["v1.customer-returns.dispose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Counts of return work waiting for someone. No money */
+        get: operations["v1.customer-returns.reports.dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.returns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/pending-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.pending-approval"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/awaiting-receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.awaiting-receipt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/awaiting-inspection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.awaiting-inspection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/awaiting-disposal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.awaiting-disposal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/returns-by-reason": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.by-reason"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/returns-by-customer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.by-customer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/returns-by-product": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.by-product"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/monthly-returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.monthly"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/rejected-goods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returned goods the inspection did not accept, with the inspector's note */
+        get: operations["v1.customer-returns.reports.rejected-goods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/dispositions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Accepted goods by what happened to them (posted dispositions only) */
+        get: operations["v1.customer-returns.reports.dispositions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/restocked-goods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Goods put back into saleable stock, at their original dispatch cost */
+        get: operations["v1.customer-returns.reports.restocked"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/quarantine-stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock held in locations that are not saleable (quarantine, damaged, scrap awaiting write-off), as it is now */
+        get: operations["v1.customer-returns.reports.quarantine-stock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/scrap-write-offs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scrapped goods and the draft stock adjustment that must be approved to write them off */
+        get: operations["v1.customer-returns.reports.scrap-write-offs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.credit-notes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/uncredited-returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Accepted goods on completed returns that no credit note covers yet */
+        get: operations["v1.customer-returns.reports.uncredited"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/warranty-claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.customer-returns.reports.warranty-claims"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reports/return-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returned quantity as a share of invoiced quantity, per product (active returns only) */
+        get: operations["v1.customer-returns.reports.return-rate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Work counts, arrivals and cost overview. Cost figures need import_costs.view;
+         *     landed-cost counts need landed_costs.view
+         */
+        get: operations["v1.imports.dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/dashboard/summary": {
         parameters: {
             query?: never;
@@ -372,6 +1271,54 @@ export interface paths {
         };
         /** Summary figures for the admin dashboard */
         get: operations["v1.dashboard.summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.documents.index"];
+        put?: never;
+        post: operations["v1.imports.shipments.documents.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/documents/{attachment}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.documents.remove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/documents/{attachment}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.documents.download"];
         put?: never;
         post?: never;
         delete?: never;
@@ -411,6 +1358,58 @@ export interface paths {
          */
         put: operations["v1.document-sequences.update"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/exchange-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Exchange-rate history (append-only)
+         * @description Filters: currency_code, rate_type, status, date_from, date_to. Sort: effective_date, created_at.
+         */
+        get: operations["v1.imports.rates.index"];
+        put?: never;
+        post: operations["v1.imports.rates.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/exchange-rates/{rate}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.rates.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/exchange-rates/{rate}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.rates.reject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -465,6 +1464,179 @@ export interface paths {
         get: operations["v1.files.download"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List goods received notes
+         * @description Search: number, delivery note reference. Filters: status, supplier_id, warehouse_id, purchase_order_id,
+         *     product_id, part_number, date_from, date_to, outstanding (1 = not yet posted).
+         *     Sort: created_at, received_date, number.
+         */
+        get: operations["v1.purchasing.grn.index"];
+        put?: never;
+        /** Record a delivery against an approved purchase order (draft; no stock change) */
+        post: operations["v1.purchasing.grn.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a receipt with ordered, previously received, current, accepted and rejected quantities */
+        get: operations["v1.purchasing.grn.show"];
+        /** Change a draft receipt */
+        put: operations["v1.purchasing.grn.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/stock-impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock impact review: what posting would add per line, on top of the current balance */
+        get: operations["v1.purchasing.grn.stock-impact"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.grn.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.grn.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.grn.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (never the creator or the submitter) */
+        post: operations["v1.purchasing.grn.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.grn.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post to stock: accepted quantities enter the warehouse through the stock ledger */
+        post: operations["v1.purchasing.grn.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/goods-received-notes/{goodsReceivedNote}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse a posted receipt (reason required) */
+        post: operations["v1.purchasing.grn.reverse"];
         delete?: never;
         options?: never;
         head?: never;
@@ -663,6 +1835,170 @@ export interface paths {
         get: operations["v1.inventory-reports.valuation"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/landed-costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Landed-cost calculations of the organisation (filter status, shipment_id) */
+        get: operations["v1.imports.landed-costs.all"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.landed-costs.index"];
+        put?: never;
+        /** Prepare a draft calculation from the shipment's items and unallocated charges */
+        post: operations["v1.imports.shipments.landed-costs.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.landed-costs.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/recalculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.landed-costs.recalculate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.landed-costs.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (never the preparer or the submitter) */
+        post: operations["v1.imports.shipments.landed-costs.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.landed-costs.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.landed-costs.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post the approved calculation to inventory valuation (value only, once) */
+        post: operations["v1.imports.shipments.landed-costs.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/landed-costs/{calculation}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.landed-costs.reverse"];
         delete?: never;
         options?: never;
         head?: never;
@@ -881,6 +2217,360 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/accounts-receivable/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List payments. Search: number, reference, customer. Filters: status, method, customer_id, representative_id, date_from, date_to */
+        get: operations["v1.accounts-receivable.payments.index"];
+        put?: never;
+        /**
+         * Record a payment (draft). Cheques need the `cheque` block and customer_cheques.record.
+         *     Optional `allocations` reserve invoices; the amount may exceed them (the rest is an advance)
+         */
+        post: operations["v1.accounts-receivable.payments.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.payments.show"];
+        put: operations["v1.accounts-receivable.payments.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status history of a payment */
+        get: operations["v1.accounts-receivable.payments.events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.payments.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cashier verification. Bank transfers need bank_transfers.verify; cash needs customer_payments.verify_cash;
+         *     a cheque is accepted into pending clearance. `received_amount` records what was really received
+         */
+        post: operations["v1.accounts-receivable.payments.verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.payments.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.payments.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/eligible-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open invoices of the payment's customer in the order a strategy would fill them. Query: strategy */
+        get: operations["v1.accounts-receivable.payments.eligible-invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/allocations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Allocate to invoices: explicit `allocations`, or an explicit `strategy` (oldest_due_first | oldest_invoice_first) */
+        post: operations["v1.accounts-receivable.payments.allocate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/allocations/{allocation}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.payments.allocations.release"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The receipt of a verified payment. A receipt keeps the payment number and content however often it is printed */
+        get: operations["v1.accounts-receivable.payments.receipt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/payments/{payment}/receipt/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Log a print/reprint of the receipt (no financial effect) */
+        post: operations["v1.accounts-receivable.payments.receipt.print"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/bank-transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bank transfers only (same records as payments, method = bank_transfer) */
+        get: operations["v1.accounts-receivable.bank-transfers.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Collections made by sales representatives */
+        get: operations["v1.accounts-receivable.collections.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/discrepancies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.discrepancies.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/discrepancies/{discrepancy}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.discrepancies.resolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/cheques": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cheques. Filters: status, customer_id */
+        get: operations["v1.accounts-receivable.cheques.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/cheques/{cheque}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.cheques.show"];
+        put: operations["v1.accounts-receivable.cheques.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/cheques/{cheque}/deposit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.cheques.deposit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/cheques/{cheque}/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record clearance: this is when the customer's receivable is reduced */
+        post: operations["v1.accounts-receivable.cheques.clear"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/cheques/{cheque}/dishonour": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.cheques.dishonour"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/permissions": {
         parameters: {
             query?: never;
@@ -892,6 +2582,222 @@ export interface paths {
         get: operations["v1.permissions.index"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/pending-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Issued invoices not yet posted to receivables */
+        get: operations["v1.accounts-receivable.pending-invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/invoices/post-pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post every issued invoice that is still pending */
+        post: operations["v1.accounts-receivable.invoices.post-pending"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/invoices/{salesInvoice}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post one issued invoice to the customer ledger (idempotent: a posted invoice is refused with 409) */
+        post: operations["v1.accounts-receivable.invoices.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/invoices/{salesInvoice}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse the posting of an invoice that has no allocations (reason required) */
+        post: operations["v1.accounts-receivable.invoices.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Credit notes (issued) with their financial posting state. Filter: posting_status */
+        get: operations["v1.accounts-receivable.credit-notes.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/credit-notes/{creditNote}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post an issued credit note: reduces the receivable and applies to the original invoice as far as it still owes */
+        post: operations["v1.accounts-receivable.credit-notes.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/credit-postings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.credit-postings.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/credit-postings/{posting}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.credit-postings.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/credit-postings/{posting}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.credit-postings.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/credit-postings/{posting}/allocate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Apply part of a posted credit to invoices */
+        post: operations["v1.accounts-receivable.credit-postings.allocate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.accounts-receivable.adjustments.index"];
+        put?: never;
+        /** Request an adjustment; a different user approves it. Amounts are never typed as a new balance */
+        post: operations["v1.accounts-receivable.adjustments.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/adjustments/{adjustment}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.adjustments.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/adjustments/{adjustment}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.accounts-receivable.adjustments.reject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1157,6 +3063,590 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/purchasing/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List purchase orders
+         * @description Search: number, supplier reference, internal reference. Filters: status, supplier_id, warehouse_id,
+         *     product_id, part_number, date_from, date_to, open (1 = approved and not yet fully received).
+         *     Sort: created_at, order_date, number, expected_delivery_date.
+         */
+        get: operations["v1.purchasing.orders.index"];
+        put?: never;
+        /** Create a draft purchase order. It does not change stock */
+        post: operations["v1.purchasing.orders.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an order with its lines and receiving progress */
+        get: operations["v1.purchasing.orders.show"];
+        /** Replace the header and lines of a draft or rejected order */
+        put: operations["v1.purchasing.orders.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Approval and status history (oldest first) */
+        get: operations["v1.purchasing.orders.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Field-level change history */
+        get: operations["v1.purchasing.orders.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit (or resubmit after rejection) for approval */
+        post: operations["v1.purchasing.orders.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (never the creator or the submitter) */
+        post: operations["v1.purchasing.orders.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a submitted order (reason required) */
+        post: operations["v1.purchasing.orders.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an order; after approval a reason is required and received quantities stay */
+        post: operations["v1.purchasing.orders.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close an approved order that will receive no more goods */
+        post: operations["v1.purchasing.orders.close"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Revisions of an order */
+        get: operations["v1.purchasing.orders.revisions.index"];
+        put?: never;
+        /** Request a revision of an approved order (another user must approve it) */
+        post: operations["v1.purchasing.orders.revisions.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/revisions/{revision}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a revision and apply it (never the requester) */
+        post: operations["v1.purchasing.orders.revisions.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/revisions/{revision}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a revision (reason required) */
+        post: operations["v1.purchasing.orders.revisions.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/purchase-orders/{purchaseOrder}/revisions/{revision}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw a pending revision */
+        post: operations["v1.purchasing.orders.revisions.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Counts for the purchasing home page (no money unless permitted) */
+        get: operations["v1.purchasing.reports.dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Purchase orders with their status and values */
+        get: operations["v1.purchasing.reports.orders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/outstanding-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Order lines still waiting for goods (approved or partly received) */
+        get: operations["v1.purchasing.reports.outstanding-orders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/goods-received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Goods received notes */
+        get: operations["v1.purchasing.reports.receipts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/pending-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Received quantity not yet invoiced (accepted goods on posted receipts) */
+        get: operations["v1.purchasing.reports.pending-invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/supplier-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Supplier invoices */
+        get: operations["v1.purchasing.reports.invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/overdue-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payable invoices past their due date */
+        get: operations["v1.purchasing.reports.overdue-invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/payables-ageing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Outstanding payables per supplier in age buckets (current, 1-30, 31-60, 61-90, 90+ days past due) */
+        get: operations["v1.purchasing.reports.ageing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/supplier-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Supplier payments */
+        get: operations["v1.purchasing.reports.payments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/cheques": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cheque payments and where each stands */
+        get: operations["v1.purchasing.reports.cheques"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/payables-by-supplier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payable balance per supplier from posted invoices, credit notes and payments */
+        get: operations["v1.purchasing.reports.payables-by-supplier"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/supplier-purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Purchase value per supplier (posted invoices) in a period */
+        get: operations["v1.purchasing.reports.supplier-purchases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/price-variances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Three-way matching findings (price, quantity and total variances) on invoices */
+        get: operations["v1.purchasing.reports.price-variances"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/rejected-goods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rejected or damaged goods recorded on receipts */
+        get: operations["v1.purchasing.reports.rejected-goods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Supplier credit notes */
+        get: operations["v1.purchasing.reports.credit-notes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/reports/monthly-purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Purchase orders per month (count and value, excluding drafts and rejected/cancelled) */
+        get: operations["v1.purchasing.reports.monthly-purchases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/reports/{report}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.reports.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Names of the available receivable reports */
+        get: operations["v1.accounts-receivable.reports.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/accounts-receivable/reports/{report}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Run a report. Filters: date_from, date_to, as_of, customer_id, representative_id, method */
+        get: operations["v1.accounts-receivable.reports.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Return reasons. Anyone who can see or raise returns can list them; managing needs customer_return_reasons.manage */
+        get: operations["v1.customer-returns.reasons.index"];
+        put?: never;
+        post: operations["v1.customer-returns.reasons.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customer-returns/reasons/{reason}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["v1.customer-returns.reasons.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/roles": {
         parameters: {
             query?: never;
@@ -1189,6 +3679,1149 @@ export interface paths {
         post?: never;
         /** Delete a custom role that is not assigned to anyone */
         delete: operations["v1.roles.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List dispatches. Search: number, delivery reference, vehicle, order number.
+         *     Filters: status, warehouse_id, sales_order_id, date_from, date_to. Sort: created_at, dispatch_date, number
+         */
+        get: operations["v1.sales.dispatches.index"];
+        put?: never;
+        /** Create a draft dispatch of reserved quantities (no stock change until posted) */
+        post: operations["v1.sales.dispatches.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches/{salesDispatch}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.dispatches.show"];
+        /** Change a draft dispatch. Posted dispatches are immutable */
+        put: operations["v1.sales.dispatches.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches/{salesDispatch}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.dispatches.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches/{salesDispatch}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.dispatches.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches/{salesDispatch}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.dispatches.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches/{salesDispatch}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post to stock: the dispatched quantities leave the warehouse through the stock ledger */
+        post: operations["v1.sales.dispatches.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/dispatches/{salesDispatch}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse a posted dispatch (reason required). Refused once invoiced or returned */
+        post: operations["v1.sales.dispatches.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a fully invoiced order as completed */
+        post: operations["v1.sales.orders.complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List sales invoices. Search: number, customer name or code, order number.
+         *     Filters: status, customer_id, sales_order_id, date_from, date_to, payment_terms. Sort: created_at, invoice_date, number, total
+         */
+        get: operations["v1.sales.invoices.index"];
+        put?: never;
+        /** Invoice dispatched quantities. Never more than dispatched and not yet invoiced. Needs sales_invoices.create */
+        post: operations["v1.sales.invoices.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/invoices/{salesInvoice}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.invoices.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/invoices/{salesInvoice}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.invoices.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/invoices/{salesInvoice}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.invoices.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/invoices/{salesInvoice}/issue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.invoices.issue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/invoices/{salesInvoice}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an invoice and release its quantities for re-invoicing (reason required) */
+        post: operations["v1.sales.invoices.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Customers the user may serve (assigned to their representative record, or all with sales_orders.view_all)
+         * @description Search: code, shop name, owner name, phone. Credit figures need sales_orders.view_credit;
+         *     outstanding is null while no receivables data exists (Stage 2.8).
+         */
+        get: operations["v1.sales.customers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The price that would apply today, by customer-independent channel and payment terms. Needs sales_orders.view_prices
+         * @description Query: sales_channel, payment_terms, product_ids[] (public ids).
+         */
+        get: operations["v1.sales.pricing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stock on hand, reserved and available at one warehouse
+         * @description Query: warehouse_id (required), search (part number, description, barcode) or product_id.
+         */
+        get: operations["v1.sales.availability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List sales orders (own customers only unless sales_orders.view_all)
+         * @description Search: number, customer name or code, customer reference. Filters: status, sales_channel, payment_terms,
+         *     customer_id, sales_representative_id, warehouse_id, product_id, part_number, date_from, date_to,
+         *     open (1 = approved and not yet fully dispatched).
+         *     Sort: created_at, order_date, number, total.
+         */
+        get: operations["v1.sales.orders.index"];
+        put?: never;
+        /** Create a draft order. Prices are taken from the price lists and totals are calculated here */
+        post: operations["v1.sales.orders.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.orders.show"];
+        /** Change a draft order */
+        put: operations["v1.sales.orders.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.orders.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.orders.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Revisions of an approved order with before and after snapshots */
+        get: operations["v1.sales.orders.revisions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit for approval. Runs the credit check (see credit_check on the order for what could be verified) */
+        post: operations["v1.sales.orders.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (never the creator or the submitter) */
+        post: operations["v1.sales.orders.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.orders.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/return-to-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a submitted order back to draft */
+        post: operations["v1.sales.orders.return-to-draft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an order that has no dispatched goods; releases its reservations */
+        post: operations["v1.sales.orders.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise an approved order (reason required). Never below dispatched or invoiced quantities */
+        post: operations["v1.sales.orders.revise"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/reserve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reserve stock at the order warehouse. Partial when stock is short; never over-reserves */
+        post: operations["v1.sales.orders.reserve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/orders/{salesOrder}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Release reservations (whole order, one line, or part of a line) */
+        post: operations["v1.sales.orders.release"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/picks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List picking lists. Search: number, order number. Filters: status, warehouse_id, sales_order_id. Sort: created_at, number */
+        get: operations["v1.sales.picks.index"];
+        put?: never;
+        /** Generate a picking list from what is reserved for an order and not yet on an open list */
+        post: operations["v1.sales.picks.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/picks/{salesPick}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.picks.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/picks/{salesPick}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.picks.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/picks/{salesPick}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm picked quantities (partial picking records the shortage) */
+        post: operations["v1.sales.picks.confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/picks/{salesPick}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.picks.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List quotations (own customers only unless sales_orders.view_all)
+         * @description Search: number, customer name or code. Filters: status, customer_id, warehouse_id, date_from, date_to,
+         *     expiring_before (valid_until on or before the date). Sort: created_at, quotation_date, valid_until, number.
+         */
+        get: operations["v1.sales.quotations.index"];
+        put?: never;
+        post: operations["v1.sales.quotations.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.quotations.show"];
+        /** Change a draft quotation */
+        put: operations["v1.sales.quotations.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.quotations.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.quotations.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.quotations.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (never the creator or the submitter) */
+        post: operations["v1.sales.quotations.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.quotations.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.sales.quotations.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark as sent to the customer */
+        post: operations["v1.sales.quotations.send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record the customer's acceptance */
+        post: operations["v1.sales.quotations.accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/expire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Expire a quotation whose validity has ended */
+        post: operations["v1.sales.quotations.expire"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise an approved or sent quotation: back to draft, the old version is kept as a revision */
+        post: operations["v1.sales.quotations.revise"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/quotations/{salesQuotation}/convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Convert an accepted quotation to a draft sales order with the quoted prices.
+         *     Idempotent: converting again returns the same order (200 instead of 201)
+         */
+        post: operations["v1.sales.quotations.convert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Counts of work waiting for someone. No money */
+        get: operations["v1.sales.reports.dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.quotations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/quotation-conversion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quotations per status with the value and how many became orders */
+        get: operations["v1.sales.reports.quotation-conversion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.orders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/pending-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.pending-approval"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/open-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Order lines still waiting to be dispatched */
+        get: operations["v1.sales.reports.open-orders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/backorders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Approved quantity with no stock reserved: shortages and backorders */
+        get: operations["v1.sales.reports.backorders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/reservations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock currently held for orders, by order line */
+        get: operations["v1.sales.reports.reservations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/picking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.picking"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/dispatches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.dispatches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/dispatched-not-invoiced": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Posted dispatch quantity not yet invoiced (net of cancelled invoices) */
+        get: operations["v1.sales.reports.dispatched-not-invoiced"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/sales-by-customer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.by-customer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/sales-by-representative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.by-representative"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/sales-by-channel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.by-channel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/sales-by-product": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.by-product"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/monthly-sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sales.reports.monthly"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/price-overrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lines sold at a manually overridden price, with the reason */
+        get: operations["v1.sales.reports.price-overrides"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sales/reports/credit-overrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Orders approved past the customer credit limit by an authorised override */
+        get: operations["v1.sales.reports.credit-overrides"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1331,6 +4964,276 @@ export interface paths {
         /** Re-activate an inactive representative */
         post: operations["v1.sales-representatives.activate"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List import shipments
+         * @description Search: number, name, tracking reference, bill of lading, airway bill, container number.
+         *     Filters: status, supplier_id, warehouse_id, shipment_type, eta_from, eta_to, open (1 = not closed or cancelled).
+         *     Sort: created_at, number, estimated_arrival_date.
+         */
+        get: operations["v1.imports.shipments.index"];
+        put?: never;
+        /** Register a shipment (draft). It never creates stock */
+        post: operations["v1.imports.shipments.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.show"];
+        /** Change a shipment: every header field while draft, tracking details afterwards */
+        put: operations["v1.imports.shipments.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.imports.shipments.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Field-level audit trail of the shipment */
+        get: operations["v1.imports.shipments.audit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (never the creator or the submitter) */
+        post: operations["v1.imports.shipments.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move the shipment to a later step (booked, in transit, arrived, customs, received, closed, cancelled).
+         *     The lifecycle decides what is allowed; received statuses are checked against posted receipts
+         */
+        post: operations["v1.imports.shipments.transition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.orders.link"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/purchase-orders/{order}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1.imports.shipments.orders.unlink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.invoices.link"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/invoices/{invoice}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1.imports.shipments.invoices.unlink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.receipts.link"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/receipts/{receipt}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1.imports.shipments.receipts.unlink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.imports.shipments.items.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/imports/shipments/{shipment}/items/{item}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["v1.imports.shipments.items.update"];
+        post?: never;
+        delete: operations["v1.imports.shipments.items.destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1851,6 +5754,1227 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List suppliers
+         * @description Search: code, name, registration number, contact person, email, phone.
+         *     Filters: code (prefix), name, supplier_type, country_code, city, status, is_active (true = active,
+         *     false = inactive), registration_number, locality (local|foreign: same country as the company or not),
+         *     created_from / created_to / updated_from / updated_to (YYYY-MM-DD) and, with suppliers.view_terms,
+         *     currency, payment_terms, credit (true|false). Sort: name, code, supplier_type, country_code,
+         *     status, created_at, updated_at.
+         */
+        get: operations["v1.suppliers.index"];
+        put?: never;
+        /** Register a supplier. It starts as a draft; submit it for approval when complete */
+        post: operations["v1.suppliers.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard counts (no commercial or financial figures) and the latest registrations */
+        get: operations["v1.suppliers.summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a supplier. Contacts, terms and account blocks appear only with their own permission */
+        get: operations["v1.suppliers.show"];
+        /**
+         * Update the profile. Draft and rejected suppliers need suppliers.update, approved ones
+         *     suppliers.update_approved; a supplier under review cannot be edited
+         */
+        put: operations["v1.suppliers.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Change history of the supplier and everything under it (newest first). Events about terms,
+         *     bank details, documents, contacts and accounts are shown only to users who may view those
+         */
+        get: operations["v1.suppliers.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/approval-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Approval history: every lifecycle action with who did it, when and why (newest first) */
+        get: operations["v1.suppliers.approval-history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit a draft for approval (needs an address, a way to reach the supplier and commercial terms) */
+        post: operations["v1.suppliers.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/resubmit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a rejected supplier back for approval */
+        post: operations["v1.suppliers.resubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a supplier that is pending approval. Creates its payables account */
+        post: operations["v1.suppliers.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a supplier that is pending approval (reason required) */
+        post: operations["v1.suppliers.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate an approved or inactive supplier so purchasing can use it */
+        post: operations["v1.suppliers.activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deactivate an active supplier (reason required). Existing documents and balances are untouched */
+        post: operations["v1.suppliers.deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The supplier's account (created when the supplier is approved) */
+        get: operations["v1.suppliers.account.show"];
+        /** Edit the account's internal notes. Balances cannot be edited */
+        put: operations["v1.suppliers.account.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/account/balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Balance, outstanding payable and outstanding invoices. Where the figures do not exist yet
+         *     `available` is false and amounts are null (never a fake zero)
+         */
+        get: operations["v1.suppliers.account.balance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/account/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ledger entries of the account (newest first). `meta.available` is false until entries can exist.
+         *     Filters: from, to (YYYY-MM-DD)
+         */
+        get: operations["v1.suppliers.account.transactions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/account/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Statement for a period: opening balance, entries with a running balance, closing balance.
+         *     Parameters: from, to (YYYY-MM-DD, required)
+         */
+        get: operations["v1.suppliers.account.statement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/bank-accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the supplier's bank accounts */
+        get: operations["v1.suppliers.bank-accounts.index"];
+        put?: never;
+        /** Add a bank account. The first one becomes the default */
+        post: operations["v1.suppliers.bank-accounts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/bank-accounts/{bankAccount}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit a bank account. Leave account_number / iban out to keep the stored values */
+        put: operations["v1.suppliers.bank-accounts.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/bank-accounts/{bankAccount}/default": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Make an active account the default */
+        post: operations["v1.suppliers.bank-accounts.default"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/bank-accounts/{bankAccount}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.suppliers.bank-accounts.activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/bank-accounts/{bankAccount}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.suppliers.bank-accounts.deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List a supplier's contacts: the primary one first, then active, then inactive */
+        get: operations["v1.suppliers.contacts.index"];
+        put?: never;
+        /** Add a contact. The first active contact becomes primary automatically */
+        post: operations["v1.suppliers.contacts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/contacts/{contact}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit a contact's details */
+        put: operations["v1.suppliers.contacts.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/contacts/{contact}/primary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Make an active contact the primary one (the previous primary is demoted in the same transaction) */
+        post: operations["v1.suppliers.contacts.primary"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/contacts/{contact}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate a contact */
+        post: operations["v1.suppliers.contacts.activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/contacts/{contact}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deactivate a contact. It stays on record; a primary contact stops being primary */
+        post: operations["v1.suppliers.contacts.deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List supplier credit notes
+         * @description Search: number, supplier credit note number. Filters: status, reason_type, supplier_id,
+         *     supplier_invoice_id, date_from, date_to. Sort: created_at, credit_date, number.
+         */
+        get: operations["v1.purchasing.credit-notes.index"];
+        put?: never;
+        post: operations["v1.purchasing.credit-notes.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.credit-notes.show"];
+        put: operations["v1.purchasing.credit-notes.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.credit-notes.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.credit-notes.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.credit-notes.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.credit-notes.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.credit-notes.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.credit-notes.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post the credit to the supplier account (once); applies it to the linked invoice */
+        post: operations["v1.purchasing.credit-notes.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-credit-notes/{supplierCreditNote}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.credit-notes.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the supplier's documents (removed ones only with ?include_removed=1) */
+        get: operations["v1.suppliers.documents.index"];
+        put?: never;
+        /** Attach an uploaded file (upload it first with POST /files, category supplier_document) */
+        post: operations["v1.suppliers.documents.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/documents/{document}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove a document from the supplier (reason required). The upload history stays on record */
+        post: operations["v1.suppliers.documents.remove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/documents/{document}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download a document through the API (authorised and logged) */
+        get: operations["v1.suppliers.documents.download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List supplier invoices
+         * @description Search: invoice number, internal reference. Filters: status, match_status, supplier_id, purchase_order_id,
+         *     date_from, date_to (invoice date), due_from, due_to, unpaid (1 = posted with a balance), overdue (1).
+         *     Sort: created_at, invoice_date, due_date, internal_reference.
+         */
+        get: operations["v1.purchasing.invoices.index"];
+        put?: never;
+        /** Record a supplier invoice (draft). Rejects a supplier invoice number already recorded for the supplier */
+        post: operations["v1.purchasing.invoices.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an invoice with its lines, receipts and matching findings */
+        get: operations["v1.purchasing.invoices.show"];
+        /** Change a draft or rejected invoice */
+        put: operations["v1.purchasing.invoices.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.invoices.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.invoices.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit for approval; runs the three-way match */
+        post: operations["v1.purchasing.invoices.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/rematch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run the three-way match again */
+        post: operations["v1.purchasing.invoices.rematch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve. With matching variances an exception reason is required */
+        post: operations["v1.purchasing.invoices.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.invoices.reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/dispute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.invoices.dispute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.invoices.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post to the supplier account (a payable); once only */
+        post: operations["v1.purchasing.invoices.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-invoices/{supplierInvoice}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse a posted invoice that has no payments or credits applied */
+        post: operations["v1.purchasing.invoices.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List supplier payments
+         * @description Search: number, transaction reference. Filters: status, method, cheque_status, supplier_id,
+         *     date_from, date_to, unallocated (1 = has an unallocated amount, i.e. an advance).
+         *     Sort: created_at, payment_date, number, amount.
+         */
+        get: operations["v1.purchasing.payments.index"];
+        put?: never;
+        /** Record a payment (draft), optionally with allocations to invoices */
+        post: operations["v1.purchasing.payments.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.payments.show"];
+        /** Change a draft payment */
+        put: operations["v1.purchasing.payments.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.payments.approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.purchasing.payments.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/allocations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Allocate (more of) the payment to invoices; a posted payment settles them at once */
+        post: operations["v1.purchasing.payments.allocate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/allocations/{allocation}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Release a planned (not yet applied) allocation */
+        post: operations["v1.purchasing.payments.allocations.release"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.payments.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.payments.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post to the supplier account (not for cheques: record clearance instead) */
+        post: operations["v1.purchasing.payments.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.payments.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/cheque/deposit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.payments.cheque.deposit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/cheque/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cheque cleared: posts the payment to the supplier account */
+        post: operations["v1.purchasing.payments.cheque.clear"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/cheque/bounce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cheque bounced (reason required): reverses the payment if it had cleared */
+        post: operations["v1.purchasing.payments.cheque.bounce"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchasing/supplier-payments/{supplierPayment}/cheque/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.purchasing.payments.cheque.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/reports/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Totals: suppliers by status, local/foreign, type and (with suppliers.view_terms) credit suppliers; plus the country breakdown */
+        get: operations["v1.suppliers.reports.summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/reports/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suppliers per lifecycle status */
+        get: operations["v1.suppliers.reports.status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/reports/type-country": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Supplier type by country, with how many of each are active */
+        get: operations["v1.suppliers.reports.type-country"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/reports/listing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supplier listing as a report: the same rows and filters as the list, with `meta.totals`
+         *     (count by status) over every matching row, not only this page
+         */
+        get: operations["v1.suppliers.reports.listing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The terms in force today, and versions scheduled to start later */
+        get: operations["v1.suppliers.terms.show"];
+        /**
+         * Save new terms as a new effective-dated version (reason required for an approved supplier).
+         *     Earlier versions are never changed
+         */
+        put: operations["v1.suppliers.terms.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suppliers/{supplier}/terms/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every version of the terms, newest first (append-only history) */
+        get: operations["v1.suppliers.terms.history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/units-of-measure": {
         parameters: {
             query?: never;
@@ -2122,11 +7246,83 @@ export interface components {
          */
         AdjustmentReason: "count_variance" | "damaged" | "expired" | "lost_or_stolen" | "found" | "data_correction" | "other";
         /**
+         * AdjustmentStatus
+         * @enum {string}
+         */
+        AdjustmentStatus: "pending" | "approved" | "rejected";
+        /**
+         * AdjustmentType
+         * @enum {string}
+         */
+        AdjustmentType: "debit" | "credit" | "opening_balance";
+        /** AllocatePaymentRequest */
+        AllocatePaymentRequest: {
+            allocations: {
+                invoice_id: string;
+                amount: string;
+            }[];
+        };
+        /**
+         * AllocationMethod
+         * @enum {string}
+         */
+        AllocationMethod: "value" | "quantity" | "weight" | "volume" | "equal" | "manual";
+        /**
+         * App.Modules.AccountsReceivable.Enums.ChequeStatus
+         * @description received -> deposited -> cleared | dishonoured. A cheque can bounce before or after clearing and can be cancelled while it has not cleared. Only "cleared" reduces the customer's receivable (ADR-061).
+         * @enum {string}
+         */
+        "App.Modules.AccountsReceivable.Enums.ChequeStatus": "received" | "deposited" | "cleared" | "dishonoured" | "cancelled" | "reversed";
+        /**
+         * App.Modules.AccountsReceivable.Enums.PaymentMethod
+         * @enum {string}
+         */
+        "App.Modules.AccountsReceivable.Enums.PaymentMethod": "cash" | "bank_transfer" | "cheque" | "other";
+        /**
+         * App.Modules.CustomerReturns.Enums.CreditNoteStatus
+         * @description draft (quantity held) -> issued | cancelled (quantity released). An issued note can still be cancelled until Stage 2.8 posts it.
+         * @enum {string}
+         */
+        "App.Modules.CustomerReturns.Enums.CreditNoteStatus": "draft" | "issued" | "cancelled";
+        /**
+         * App.Modules.Purchasing.Enums.PaymentMethod
+         * @enum {string}
+         */
+        "App.Modules.Purchasing.Enums.PaymentMethod": "cash" | "bank_transfer" | "cheque" | "bank_deposit" | "other";
+        /**
          * ApprovalStatus
          * @description Life cycle of master data that must be approved before use (sales representatives, customers): pending_approval --approve--> active <--activate/deactivate--> inactive          |  ^   reject v  | resubmit        rejected  "Approved" means active or inactive: the record passed approval once.
          * @enum {string}
          */
         ApprovalStatus: "pending_approval" | "active" | "inactive" | "rejected";
+        /** AttachSupplierDocumentRequest */
+        AttachSupplierDocumentRequest: {
+            /** @description Public id of a file uploaded with category supplier_document (by you). */
+            file_id: string;
+            document_type: components["schemas"]["SupplierDocumentType"];
+            title?: string | null;
+            notes?: string | null;
+            /** Format: date */
+            expires_on?: string | null;
+        };
+        /** AttachmentResource */
+        AttachmentResource: {
+            id: string;
+            document_type: components["schemas"]["ImportDocumentType"];
+            document_type_label: string;
+            cost_id?: string | null;
+            notes: string | null;
+            file_name: string;
+            mime_type: string;
+            size: number;
+            removed_at: string | null;
+            removal_reason: string | null;
+            attached_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
         /** AuditLogResource */
         AuditLogResource: {
             id: string;
@@ -2178,6 +7374,71 @@ export interface components {
          * @enum {string}
          */
         BranchType: "head_office" | "warehouse" | "showroom" | "outlet";
+        /** CalculationResource */
+        CalculationResource: {
+            id: string;
+            number: string;
+            status: components["schemas"]["CalculationStatus"];
+            status_label: string;
+            status_reason: string | null;
+            shipment?: {
+                id: string;
+                number: string;
+                name: string;
+                status: string;
+            } | null;
+            currency_code: string;
+            purchase_total: string;
+            capitalized_total: string;
+            excluded_total: string;
+            rounding_total: string;
+            posted_total: string;
+            unabsorbed_total: string;
+            total_landed_cost: string;
+            warnings: {
+                [key: string]: unknown;
+            }[];
+            blockers: string | null;
+            live_warnings: string | null;
+            lines?: {
+                [key: string]: unknown;
+            }[];
+            allocations?: {
+                [key: string]: unknown;
+            }[];
+            /** @description Inputs as they were when the figures were calculated (rates, methods, charges). */
+            snapshot: {
+                [key: string]: unknown;
+            };
+            postings?: {
+                [key: string]: unknown;
+            }[];
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            submitted_at: string | null;
+            approved_at: string | null;
+            posted_at: string | null;
+            reversed_at: string | null;
+            created_at: string;
+        };
+        /**
+         * CalculationStatus
+         * @description draft -> pending_review -> approved -> posted -> reversed (cancelled before posting).
+         * @enum {string}
+         */
+        CalculationStatus: "draft" | "pending_review" | "approved" | "posted" | "reversed" | "cancelled";
+        /**
+         * CapitalizationClass
+         * @description Accounting classification of an import charge (ADR-050). Only the first two classes enter inventory cost; the rest are reported but never capitalised. The class on a charge is a reviewable default, not an accounting ruling: an authorised user confirms or changes it before a calculation can be submitted.
+         * @enum {string}
+         */
+        CapitalizationClass: "capitalized" | "non_recoverable_tax" | "recoverable_tax" | "expense" | "financial";
         /** ChangeCreditTermsRequest */
         ChangeCreditTermsRequest: {
             /** @description Decimal string; 0 = no credit. */
@@ -2191,6 +7452,173 @@ export interface components {
             password: string;
             password_confirmation: string;
         };
+        /**
+         * ChangeSupplierTermsRequest
+         * @description A new version of the supplier's commercial terms. Changing the terms of an
+         *     approved supplier needs a reason (checked in the action, which knows the status).
+         */
+        ChangeSupplierTermsRequest: {
+            payment_terms_type: components["schemas"]["PaymentTermsType"];
+            /** @description ISO 4217 code of the currency the supplier invoices in. */
+            currency_code: string;
+            /** @description Credit terms only. */
+            credit_period_days?: number | null;
+            /** @description Credit terms only; decimal string, 0 = no limit set. */
+            credit_limit?: string | null;
+            /** @description Default payment due period in days (any payment terms). */
+            payment_due_days?: number | null;
+            default_payment_method?: components["schemas"]["PaymentMethod"] | null;
+            payment_instructions?: string | null;
+            payment_terms_notes?: string | null;
+            delivery_terms?: string | null;
+            general_conditions?: string | null;
+            internal_remarks?: string | null;
+            /**
+             * Format: date
+             * @description Defaults to today (organisation business date); cannot be in the past.
+             */
+            effective_from?: string | null;
+            /** @description Why the terms change (required once the supplier is approved). */
+            reason?: string | null;
+        };
+        /**
+         * ChequeStatus
+         * @description pending -> deposited -> cleared. A cheque bounces before or after clearing (after clearing it is reversed in the ledger) and can be cancelled while pending.
+         * @enum {string}
+         */
+        ChequeStatus: "pending" | "deposited" | "cleared" | "bounced" | "cancelled";
+        /** ConfirmPickRequest */
+        ConfirmPickRequest: {
+            lines: {
+                id: string;
+                /** @description Between 0 and the quantity to pick; the difference is recorded as a shortage. */
+                quantity_picked: string;
+                notes?: string | null;
+            }[];
+        };
+        /** CostCategoryResource */
+        CostCategoryResource: {
+            id: string;
+            code: string;
+            name: string;
+            cost_group: components["schemas"]["CostGroup"];
+            capitalization_class: components["schemas"]["CapitalizationClass"];
+            /** @enum {string} */
+            capitalization_class_label: "Capitalised (inventory cost)" | "Non-recoverable tax / duty (inventory cost)" | "Recoverable tax (excluded)" | "Operating expense (excluded)" | "Financial charge (excluded)";
+            enters_inventory_cost: boolean;
+            default_allocation_method: components["schemas"]["AllocationMethod"];
+            is_active: boolean;
+            is_system: boolean;
+        };
+        /**
+         * CostGroup
+         * @description Which landed-cost column an allocated charge lands in.
+         * @enum {string}
+         */
+        CostGroup: "freight" | "customs" | "insurance" | "handling" | "other";
+        /** CostResource */
+        CostResource: {
+            id: string;
+            category?: {
+                id: string;
+                code: string;
+                name: string;
+                cost_group: string;
+            } | null;
+            description: string;
+            vendor_name: string | null;
+            vendor_supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            supplier_invoice?: {
+                id: string;
+                internal_reference: string;
+                /** @enum {string} */
+                status: "draft" | "pending_approval" | "approved" | "rejected" | "posted" | "partially_paid" | "fully_paid" | "cancelled" | "reversed";
+            } | null;
+            invoice_reference: string | null;
+            reference_document: string | null;
+            cost_date: string;
+            amount: string;
+            currency_code: string;
+            exchange_rate: string;
+            exchange_rate_id?: string | null;
+            base_amount: string;
+            capitalization_class: components["schemas"]["CapitalizationClass"];
+            /** @enum {string} */
+            capitalization_class_label: "Capitalised (inventory cost)" | "Non-recoverable tax / duty (inventory cost)" | "Recoverable tax (excluded)" | "Operating expense (excluded)" | "Financial charge (excluded)";
+            enters_inventory_cost: boolean;
+            classification_reviewed: boolean;
+            classification_reviewed_at: string | null;
+            classification_note: string | null;
+            allocation_method: components["schemas"]["AllocationMethod"];
+            manual_allocations: {
+                [key: string]: string;
+            } | null;
+            is_estimate: boolean;
+            assessment_reference: string | null;
+            status: components["schemas"]["CostStatus"];
+            calculation?: {
+                id: string;
+                number: string;
+                /** @enum {string} */
+                status: "draft" | "pending_review" | "approved" | "posted" | "reversed" | "cancelled";
+            } | null;
+            notes: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
+        /**
+         * CostStatus
+         * @enum {string}
+         */
+        CostStatus: "active" | "cancelled";
+        /** CreateCreditNoteRequest */
+        CreateCreditNoteRequest: {
+            customer_return_id: string;
+            /** Format: date */
+            credit_date: string;
+            notes?: string | null;
+            lines: {
+                /** @description Public id of a line of the completed return. */
+                return_line_id: string;
+                /** @description At most the accepted quantity not already credited. */
+                quantity: string;
+            }[];
+        };
+        /** CreatePickRequest */
+        CreatePickRequest: {
+            sales_order_id: string;
+            notes?: string | null;
+        };
+        /** CreateSalesInvoiceRequest */
+        CreateSalesInvoiceRequest: {
+            sales_order_id: string;
+            /** Format: date */
+            invoice_date: string;
+            notes?: string | null;
+            lines: {
+                /** @description Public id of a line of a POSTED dispatch. */
+                dispatch_line_id: string;
+                /** @description At most what is dispatched and not yet invoiced on that line. */
+                quantity: string;
+            }[];
+        };
+        /**
+         * CreditNoteReason
+         * @enum {string}
+         */
+        CreditNoteReason: "price_correction" | "quantity_correction" | "supplier_discount" | "invoice_correction";
+        /**
+         * CreditNoteStatus
+         * @enum {string}
+         */
+        CreditNoteStatus: "draft" | "pending_approval" | "approved" | "rejected" | "posted" | "cancelled" | "reversed";
         /** CurrentUserResource */
         CurrentUserResource: {
             id: string;
@@ -2243,6 +7671,59 @@ export interface components {
             } | null;
             created_at: string;
         };
+        /** CustomerCreditNoteResource */
+        CustomerCreditNoteResource: {
+            id: string;
+            number: string;
+            customer: {
+                code: string;
+                name: string;
+            };
+            customer_return?: {
+                id: string;
+                number: string;
+            } | null;
+            invoice?: {
+                id: string;
+                number: string;
+            } | null;
+            credit_date: string;
+            currency_code: string;
+            subtotal: string;
+            tax_total: string;
+            total: string;
+            notes: string | null;
+            status: components["schemas"]["App.Modules.CustomerReturns.Enums.CreditNoteStatus"];
+            status_label: string;
+            status_reason: string | null;
+            /** @description pending_ar_integration until Stage 2.8 (Accounts Receivable) binds the receivables contract. Nothing is refunded or settled here. */
+            financial_posting_status: string;
+            issued_at: string | null;
+            issued_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            line_count?: number;
+            lines?: {
+                id: string;
+                line_no: number;
+                return_line_id: string | null;
+                product: {
+                    id: string | null;
+                    part_number: string;
+                    description: string;
+                };
+                unit_code: string;
+                quantity: string;
+                unit_price: string;
+                line_total: string;
+            }[];
+            created_at: string;
+        };
         /** CustomerResource */
         CustomerResource: {
             id: string;
@@ -2285,11 +7766,116 @@ export interface components {
             created_at: string;
             updated_at: string;
         };
+        /** CustomerReturnResource */
+        CustomerReturnResource: {
+            id: string;
+            number: string;
+            customer: {
+                code: string;
+                name: string;
+            };
+            invoice?: {
+                id: string;
+                number: string;
+            } | null;
+            order?: {
+                id: string;
+                number: string;
+            } | null;
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            return_date: string;
+            currency_code: string;
+            notes: string | null;
+            status: components["schemas"]["CustomerReturnStatus"];
+            status_label: string;
+            status_reason: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            inspected_by?: {
+                id: string;
+                name: string;
+            } | null;
+            received_at: string | null;
+            inspected_at: string | null;
+            completed_at: string | null;
+            /** @description Stock posting made when the return was posted to stock. */
+            stock_posting: number | null;
+            /** @description Draft stock adjustment raised for scrapped goods, awaiting its own approval. */
+            stock_adjustment_id?: string;
+            line_count?: number;
+            lines?: {
+                id: string;
+                line_no: number;
+                invoice_line_id: string | null;
+                product: {
+                    id: string | null;
+                    part_number: string;
+                    description: string;
+                };
+                unit_code: string;
+                reason: {
+                    id: string;
+                    code: string;
+                    name: string;
+                } | null;
+                quantity_requested: string;
+                quantity_received: string;
+                quantity_rejected: string;
+                quantity_credited: string;
+                unit_price: string | null;
+                unit_cost: string | null;
+                condition_notes: string | null;
+                inspection_notes: string | null;
+                warranty_claim: boolean;
+                supplier_return_reference: string | null;
+                dispositions: {
+                    id: string;
+                    disposition: components["schemas"]["Disposition"];
+                    quantity: string;
+                    location: {
+                        id: string;
+                        code: string;
+                        name: string;
+                    } | null;
+                    total_value: string | null;
+                    posted: boolean;
+                }[];
+            }[];
+            created_at: string;
+        };
+        /**
+         * CustomerReturnStatus
+         * @description draft -> submitted -> approved -> received -> inspected -> completed A return can be rejected at approval, or cancelled any time before its stock is posted. Inspection can be redone until the dispositions are posted.
+         * @enum {string}
+         */
+        CustomerReturnStatus: "draft" | "submitted" | "approved" | "received" | "inspected" | "completed" | "rejected" | "cancelled";
+        /**
+         * DispatchStatus
+         * @description draft -> posted (stock leaves here only) -> reversed. A posted dispatch is immutable.
+         * @enum {string}
+         */
+        DispatchStatus: "draft" | "posted" | "cancelled" | "reversed";
+        /**
+         * Disposition
+         * @description What happens to returned goods that were accepted.  - restock: back into saleable stock at the ORIGINAL dispatch cost  - quarantine / damaged: into a non-saleable location at the original cost, not available to sell  - scrap: into a non-saleable location, then written off through a draft stock adjustment
+         * @enum {string}
+         */
+        Disposition: "restock" | "quarantine" | "damaged" | "scrap";
         /** DocumentSequenceResource */
         DocumentSequenceResource: {
             id: string;
             /** @enum {string} */
-            document_type: "shop_reference" | "sales_rep_reference" | "quotation" | "sales_order" | "invoice" | "payment_receipt" | "return_note" | "refund" | "shipment" | "import_record" | "opening_stock" | "stock_adjustment" | "stock_transfer" | "stock_reversal";
+            document_type: "shop_reference" | "sales_rep_reference" | "quotation" | "sales_order" | "invoice" | "payment_receipt" | "return_note" | "refund" | "shipment" | "import_record" | "opening_stock" | "stock_adjustment" | "stock_transfer" | "stock_reversal" | "supplier_reference" | "purchase_order" | "goods_received_note" | "supplier_invoice" | "supplier_payment" | "supplier_credit_note" | "import_shipment" | "landed_cost_calculation" | "landed_cost_adjustment" | "sales_pick" | "sales_dispatch" | "customer_return" | "customer_credit_note" | "customer_payment" | "customer_adjustment";
             name: string;
             prefix: string;
             format: string;
@@ -2300,17 +7886,42 @@ export interface components {
             next_number_preview: string;
             updated_at: string;
         };
+        /** ExchangeRateResource */
+        ExchangeRateResource: {
+            id: string;
+            currency_code: string;
+            base_currency_code: string;
+            rate: string;
+            effective_date: string;
+            rate_type: components["schemas"]["RateType"];
+            rate_type_label: string;
+            source: string;
+            reference: string | null;
+            status: components["schemas"]["RateStatus"];
+            status_label: string;
+            status_reason: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_at: string | null;
+            created_at: string;
+        };
         /**
          * FileCategory
          * @description What a stored file is. The category decides whether it is sensitive (needs files.view_sensitive to download). Business modules add categories as they need them; sensitive is the safe default for anything personal or financial.
          * @enum {string}
          */
-        FileCategory: "general" | "identity_document" | "business_registration" | "payment_slip" | "financial_document";
+        FileCategory: "general" | "identity_document" | "business_registration" | "payment_slip" | "financial_document" | "supplier_document" | "import_document";
         /** FileRecordResource */
         FileRecordResource: {
             id: string;
             /** @enum {string} */
-            category: "general" | "identity_document" | "business_registration" | "payment_slip" | "financial_document";
+            category: "general" | "identity_document" | "business_registration" | "payment_slip" | "financial_document" | "supplier_document" | "import_document";
             is_sensitive: boolean;
             original_name: string;
             mime_type: string;
@@ -2323,6 +7934,121 @@ export interface components {
         ForgotPasswordRequest: {
             /** Format: email */
             email: string;
+        };
+        /** GoodsReceiptLineResource */
+        GoodsReceiptLineResource: {
+            id: string;
+            line_no: number;
+            purchase_order_line_id?: string;
+            product_id?: string;
+            part_number?: string;
+            description?: string;
+            unit_code: string;
+            location?: {
+                id: string;
+                code: string;
+            } | null;
+            quantity_ordered: string;
+            quantity_previously_received: string;
+            quantity_received: string;
+            quantity_accepted: string;
+            quantity_rejected: string;
+            quantity_damaged: string;
+            quantity_pending_inspection: string;
+            /** @description Purchase cost reference (net of discount, tax excluded); null without purchasing.view_prices. */
+            unit_cost: {
+                amount: string;
+                currency: string;
+            } | null;
+            inspection_notes: string | null;
+            rejection_disposition: string | null;
+        };
+        /** GoodsReceiptResource */
+        GoodsReceiptResource: {
+            id: string;
+            number: string;
+            purchase_order?: {
+                id: string;
+                number: string;
+                status: string;
+                currency_code: string;
+            } | null;
+            /** @description Revision of the order the receipt was made against. */
+            order_revision_no: number;
+            supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            location?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            delivery_note_reference: string | null;
+            received_date: string;
+            received_by?: {
+                id: string;
+                name: string;
+            } | null;
+            notes: string | null;
+            status: components["schemas"]["GoodsReceiptStatus"];
+            status_label: string;
+            status_reason: string | null;
+            line_count?: number;
+            lines?: components["schemas"]["GoodsReceiptLineResource"][];
+            posting?: {
+                id: string;
+                reference_number: string;
+            } | null;
+            posted_at: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
+        /**
+         * GoodsReceiptStatus
+         * @description draft -> submitted -> approved -> posted (stock changes here only) -> reversed.
+         * @enum {string}
+         */
+        GoodsReceiptStatus: "draft" | "submitted" | "approved" | "posted" | "cancelled" | "reversed";
+        /**
+         * ImportDocumentType
+         * @enum {string}
+         */
+        ImportDocumentType: "commercial_invoice" | "packing_list" | "bill_of_lading" | "airway_bill" | "customs_declaration" | "customs_assessment" | "payment_receipt" | "freight_invoice" | "insurance_document" | "clearing_agent_invoice" | "inspection_certificate" | "other";
+        /** InspectReturnRequest */
+        InspectReturnRequest: {
+            lines: {
+                id: string;
+                /** @description Goods not accepted. Rejected plus disposed must equal the quantity received. */
+                quantity_rejected: string;
+                inspection_notes?: string | null;
+                warranty_claim?: boolean;
+                /** @description A reference to a supplier-side return or claim. Nothing is created from it. */
+                supplier_return_reference?: string | null;
+                dispositions: {
+                    disposition: components["schemas"]["Disposition"];
+                    quantity: string;
+                    /** @description Public id of a warehouse location. Quarantine, damaged and scrap need a location that is not saleable. */
+                    location_id?: string | null;
+                }[];
+            }[];
         };
         /** InventorySummaryResource */
         InventorySummaryResource: {
@@ -2360,6 +8086,17 @@ export interface components {
             }[];
         };
         /**
+         * LedgerDirection
+         * @enum {string}
+         */
+        LedgerDirection: "debit" | "credit";
+        /**
+         * LedgerEntryType
+         * @description Kinds of supplier sub-ledger entry. Payables convention: a CREDIT increases what we owe the supplier, a DEBIT reduces it. Which types may be posted is a configuration switch (erp.suppliers.ledger.enabled_entry_types) that the stage owning the source document turns on; none is enabled in Stage 2.2.
+         * @enum {string}
+         */
+        LedgerEntryType: "opening_balance" | "purchase_invoice" | "payment" | "credit_note" | "supplier_return" | "debit_adjustment" | "credit_adjustment" | "reversal";
+        /**
          * LocationType
          * @enum {string}
          */
@@ -2371,11 +8108,16 @@ export interface components {
             password: string;
         };
         /**
+         * MatchStatus
+         * @enum {string}
+         */
+        MatchStatus: "pending_matching" | "matched" | "matched_with_variance" | "disputed" | "approved_with_exception";
+        /**
          * MovementType
          * @description One line of the stock ledger. Each type has a fixed direction and says whether it changes a warehouse balance and/or the product's cost pool. purchase_receipt, sales_dispatch, customer_return and supplier_return are declared so that the purchasing, sales and returns modules can post through the same ledger; nothing in Stage 2.1 creates them.
          * @enum {string}
          */
-        MovementType: "opening_stock" | "adjustment_in" | "adjustment_out" | "transfer_out" | "transfer_in" | "transfer_loss" | "reversal_in" | "reversal_out" | "purchase_receipt" | "sales_dispatch" | "customer_return" | "supplier_return";
+        MovementType: "opening_stock" | "adjustment_in" | "adjustment_out" | "transfer_out" | "transfer_in" | "transfer_loss" | "reversal_in" | "reversal_out" | "purchase_receipt" | "sales_dispatch" | "customer_return" | "supplier_return" | "landed_cost_in" | "landed_cost_out";
         /** OpeningStockBatchResource */
         OpeningStockBatchResource: {
             id: string;
@@ -2486,11 +8228,38 @@ export interface components {
             updated_at: string;
         };
         /**
+         * PaymentMethod
+         * @enum {string}
+         */
+        PaymentMethod: "cash" | "cheque" | "bank_transfer" | "telegraphic_transfer" | "letter_of_credit" | "card" | "other";
+        /**
+         * PaymentStatus
+         * @description draft -> submitted -> verified (posted to the ledger) | rejected. A cheque goes submitted -> pending_clearance (accepted, not money yet) -> verified when it clears. A verified payment can be reversed.
+         * @enum {string}
+         */
+        PaymentStatus: "draft" | "submitted" | "pending_clearance" | "verified" | "rejected" | "reversed";
+        /**
+         * PaymentTerms
+         * @enum {string}
+         */
+        PaymentTerms: "cash" | "credit";
+        /**
+         * PaymentTermsType
+         * @enum {string}
+         */
+        PaymentTermsType: "cash_before_delivery" | "cash_on_delivery" | "credit" | "advance_payment" | "custom";
+        /**
+         * PickStatus
+         * @description open -> completed (every line confirmed) | cancelled.
+         * @enum {string}
+         */
+        PickStatus: "open" | "completed" | "cancelled";
+        /**
          * PostingType
          * @description What kind of event a stock posting records. Later modules add their own cases (purchase_receipt, sales_dispatch, customer_return, supplier_return).
          * @enum {string}
          */
-        PostingType: "opening_stock" | "adjustment" | "transfer_dispatch" | "transfer_receipt" | "transfer_loss" | "reversal";
+        PostingType: "opening_stock" | "adjustment" | "transfer_dispatch" | "transfer_receipt" | "transfer_loss" | "reversal" | "purchase_receipt" | "landed_cost_adjustment" | "sales_dispatch" | "customer_return";
         /** PriceListEntryResource */
         PriceListEntryResource: {
             id: string;
@@ -2609,6 +8378,166 @@ export interface components {
                 currency: string;
             } | null;
         };
+        /** PurchaseOrderLineResource */
+        PurchaseOrderLineResource: {
+            id: string;
+            line_no: number;
+            product_id?: string;
+            part_number: string;
+            description: string;
+            unit_code: string;
+            quantity_ordered: string;
+            /** @description Accepted quantity posted to stock. */
+            quantity_received: string;
+            /** @description Rejected and damaged quantity (never stock). */
+            quantity_rejected: string;
+            quantity_invoiced: string;
+            quantity_outstanding: string;
+            unit_price: {
+                amount: string;
+                currency: string;
+            } | null;
+            discount_amount: {
+                amount: string;
+                currency: string;
+            } | null;
+            tax_rate: string | null;
+            tax_reference: string | null;
+            subtotal: {
+                amount: string;
+                currency: string;
+            } | null;
+            tax_amount: {
+                amount: string;
+                currency: string;
+            } | null;
+            total: {
+                amount: string;
+                currency: string;
+            } | null;
+            added_in_revision: number;
+            notes: string | null;
+        };
+        /** PurchaseOrderResource */
+        PurchaseOrderResource: {
+            id: string;
+            number: string;
+            supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            /** @description The supplier terms version in force when the order was created or submitted. */
+            supplier_terms_id?: string;
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            location?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            order_date: string;
+            expected_delivery_date: string | null;
+            currency_code: string;
+            supplier_reference: string | null;
+            internal_reference: string | null;
+            notes: string | null;
+            status: components["schemas"]["PurchaseOrderStatus"];
+            status_label: string;
+            /** @description Rejection, cancellation or closing reason. */
+            status_reason: string | null;
+            revision_no: number;
+            subtotal: {
+                amount: string;
+                currency: string;
+            } | null;
+            discount_total: {
+                amount: string;
+                currency: string;
+            } | null;
+            tax_total: {
+                amount: string;
+                currency: string;
+            } | null;
+            total: {
+                amount: string;
+                currency: string;
+            } | null;
+            line_count?: number;
+            lines?: components["schemas"]["PurchaseOrderLineResource"][];
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            submitted_by?: {
+                id: string;
+                name: string;
+            } | null;
+            submitted_at: string | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_at: string | null;
+            created_at: string;
+            updated_at: string;
+        };
+        /** PurchaseOrderRevisionResource */
+        PurchaseOrderRevisionResource: {
+            id: string;
+            revision_no: number;
+            status: components["schemas"]["RevisionStatus"];
+            reason: string;
+            /** @description Proposed header fields and line changes (prices hidden without purchasing.view_prices). */
+            proposed: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Order values replaced by the approval. */
+            before: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Order values after the approval. */
+            after: {
+                [key: string]: unknown;
+            } | null;
+            requested_by?: {
+                id: string;
+                name: string;
+            } | null;
+            requested_at: string;
+            decided_by?: {
+                id: string;
+                name: string;
+            } | null;
+            decided_at: string | null;
+            decision_reason: string | null;
+        };
+        /**
+         * PurchaseOrderStatus
+         * @description draft -> pending_approval -> approved -> partially_received -> fully_received -> closed. A rejected order is corrected and resubmitted. Cancelling after goods were received stops the remainder; received quantities and stock stay.
+         * @enum {string}
+         */
+        PurchaseOrderStatus: "draft" | "pending_approval" | "approved" | "rejected" | "partially_received" | "fully_received" | "cancelled" | "closed";
+        /**
+         * QuotationStatus
+         * @description draft -> submitted -> approved -> sent -> accepted -> converted. A quotation past its valid_until becomes expired (explicit action or on the next accept/convert attempt). Revising an approved or sent quotation returns it to draft with a numbered revision.
+         * @enum {string}
+         */
+        QuotationStatus: "draft" | "submitted" | "approved" | "rejected" | "sent" | "accepted" | "expired" | "converted" | "cancelled";
+        /**
+         * RateStatus
+         * @enum {string}
+         */
+        RateStatus: "pending_approval" | "approved" | "rejected";
+        /**
+         * RateType
+         * @description What an exchange rate is for. A shipment or cost must name the rate it uses; rates of different purposes are kept apart and never overwrite each other.
+         * @enum {string}
+         */
+        RateType: "purchase_order" | "supplier_invoice" | "customs" | "freight" | "payment" | "general";
         /**
          * ReasonRequest
          * @description A state change that must be justified (reject, deactivate, reassign...).
@@ -2622,6 +8551,14 @@ export interface components {
             /** @description Public id of an active representative; null removes the assignment. */
             sales_representative_id: string | null;
             reason: string;
+        };
+        /** ReceiveReturnRequest */
+        ReceiveReturnRequest: {
+            lines: {
+                id: string;
+                /** @description What physically arrived (zero if nothing did). Never more than requested. */
+                quantity_received: string;
+            }[];
         };
         /** ReceiveStockTransferRequest */
         ReceiveStockTransferRequest: {
@@ -2653,6 +8590,19 @@ export interface components {
             } | null;
             created_at: string;
         };
+        /** ReleaseReservationRequest */
+        ReleaseReservationRequest: {
+            reason: string;
+            /** @description Release one line only; omit for the whole order. */
+            line_id?: string | null;
+            /** @description Release this quantity only (needs line_id); omit for everything outstanding. */
+            quantity?: string | null;
+        };
+        /** ReserveSalesOrderRequest */
+        ReserveSalesOrderRequest: {
+            /** @description Reserve only these lines (public ids); omit for all. */
+            line_ids?: string[] | null;
+        };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             token: string;
@@ -2661,6 +8611,55 @@ export interface components {
             password: string;
             password_confirmation: string;
         };
+        /** ReturnReasonResource */
+        ReturnReasonResource: {
+            id: string;
+            code: string;
+            name: string;
+            is_active: boolean;
+        };
+        /** ReviseSalesOrderRequest */
+        ReviseSalesOrderRequest: {
+            reason: string;
+            credit_override_reason?: string | null;
+            lines: {
+                /** @description Existing line (public id) to change; omit for a new line. */
+                id?: string | null;
+                product_id?: string | null;
+                quantity: string;
+                unit_price?: string | null;
+                override_reason?: string | null;
+            }[];
+        };
+        /** RevisionRequest */
+        RevisionRequest: {
+            reason: string;
+            header?: {
+                /** Format: date */
+                expected_delivery_date?: string | null;
+                supplier_reference?: string | null;
+                internal_reference?: string | null;
+                notes?: string | null;
+            } | null;
+            lines?: {
+                /** @description Existing line (public id) to change or remove. */
+                line_id?: string | null;
+                /** @description New line: public product id (when line_id is absent). */
+                product_id?: string | null;
+                remove?: boolean | null;
+                quantity_ordered?: string | null;
+                unit_price?: string | null;
+                discount_amount?: string | null;
+                tax_rate?: string | null;
+                tax_reference?: string | null;
+                notes?: string | null;
+            }[] | null;
+        };
+        /**
+         * RevisionStatus
+         * @enum {string}
+         */
+        RevisionStatus: "pending" | "approved" | "rejected" | "cancelled";
         /** RoleResource */
         RoleResource: {
             id: string;
@@ -2673,6 +8672,331 @@ export interface components {
             users_count?: number;
             created_at: string;
             updated_at: string;
+        };
+        /**
+         * SalesChannel
+         * @enum {string}
+         */
+        SalesChannel: "wholesale" | "retail";
+        /** SalesDispatchResource */
+        SalesDispatchResource: {
+            id: string;
+            number: string;
+            order?: {
+                id: string;
+                number: string;
+                status: string;
+            } | null;
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            dispatch_date: string;
+            transport_method: string | null;
+            vehicle_number: string | null;
+            driver_name: string | null;
+            delivery_address: string | null;
+            delivery_reference: string | null;
+            notes: string | null;
+            status: components["schemas"]["DispatchStatus"];
+            status_label: string;
+            status_reason: string | null;
+            posting?: {
+                id: string;
+                reference_number: string;
+            } | null;
+            posted_at: string | null;
+            posted_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            lines?: {
+                id: string;
+                line_no: number;
+                order_line_id: string | null;
+                product: {
+                    id: string | null;
+                    part_number: string | null;
+                    description: string | null;
+                };
+                unit_code: string | null;
+                location: {
+                    id: string;
+                    code: string;
+                } | null;
+                quantity: string;
+                quantity_invoiced: string;
+                quantity_returned: string;
+                unit_cost: string | null;
+                total_cost: string | null;
+            }[];
+            created_at: string;
+        };
+        /** SalesHistoryResource */
+        SalesHistoryResource: {
+            id: string;
+            action: string;
+            from_status: string;
+            to_status: string;
+            reason: string;
+            actor?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
+        /** SalesInvoiceResource */
+        SalesInvoiceResource: {
+            id: string;
+            number: string;
+            order?: {
+                id: string;
+                number: string;
+            } | null;
+            customer: {
+                code: string;
+                name: string;
+                billing_address: string | null;
+            };
+            payment_terms: components["schemas"]["PaymentTerms"];
+            credit_period_days: number;
+            invoice_date: string;
+            due_date: string | null;
+            currency_code: string;
+            subtotal: string;
+            tax_total: string;
+            total: string;
+            notes: string | null;
+            status: components["schemas"]["SalesInvoiceStatus"];
+            status_label: string;
+            status_reason: string | null;
+            /** @description pending_ar_integration until Stage 2.8: no receivable, ledger entry or payment exists for this invoice. */
+            financial_posting_status: string;
+            issued_at: string | null;
+            issued_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            line_count?: number;
+            lines?: {
+                id: string;
+                line_no: number;
+                dispatch_line_id: string | null;
+                dispatch_number: string | null;
+                product: {
+                    id: string | null;
+                    part_number: string;
+                    description: string;
+                };
+                unit_code: string;
+                quantity: string;
+                list_price: string;
+                unit_price: string;
+                line_total: string;
+                quantity_returned: string;
+            }[];
+            created_at: string;
+        };
+        /**
+         * SalesInvoiceStatus
+         * @description draft (quantities are held) -> issued | cancelled (quantities are released).
+         * @enum {string}
+         */
+        SalesInvoiceStatus: "draft" | "issued" | "cancelled";
+        /** SalesOrderResource */
+        SalesOrderResource: {
+            id: string;
+            number: string;
+            customer: {
+                id?: string;
+                code: string;
+                name: string;
+            };
+            delivery_address: string | null;
+            sales_representative?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            sales_channel: components["schemas"]["SalesChannel"];
+            payment_terms: components["schemas"]["PaymentTerms"];
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            order_date: string;
+            required_date: string | null;
+            customer_reference: string | null;
+            currency_code: string;
+            subtotal: string | null;
+            tax_total: string | null;
+            total: string | null;
+            notes: string | null;
+            status: components["schemas"]["SalesOrderStatus"];
+            status_label: string;
+            status_reason: string | null;
+            revision_no: number;
+            /** @description What the credit check could verify: not_required | limit_only | verified | override. limit_only means outstanding and overdue balances were NOT available. */
+            credit_check: string;
+            credit_override_reason: string | null;
+            lines?: {
+                id: string;
+                line_no: number;
+                product: {
+                    id: string | null;
+                    part_number: string;
+                    description: string;
+                };
+                unit_code: string;
+                price_type: string;
+                list_price: string | null;
+                unit_price: string | null;
+                price_overridden: boolean;
+                override_reason: string | null;
+                quantity_requested: string;
+                quantity_approved: string;
+                quantity_reserved: string;
+                quantity_dispatched: string;
+                quantity_invoiced: string;
+                quantity_returned: string;
+                line_total: string | null;
+            }[];
+            line_count?: number;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_at: string | null;
+            created_at: string;
+        };
+        /**
+         * SalesOrderStatus
+         * @description draft -> submitted -> approved -> (partially_reserved | reserved) -> picking -> (partially_)dispatched -> (partially_)invoiced -> invoiced -> completed. Header status after approval is derived from line progress by SalesOrderProgress.
+         * @enum {string}
+         */
+        SalesOrderStatus: "draft" | "submitted" | "approved" | "partially_reserved" | "reserved" | "picking" | "partially_dispatched" | "dispatched" | "partially_invoiced" | "invoiced" | "completed" | "rejected" | "cancelled";
+        /** SalesPickResource */
+        SalesPickResource: {
+            id: string;
+            number: string;
+            order?: {
+                id: string;
+                number: string;
+                status: string;
+                customer_name: string;
+            } | null;
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            status: components["schemas"]["PickStatus"];
+            status_label: string;
+            notes: string | null;
+            picked_by?: {
+                id: string;
+                name: string;
+            } | null;
+            picked_at: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            lines?: {
+                id: string;
+                line_no: number;
+                order_line_id: string | null;
+                product: {
+                    id: string | null;
+                    part_number: string;
+                    description: string;
+                };
+                unit_code: string;
+                /** @description Bin / rack / shelf holding the most stock when the list was made. */
+                location: {
+                    id: string;
+                    code: string;
+                    name: string;
+                } | null;
+                quantity_requested: string;
+                quantity_reserved: string;
+                quantity_to_pick: string;
+                quantity_picked: string;
+                quantity_short: string;
+                notes: string | null;
+            }[];
+            created_at: string;
+        };
+        /** SalesQuotationResource */
+        SalesQuotationResource: {
+            id: string;
+            number: string;
+            customer: {
+                id?: string;
+                code: string;
+                name: string;
+            };
+            delivery_address: string | null;
+            sales_representative?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            sales_channel: components["schemas"]["SalesChannel"];
+            payment_terms: components["schemas"]["PaymentTerms"];
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            quotation_date: string;
+            valid_until: string;
+            currency_code: string;
+            subtotal: string | null;
+            tax_total: string | null;
+            total: string | null;
+            notes: string | null;
+            terms: string | null;
+            status: components["schemas"]["QuotationStatus"];
+            status_label: string;
+            status_reason: string | null;
+            revision_no: number;
+            sales_order?: {
+                id: string;
+                number: string;
+            } | null;
+            lines?: {
+                id: string;
+                line_no: number;
+                product: {
+                    id: string | null;
+                    part_number: string;
+                    description: string;
+                };
+                unit_code: string;
+                price_type: string;
+                list_price: string | null;
+                unit_price: string | null;
+                price_overridden: boolean;
+                quantity: string;
+                line_total: string | null;
+            }[];
+            line_count?: number;
+            created_at: string;
         };
         /** SalesRepresentativeResource */
         SalesRepresentativeResource: {
@@ -2716,6 +9040,67 @@ export interface components {
             address_line2?: string | null;
             city?: string | null;
             district?: string | null;
+        };
+        /** SaveCustomerReturnRequest */
+        SaveCustomerReturnRequest: {
+            /** @description Public id of the ISSUED sales invoice the goods were sold on. Required when creating. */
+            sales_invoice_id: string;
+            /** Format: date */
+            return_date: string;
+            notes?: string | null;
+            lines: {
+                /** @description Public id of a line of that invoice. */
+                invoice_line_id: string;
+                /** @description At most what is invoiced and not already held by another return. */
+                quantity: string;
+                reason_id: string;
+                condition_notes?: string | null;
+                warranty_claim?: boolean;
+            }[];
+        };
+        /** SaveDispatchRequest */
+        SaveDispatchRequest: {
+            /** @description Public id of the approved order (create only). */
+            sales_order_id: string;
+            /** Format: date */
+            dispatch_date: string;
+            transport_method?: string | null;
+            vehicle_number?: string | null;
+            driver_name?: string | null;
+            delivery_address?: string | null;
+            delivery_reference?: string | null;
+            notes?: string | null;
+            lines: {
+                order_line_id: string;
+                quantity: string;
+                /** @description Bin to take from; chosen automatically when omitted. */
+                warehouse_location_id?: string | null;
+            }[];
+        };
+        /** SaveGoodsReceiptRequest */
+        SaveGoodsReceiptRequest: {
+            /** @description Public id of an approved purchase order (create only). */
+            purchase_order_id: string;
+            /** @description Receiving warehouse; defaults to the order's warehouse. */
+            warehouse_id?: string | null;
+            warehouse_location_id?: string | null;
+            delivery_note_reference?: string | null;
+            /** Format: date */
+            received_date: string;
+            notes?: string | null;
+            lines: {
+                purchase_order_line_id: string;
+                warehouse_location_id?: string | null;
+                /** @description Accepted into stock when the receipt is posted. */
+                quantity_accepted?: string | null;
+                quantity_rejected?: string | null;
+                quantity_damaged?: string | null;
+                /** @description Counted but not yet inspected; blocks posting. */
+                quantity_pending_inspection?: string | null;
+                inspection_notes?: string | null;
+                /** @description What happens to rejected quantity (a note; supplier returns are a later stage). */
+                rejection_disposition?: string | null;
+            }[];
         };
         /**
          * SaveOpeningStockBatchRequest
@@ -2764,11 +9149,95 @@ export interface components {
             /** @description Barcode / QR payload printed on the label. */
             barcode?: string | null;
         };
+        /** SavePurchaseOrderRequest */
+        SavePurchaseOrderRequest: {
+            /** @description Public id of an active supplier. */
+            supplier_id: string;
+            /** @description Public id of an active warehouse. */
+            warehouse_id: string;
+            warehouse_location_id?: string | null;
+            /**
+             * Format: date
+             * @description Business date YYYY-MM-DD, not in the future.
+             */
+            order_date: string;
+            /** Format: date */
+            expected_delivery_date?: string | null;
+            supplier_reference?: string | null;
+            internal_reference?: string | null;
+            notes?: string | null;
+            lines: {
+                /** @description Public id of an active product. */
+                product_id: string;
+                /** @description Decimal string, at most 4 decimals. */
+                quantity_ordered: string;
+                /** @description Unit price in the supplier terms currency. */
+                unit_price: string;
+                /** @description Absolute line discount (not a percentage). */
+                discount_amount?: string | null;
+                /** @description Tax rate in percent, e.g. 18.0000. */
+                tax_rate?: string | null;
+                tax_reference?: string | null;
+                notes?: string | null;
+            }[];
+        };
+        /** SaveReasonRequest */
+        SaveReasonRequest: {
+            code: string;
+            name: string;
+            is_active?: boolean;
+        };
         /** SaveRoleRequest */
         SaveRoleRequest: {
             display_name: string;
             description?: string | null;
-            permissions: ("audit.view" | "branches.create" | "branches.update" | "branches.view" | "customers.approve" | "customers.change_status" | "customers.create" | "customers.manage_credit" | "customers.reassign" | "customers.update" | "customers.update_approved" | "customers.view" | "dashboard.view" | "files.upload" | "files.view" | "files.view_sensitive" | "inventory.reverse" | "inventory.view" | "inventory.view_costs" | "inventory.view_ledger" | "inventory.view_reports" | "opening_stock.post" | "opening_stock.prepare" | "opening_stock.review" | "organization.update" | "organization.view" | "prices.update" | "prices.view" | "products.change_status" | "products.create" | "products.manage_catalog" | "products.update" | "products.view" | "roles.create" | "roles.delete" | "roles.update" | "roles.view" | "sales_reps.approve" | "sales_reps.change_status" | "sales_reps.create" | "sales_reps.update" | "sales_reps.view" | "settings.update" | "settings.view" | "stock_adjustments.approve" | "stock_adjustments.create" | "stock_adjustments.view" | "stock_transfers.approve" | "stock_transfers.create" | "stock_transfers.dispatch" | "stock_transfers.receive" | "stock_transfers.view" | "users.assign_roles" | "users.create" | "users.deactivate" | "users.update" | "users.view" | "warehouses.change_status" | "warehouses.create" | "warehouses.manage_locations" | "warehouses.update" | "warehouses.view")[];
+            permissions: ("audit.view" | "bank_transfers.verify" | "bank_transfers.view" | "branches.create" | "branches.update" | "branches.view" | "customer_adjustments.approve" | "customer_adjustments.create" | "customer_adjustments.view" | "customer_cheques.clear" | "customer_cheques.deposit" | "customer_cheques.dishonour" | "customer_cheques.record" | "customer_cheques.view" | "customer_collections.approve_discrepancy" | "customer_collections.submit" | "customer_collections.verify" | "customer_collections.view" | "customer_credit_notes.cancel" | "customer_credit_notes.create" | "customer_credit_notes.issue" | "customer_credit_notes.view" | "customer_credit_postings.allocate" | "customer_credit_postings.post" | "customer_credit_postings.reverse" | "customer_credit_postings.view" | "customer_payments.create" | "customer_payments.reject" | "customer_payments.reverse" | "customer_payments.submit" | "customer_payments.update" | "customer_payments.verify_cash" | "customer_payments.view" | "customer_return_reasons.manage" | "customer_return_reports.view" | "customer_return_reports.view_financials" | "customer_returns.approve" | "customer_returns.cancel" | "customer_returns.create" | "customer_returns.dispose" | "customer_returns.inspect" | "customer_returns.receive" | "customer_returns.reject" | "customer_returns.submit" | "customer_returns.update" | "customer_returns.view" | "customer_returns.view_all" | "customer_returns.view_costs" | "customer_statements.export" | "customer_statements.view" | "customers.approve" | "customers.change_status" | "customers.create" | "customers.manage_credit" | "customers.reassign" | "customers.update" | "customers.update_approved" | "customers.view" | "dashboard.view" | "files.upload" | "files.view" | "files.view_sensitive" | "goods_receipts.approve" | "goods_receipts.create" | "goods_receipts.post" | "goods_receipts.reverse" | "goods_receipts.submit" | "goods_receipts.view" | "import_costs.manage" | "import_costs.manage_categories" | "import_costs.review" | "import_costs.view" | "import_exchange_rates.approve" | "import_exchange_rates.manage" | "import_exchange_rates.view" | "import_reports.view" | "import_reports.view_financials" | "import_shipments.approve" | "import_shipments.create" | "import_shipments.manage_documents" | "import_shipments.manage_items" | "import_shipments.manage_status" | "import_shipments.submit" | "import_shipments.update" | "import_shipments.view" | "import_shipments.view_financials" | "inventory.reverse" | "inventory.view" | "inventory.view_costs" | "inventory.view_ledger" | "inventory.view_reports" | "landed_costs.approve" | "landed_costs.create" | "landed_costs.post" | "landed_costs.reverse" | "landed_costs.submit" | "landed_costs.view" | "opening_stock.post" | "opening_stock.prepare" | "opening_stock.review" | "organization.update" | "organization.view" | "payment_allocations.allocate" | "payment_allocations.reverse" | "prices.update" | "prices.view" | "products.change_status" | "products.create" | "products.manage_catalog" | "products.update" | "products.view" | "purchase_orders.amend" | "purchase_orders.approve" | "purchase_orders.cancel" | "purchase_orders.create" | "purchase_orders.reject" | "purchase_orders.submit" | "purchase_orders.update" | "purchase_orders.view" | "purchasing.view_prices" | "purchasing_reports.view" | "purchasing_reports.view_costs" | "purchasing_reports.view_financials" | "receivable_reports.export" | "receivable_reports.view" | "receivables.post_invoices" | "receivables.reverse_invoices" | "receivables.view" | "receivables.view_all" | "receivables.view_details" | "roles.create" | "roles.delete" | "roles.update" | "roles.view" | "sales_dispatches.create" | "sales_dispatches.post" | "sales_dispatches.reverse" | "sales_dispatches.view" | "sales_invoices.cancel" | "sales_invoices.create" | "sales_invoices.issue" | "sales_invoices.view" | "sales_orders.approve" | "sales_orders.cancel" | "sales_orders.create" | "sales_orders.override_credit" | "sales_orders.override_price" | "sales_orders.reject" | "sales_orders.revise" | "sales_orders.submit" | "sales_orders.update" | "sales_orders.view" | "sales_orders.view_all" | "sales_orders.view_credit" | "sales_orders.view_prices" | "sales_picking.confirm" | "sales_picking.create" | "sales_picking.view" | "sales_quotations.approve" | "sales_quotations.cancel" | "sales_quotations.convert" | "sales_quotations.create" | "sales_quotations.reject" | "sales_quotations.submit" | "sales_quotations.update" | "sales_quotations.view" | "sales_reports.view" | "sales_reports.view_financials" | "sales_reps.approve" | "sales_reps.change_status" | "sales_reps.create" | "sales_reps.update" | "sales_reps.view" | "sales_reservations.release" | "sales_reservations.reserve" | "sales_reservations.view" | "settings.update" | "settings.view" | "stock_adjustments.approve" | "stock_adjustments.create" | "stock_adjustments.view" | "stock_transfers.approve" | "stock_transfers.create" | "stock_transfers.dispatch" | "stock_transfers.receive" | "stock_transfers.view" | "supplier_credit_notes.approve" | "supplier_credit_notes.create" | "supplier_credit_notes.post" | "supplier_credit_notes.reverse" | "supplier_credit_notes.view" | "supplier_invoices.approve" | "supplier_invoices.create" | "supplier_invoices.post" | "supplier_invoices.reverse" | "supplier_invoices.submit" | "supplier_invoices.view" | "supplier_payments.allocate" | "supplier_payments.approve" | "supplier_payments.create" | "supplier_payments.post" | "supplier_payments.reverse" | "supplier_payments.view" | "supplier_payments.view_bank_details" | "suppliers.approve" | "suppliers.change_status" | "suppliers.create" | "suppliers.manage_accounts" | "suppliers.manage_bank_details" | "suppliers.manage_contacts" | "suppliers.manage_documents" | "suppliers.manage_terms" | "suppliers.reject" | "suppliers.submit" | "suppliers.update" | "suppliers.update_approved" | "suppliers.view" | "suppliers.view_accounts" | "suppliers.view_balances" | "suppliers.view_bank_details" | "suppliers.view_contacts" | "suppliers.view_documents" | "suppliers.view_reports" | "suppliers.view_terms" | "suppliers.view_transactions" | "users.assign_roles" | "users.create" | "users.deactivate" | "users.update" | "users.view" | "warehouses.change_status" | "warehouses.create" | "warehouses.manage_locations" | "warehouses.update" | "warehouses.view")[];
+        };
+        /** SaveSalesOrderRequest */
+        SaveSalesOrderRequest: {
+            /** @description Public id of an approved, active customer. */
+            customer_id: string;
+            warehouse_id: string;
+            sales_channel: components["schemas"]["SalesChannel"];
+            /** @description Retail orders must be cash. */
+            payment_terms: components["schemas"]["PaymentTerms"];
+            /** Format: date */
+            order_date: string;
+            /** Format: date */
+            required_date?: string | null;
+            customer_reference?: string | null;
+            delivery_address?: string | null;
+            notes?: string | null;
+            lines: {
+                product_id: string;
+                quantity: string;
+                /** @description Only with sales_orders.override_price; the list price is used when omitted. */
+                unit_price?: string | null;
+                override_reason?: string | null;
+            }[];
+        };
+        /** SaveSalesQuotationRequest */
+        SaveSalesQuotationRequest: {
+            customer_id: string;
+            warehouse_id: string;
+            sales_channel: components["schemas"]["SalesChannel"];
+            payment_terms: components["schemas"]["PaymentTerms"];
+            /** Format: date */
+            quotation_date: string;
+            /**
+             * Format: date
+             * @description Defaults to the organisation's quotation validity (days) after the quotation date.
+             */
+            valid_until?: string | null;
+            delivery_address?: string | null;
+            notes?: string | null;
+            terms?: string | null;
+            lines: {
+                product_id: string;
+                quantity: string;
+                unit_price?: string | null;
+                override_reason?: string | null;
+            }[];
         };
         /** SaveSalesRepresentativeRequest */
         SaveSalesRepresentativeRequest: {
@@ -2840,6 +9309,84 @@ export interface components {
             transaction_date: string;
             notes?: string | null;
         };
+        /** SaveSupplierCreditNoteRequest */
+        SaveSupplierCreditNoteRequest: {
+            supplier_id: string;
+            /** @description Posted invoice of the supplier that is being corrected. */
+            supplier_invoice_id?: string | null;
+            /** @description The supplier's own credit note number (duplicate-protected per supplier). */
+            credit_note_number: string;
+            reason_type: components["schemas"]["CreditNoteReason"];
+            /** Format: date */
+            credit_date: string;
+            notes?: string | null;
+            lines: {
+                supplier_invoice_line_id?: string | null;
+                description: string;
+                quantity: string;
+                unit_price: string;
+                tax_rate?: string | null;
+            }[];
+        };
+        /** SaveSupplierInvoiceRequest */
+        SaveSupplierInvoiceRequest: {
+            /** @description Public id of an active supplier. */
+            supplier_id: string;
+            /** @description Public id of an approved purchase order of the supplier. */
+            purchase_order_id?: string | null;
+            /** @description Public ids of posted receipts this invoice bills (receipts of its lines are linked automatically). */
+            goods_received_note_ids?: string[] | null;
+            /** @description The supplier's own invoice number (duplicate-protected per supplier). */
+            invoice_number: string;
+            /** Format: date */
+            invoice_date: string;
+            /** Format: date */
+            received_date?: string | null;
+            /**
+             * Format: date
+             * @description Defaults from the supplier terms.
+             */
+            due_date?: string | null;
+            currency_code?: string | null;
+            other_charges?: string | null;
+            /** @description Total printed on the supplier's invoice; refused when the lines do not add up to it. */
+            declared_total?: string | null;
+            notes?: string | null;
+            lines: {
+                purchase_order_line_id?: string | null;
+                goods_received_note_line_id?: string | null;
+                product_id?: string | null;
+                description?: string | null;
+                quantity: string;
+                unit_price: string;
+                discount_amount?: string | null;
+                tax_rate?: string | null;
+            }[];
+        };
+        /** SaveSupplierPaymentRequest */
+        SaveSupplierPaymentRequest: {
+            /** @description Public id of the supplier (create only). */
+            supplier_id: string;
+            /** Format: date */
+            payment_date: string;
+            /** @description Must equal the supplier account currency when given. */
+            currency_code?: string | null;
+            amount: string;
+            method: components["schemas"]["App.Modules.Purchasing.Enums.PaymentMethod"];
+            /** @description Requires purchasing view_bank_details to read back in full. */
+            bank_account_reference?: string | null;
+            transaction_reference?: string | null;
+            /** @description Required for cheques. */
+            cheque_number?: string | null;
+            /** Format: date */
+            cheque_date?: string | null;
+            notes?: string | null;
+            /** @description Optional allocations on creation (create only); the rest of the amount is an advance. */
+            allocations?: {
+                invoice_id: string;
+                amount: string;
+            }[] | null;
+        };
         /** SaveUnitOfMeasureRequest */
         SaveUnitOfMeasureRequest: {
             code: string;
@@ -2870,6 +9417,8 @@ export interface components {
             /** @description Public id of the parent location in the same warehouse. */
             parent_id?: string | null;
             is_active?: boolean;
+            /** @description False for quarantine and damaged-goods locations: stock there is never available to sell. */
+            is_saleable?: boolean;
         };
         /** SaveWarehouseRequest */
         SaveWarehouseRequest: {
@@ -2899,6 +9448,164 @@ export interface components {
             /** Format: date */
             effective_from?: string | null;
             reason?: string | null;
+        };
+        /** ShipmentHistoryResource */
+        ShipmentHistoryResource: {
+            id: string;
+            action: string;
+            from_status: string | null;
+            to_status: string | null;
+            reason: string | null;
+            actor?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
+        /** ShipmentItemResource */
+        ShipmentItemResource: {
+            id: string;
+            line_no: number;
+            product?: {
+                id: string;
+                part_number: string;
+            } | null;
+            purchase_order_line_id?: string;
+            purchase_order?: string | null;
+            supplier_invoice_id?: string | null;
+            part_number: string;
+            description: string;
+            supplier_product_reference: string | null;
+            unit_code: string;
+            quantity_ordered: string;
+            quantity_shipped: string;
+            quantity_received: string | null;
+            quantity_rejected: string | null;
+            quantity_damaged: string | null;
+            quantity_outstanding: string | null;
+            quantity_excess: string | null;
+            currency_code: string;
+            unit_price: string | null;
+            line_value: string | null;
+            package_info: string | null;
+            weight_kg: string | null;
+            volume_cbm: string | null;
+            notes: string | null;
+        };
+        /** ShipmentResource */
+        ShipmentResource: {
+            id: string;
+            number: string;
+            name: string;
+            status: components["schemas"]["ShipmentStatus"];
+            status_label: string;
+            status_reason: string | null;
+            shipment_type: components["schemas"]["ShipmentType"];
+            /** @enum {string} */
+            shipment_type_label: "Sea freight" | "Air freight" | "Road freight" | "Other";
+            shipping_method: string | null;
+            origin_country: string | null;
+            origin_port: string | null;
+            destination_country: string | null;
+            destination_port: string | null;
+            booking_date: string | null;
+            dispatch_date: string | null;
+            estimated_arrival_date: string | null;
+            actual_arrival_date: string | null;
+            customs_clearance_date: string | null;
+            freight_forwarder: string | null;
+            shipping_agent: string | null;
+            tracking_reference: string | null;
+            bill_of_lading_number: string | null;
+            airway_bill_number: string | null;
+            container_number: string | null;
+            notes: string | null;
+            internal_remarks: string | null;
+            supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            warehouse?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            purchase_orders?: {
+                [key: string]: unknown;
+            }[];
+            invoices?: {
+                [key: string]: unknown;
+            }[];
+            items?: {
+                id: string;
+                line_no: number;
+                product?: {
+                    id: string;
+                    part_number: string;
+                } | null;
+                purchase_order_line_id?: string;
+                purchase_order?: string | null;
+                supplier_invoice_id?: string | null;
+                part_number: string;
+                description: string;
+                supplier_product_reference: string | null;
+                unit_code: string;
+                quantity_ordered: string;
+                quantity_shipped: string;
+                quantity_received: string | null;
+                quantity_rejected: string | null;
+                quantity_damaged: string | null;
+                quantity_outstanding: string | null;
+                quantity_excess: string | null;
+                currency_code: string;
+                unit_price: string | null;
+                line_value: string | null;
+                package_info: string | null;
+                weight_kg: string | null;
+                volume_cbm: string | null;
+                notes: string | null;
+            }[];
+            receipts?: {
+                [key: string]: unknown;
+            }[];
+            item_count?: number;
+            financials_visible: boolean;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_at: string | null;
+            created_at: string;
+            updated_at: string;
+        };
+        /**
+         * ShipmentStatus
+         * @description Shipment lifecycle. Status is never written from a request: every change goes through ManageShipments and is checked against allowedTransitions(). partially_received / fully_received are additionally checked against the quantities of the linked, posted goods receipts.
+         * @enum {string}
+         */
+        ShipmentStatus: "draft" | "pending_approval" | "approved" | "booked" | "in_transit" | "arrived" | "customs_processing" | "customs_cleared" | "partially_received" | "fully_received" | "closed" | "cancelled";
+        /**
+         * ShipmentType
+         * @enum {string}
+         */
+        ShipmentType: "sea" | "air" | "road" | "other";
+        /** StatusHistoryResource */
+        StatusHistoryResource: {
+            id: string;
+            action: string;
+            from_status: string | null;
+            to_status: string | null;
+            reason: string | null;
+            actor?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
         };
         /** StockAdjustmentLineResource */
         StockAdjustmentLineResource: {
@@ -3071,7 +9778,7 @@ export interface components {
             posting_id?: string;
             movement_type: components["schemas"]["MovementType"];
             /** @enum {string} */
-            movement_type_label: "Opening stock" | "Adjustment (increase)" | "Adjustment (decrease)" | "Transfer out" | "Transfer in" | "Transfer shortage" | "Reversal (in)" | "Reversal (out)" | "Purchase receipt" | "Sales dispatch" | "Customer return" | "Supplier return";
+            movement_type_label: "Opening stock" | "Adjustment (increase)" | "Adjustment (decrease)" | "Transfer out" | "Transfer in" | "Transfer shortage" | "Reversal (in)" | "Reversal (out)" | "Purchase receipt" | "Sales dispatch" | "Customer return" | "Supplier return" | "Landed cost (value added)" | "Landed cost (value removed)";
             /**
              * @description "in" or "out"
              * @enum {string}
@@ -3132,7 +9839,7 @@ export interface components {
             id: string;
             posting_type: components["schemas"]["PostingType"];
             /** @enum {string} */
-            posting_type_label: "Opening stock" | "Stock adjustment" | "Transfer dispatch" | "Transfer receipt" | "Transfer shortage" | "Reversal";
+            posting_type_label: "Opening stock" | "Stock adjustment" | "Transfer dispatch" | "Transfer receipt" | "Transfer shortage" | "Reversal" | "Purchase receipt" | "Landed cost adjustment" | "Sales dispatch" | "Customer return";
             reference_number: string;
             /** @description YYYY-MM-DD */
             transaction_date: string;
@@ -3329,6 +10036,566 @@ export interface components {
          * @enum {string}
          */
         StockTransferStatus: "draft" | "submitted" | "rejected" | "approved" | "cancelled" | "dispatched" | "partially_received" | "received" | "closed_short";
+        /** SubmitSalesOrderRequest */
+        SubmitSalesOrderRequest: {
+            /** @description Needs sales_orders.override_credit; used only when the credit check refuses. */
+            credit_override_reason?: string | null;
+        };
+        /** SupplierAccountResource */
+        SupplierAccountResource: {
+            id: string;
+            account_reference: string;
+            currency_code: string;
+            status: components["schemas"]["SupplierAccountStatus"];
+            /** @enum {string} */
+            status_label: "Pending activation" | "Open" | "Suspended";
+            internal_notes: string | null;
+            created_at: string;
+            updated_at: string;
+        };
+        /**
+         * SupplierAccountStatus
+         * @description pending   - created at approval; the supplier is not active yet, nothing can be posted. open      - the supplier is active. suspended - the supplier is inactive: new purchase invoices are refused,             settlements and corrections of existing payables still post.
+         * @enum {string}
+         */
+        SupplierAccountStatus: "pending" | "open" | "suspended";
+        /** SupplierBalanceResource */
+        SupplierBalanceResource: {
+            /** @description False until purchasing can post to the account. */
+            available: string;
+            currency_code: string;
+            unavailable_reason: string;
+            /** @description Net owed to the supplier (negative = they owe us). */
+            balance: {
+                amount: string;
+                currency: string;
+            } | null;
+            outstanding_payable: {
+                amount: string;
+                currency: string;
+            } | null;
+            /** @description Present only with suppliers.view_terms. */
+            credit_limit: {
+                amount: string;
+                currency: string;
+            } | null;
+            outstanding_invoices: {
+                available: boolean;
+                items: unknown[];
+                unavailable_reason: string | null;
+            };
+        };
+        /** SupplierBankAccountRequest */
+        SupplierBankAccountRequest: {
+            account_name: string;
+            bank_name: string;
+            branch_name?: string | null;
+            account_number: string;
+            swift_code?: string | null;
+            iban?: string | null;
+            currency_code?: string | null;
+            notes?: string | null;
+            /** @description Make this the default account (the first one always is). Create only. */
+            is_default?: boolean;
+        };
+        /** SupplierBankAccountResource */
+        SupplierBankAccountResource: {
+            id: string;
+            account_name: string;
+            bank_name: string;
+            branch_name: string | null;
+            account_number: string;
+            account_number_masked: string;
+            swift_code: string | null;
+            iban: string | null;
+            currency_code: string | null;
+            notes: string | null;
+            is_default: boolean;
+            is_active: boolean;
+            created_at: string;
+            updated_at: string;
+        };
+        /** SupplierContactRequest */
+        SupplierContactRequest: {
+            name: string;
+            designation?: string | null;
+            department?: string | null;
+            /** Format: email */
+            email?: string | null;
+            mobile?: string | null;
+            office_phone?: string | null;
+            /** @description Only when different from the mobile number. */
+            whatsapp_number?: string | null;
+            notes?: string | null;
+            /** @description Make this the primary contact (the first active contact always is). Create only. */
+            is_primary?: boolean;
+        };
+        /** SupplierContactResource */
+        SupplierContactResource: {
+            id: string;
+            name: string;
+            designation: string | null;
+            department: string | null;
+            email: string | null;
+            mobile: string | null;
+            office_phone: string | null;
+            whatsapp_number: string | null;
+            notes: string | null;
+            is_primary: boolean;
+            is_active: boolean;
+            created_at: string;
+            updated_at: string;
+        };
+        /** SupplierCreditNoteResource */
+        SupplierCreditNoteResource: {
+            id: string;
+            number: string;
+            credit_note_number: string;
+            supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            invoice?: {
+                id: string;
+                internal_reference: string;
+                invoice_number: string;
+            } | null;
+            reason_type: components["schemas"]["CreditNoteReason"];
+            reason_label: string;
+            credit_date: string;
+            currency_code: string;
+            subtotal: {
+                amount: string;
+                currency: string;
+            } | null;
+            tax_total: {
+                amount: string;
+                currency: string;
+            } | null;
+            total: {
+                amount: string;
+                currency: string;
+            } | null;
+            /** @description Applied to the linked invoice. */
+            applied_amount: {
+                amount: string;
+                currency: string;
+            } | null;
+            notes: string | null;
+            status: components["schemas"]["CreditNoteStatus"];
+            status_label: string;
+            status_reason: string | null;
+            lines?: {
+                id: string;
+                line_no: number;
+                description: string;
+                quantity: string;
+                unit_price: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                tax_rate: string | null;
+                subtotal: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                tax_amount: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                total: {
+                    amount: string;
+                    currency: string;
+                } | null;
+            }[];
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_at: string | null;
+            created_at: string;
+        };
+        /** SupplierDocumentResource */
+        SupplierDocumentResource: {
+            id: string;
+            document_type: components["schemas"]["SupplierDocumentType"];
+            /** @enum {string} */
+            document_type_label: "Business registration certificate" | "Tax registration document" | "Supplier agreement" | "Bank account confirmation" | "Product catalogue" | "Price list" | "Other supporting document";
+            title: string | null;
+            notes: string | null;
+            expires_on: string | null;
+            file_name: string;
+            mime_type: string;
+            size_bytes: number;
+            download_url: string;
+            attached_by?: {
+                id: string;
+                name: string;
+            } | null;
+            is_removed: boolean;
+            removed_at: string | null;
+            removal_reason: string | null;
+            created_at: string;
+        };
+        /**
+         * SupplierDocumentType
+         * @enum {string}
+         */
+        SupplierDocumentType: "business_registration" | "tax_registration" | "agreement" | "bank_confirmation" | "product_catalogue" | "price_list" | "other";
+        /** SupplierInvoiceResource */
+        SupplierInvoiceResource: {
+            id: string;
+            internal_reference: string;
+            invoice_number: string;
+            supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            /** @description The supplier terms version applied to this invoice. */
+            supplier_terms_id?: string;
+            purchase_order?: {
+                id: string;
+                number: string;
+            } | null;
+            receipts?: {
+                id: string;
+                number: string;
+            }[];
+            invoice_date: string;
+            received_date: string;
+            due_date: string;
+            currency_code: string;
+            subtotal: {
+                amount: string;
+                currency: string;
+            } | null;
+            discount_total: {
+                amount: string;
+                currency: string;
+            } | null;
+            tax_total: {
+                amount: string;
+                currency: string;
+            } | null;
+            other_charges: {
+                amount: string;
+                currency: string;
+            } | null;
+            total: {
+                amount: string;
+                currency: string;
+            } | null;
+            /** @description Paid or credited so far. */
+            amount_settled: {
+                amount: string;
+                currency: string;
+            } | null;
+            outstanding: {
+                amount: string;
+                currency: string;
+            } | null;
+            is_overdue: boolean;
+            notes: string | null;
+            status: components["schemas"]["SupplierInvoiceStatus"];
+            status_label: string;
+            status_reason: string | null;
+            match_status: components["schemas"]["MatchStatus"];
+            match_status_label: string;
+            exception_reason: string | null;
+            matches?: {
+                id: string;
+                line_id: number | null;
+                code: string;
+                message: string;
+                expected: string | null;
+                actual: string | null;
+            }[];
+            line_count?: number;
+            lines?: {
+                id: string;
+                line_no: number;
+                purchase_order_line_id: string | null;
+                goods_received_note_line_id: string | null;
+                product_id: string | null;
+                description: string;
+                quantity: string;
+                unit_price: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                discount_amount: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                tax_rate: string | null;
+                subtotal: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                tax_amount: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                total: {
+                    amount: string;
+                    currency: string;
+                } | null;
+            }[];
+            ledger_entry_id?: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_at: string | null;
+            created_at: string;
+        };
+        /**
+         * SupplierInvoiceStatus
+         * @description draft -> pending_approval -> approved -> posted -> partially_paid -> fully_paid. Rejected invoices return to draft for correction. A posted invoice is undone only by reversal (nothing allocated to it yet).
+         * @enum {string}
+         */
+        SupplierInvoiceStatus: "draft" | "pending_approval" | "approved" | "rejected" | "posted" | "partially_paid" | "fully_paid" | "cancelled" | "reversed";
+        /** SupplierLedgerEntryResource */
+        SupplierLedgerEntryResource: {
+            id: string;
+            entry_type: components["schemas"]["LedgerEntryType"];
+            /** @enum {string} */
+            entry_type_label: "Opening balance" | "Purchase invoice" | "Supplier payment" | "Supplier credit note" | "Supplier return" | "Debit adjustment" | "Credit adjustment" | "Reversal";
+            /** @description credit = increases what is owed to the supplier; debit = reduces it. */
+            direction: components["schemas"]["LedgerDirection"];
+            amount: {
+                amount: string;
+                currency: string;
+            };
+            entry_date: string;
+            source_type: string;
+            source_reference: string | null;
+            description: string | null;
+            is_reversal: boolean;
+            created_at: string;
+        };
+        /** SupplierPaymentResource */
+        SupplierPaymentResource: {
+            id: string;
+            number: string;
+            supplier?: {
+                id: string;
+                code: string;
+                name: string;
+            };
+            payment_date: string;
+            currency_code: string;
+            amount: {
+                amount: string;
+                currency: string;
+            } | null;
+            allocated_amount: {
+                amount: string;
+                currency: string;
+            } | null;
+            /** @description Advance: not yet allocated to an invoice. */
+            unallocated_amount: {
+                amount: string;
+                currency: string;
+            } | null;
+            method: components["schemas"]["App.Modules.Purchasing.Enums.PaymentMethod"];
+            method_label: string;
+            bank_account_reference: string | null;
+            transaction_reference: string | null;
+            cheque_number: string | null;
+            cheque_date: string | null;
+            cheque_status: components["schemas"]["ChequeStatus"] | null;
+            cheque_status_reason: string | null;
+            notes: string | null;
+            status: components["schemas"]["SupplierPaymentStatus"];
+            status_label: string;
+            status_reason: string | null;
+            allocations?: {
+                id: string;
+                invoice: {
+                    id: string;
+                    internal_reference: string;
+                    invoice_number: string;
+                };
+                amount: {
+                    amount: string;
+                    currency: string;
+                } | null;
+                status: string;
+                applied_at: string | null;
+                released_at: string | null;
+                release_reason: string | null;
+            }[];
+            ledger_entry_id?: string | null;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_at: string | null;
+            created_at: string;
+        };
+        /**
+         * SupplierPaymentStatus
+         * @description draft -> approved -> posted (ledger) -> reversed. Cheques post when cleared.
+         * @enum {string}
+         */
+        SupplierPaymentStatus: "draft" | "approved" | "posted" | "cancelled" | "reversed";
+        /**
+         * SupplierReasonRequest
+         * @description A reason-carrying supplier action (reject, deactivate, remove document).
+         *     Authorises before validating so the reason rules never leak to a caller
+         *     who may not perform the action.
+         */
+        SupplierReasonRequest: {
+            reason: string;
+        };
+        /** SupplierReportRowResource */
+        SupplierReportRowResource: {
+            [key: string]: unknown;
+        };
+        /** SupplierResource */
+        SupplierResource: {
+            id: string;
+            code: string;
+            name: string;
+            supplier_type: components["schemas"]["SupplierType"];
+            /** @enum {string} */
+            supplier_type_label: "Local supplier" | "Foreign supplier" | "Manufacturer" | "Distributor" | "Import agent" | "Other";
+            business_registration_number: string | null;
+            tax_registration_number: string | null;
+            contact_person: string | null;
+            email: string | null;
+            phone: string | null;
+            secondary_phone: string | null;
+            website: string | null;
+            address_line1: string | null;
+            address_line2: string | null;
+            city: string | null;
+            state_region: string | null;
+            postal_code: string | null;
+            country_code: string;
+            notes: string | null;
+            internal_description: string | null;
+            status: components["schemas"]["SupplierStatus"];
+            /** @enum {string} */
+            status_label: "Draft" | "Pending approval" | "Approved" | "Rejected" | "Active" | "Inactive";
+            status_reason: string | null;
+            /** @description True only for an active supplier: the one state purchasing may use for new documents. */
+            is_usable_for_purchasing: boolean;
+            submitted_at: string | null;
+            approved_at: string | null;
+            approved_by?: {
+                id: string;
+                name: string;
+            } | null;
+            primary_contact?: {
+                id: string;
+                name: string;
+                email: string | null;
+                mobile: string | null;
+            } | null;
+            current_terms?: components["schemas"]["SupplierTermsResource"];
+            account?: components["schemas"]["SupplierAccountResource"] | null;
+            created_at: string;
+            updated_at: string;
+        };
+        /** SupplierStatementResource */
+        SupplierStatementResource: {
+            available: string;
+            unavailable_reason: string;
+            currency_code: string;
+            from: string;
+            to: string;
+            opening_balance: {
+                amount: string;
+                currency: string;
+            } | null;
+            closing_balance: {
+                amount: string;
+                currency: string;
+            } | null;
+            lines: {
+                entry: {
+                    [key: string]: unknown;
+                };
+                running_balance: {
+                    amount: string;
+                    currency: string;
+                };
+            }[];
+        };
+        /**
+         * SupplierStatus
+         * @description Supplier life cycle: draft --submit--> pending_approval --approve--> approved --activate--> active <--> inactive                          |      ^                   reject v      | resubmit                        rejected  Only an ACTIVE supplier may be used by purchasing. Approval and activation are separate steps on purpose: an approved supplier can be held back until its account, terms and documents are ready.
+         * @enum {string}
+         */
+        SupplierStatus: "draft" | "pending_approval" | "approved" | "rejected" | "active" | "inactive";
+        /** SupplierStatusHistoryResource */
+        SupplierStatusHistoryResource: {
+            id: string;
+            action: string;
+            from_status: components["schemas"]["SupplierStatus"] | null;
+            to_status: components["schemas"]["SupplierStatus"];
+            reason: string | null;
+            performed_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
+        /** SupplierTermsResource */
+        SupplierTermsResource: {
+            id: string;
+            effective_from: string;
+            payment_terms_type: components["schemas"]["PaymentTermsType"];
+            /** @enum {string} */
+            payment_terms_label: "Cash before delivery" | "Cash on delivery" | "Credit" | "Advance payment" | "Custom terms";
+            credit_period_days: number | null;
+            credit_limit: {
+                amount: string;
+                currency: string;
+            } | null;
+            payment_due_days: number | null;
+            /** @description ISO 4217 transaction currency. */
+            currency_code: string;
+            default_payment_method: components["schemas"]["PaymentMethod"] | null;
+            payment_instructions: string | null;
+            payment_terms_notes: string | null;
+            delivery_terms: string | null;
+            general_conditions: string | null;
+            internal_remarks: string | null;
+            change_reason: string | null;
+            /** @description True for the version in force today (history listing only). */
+            is_current: boolean;
+            created_by?: {
+                id: string;
+                name: string;
+            } | null;
+            created_at: string;
+        };
+        /**
+         * SupplierType
+         * @enum {string}
+         */
+        SupplierType: "local" | "foreign" | "manufacturer" | "distributor" | "import_agent" | "other";
         /** UnitOfMeasureResource */
         UnitOfMeasureResource: {
             id: string;
@@ -3359,6 +10626,9 @@ export interface components {
                 "inventory\\.allow_negative_stock"?: boolean;
                 "sales\\.quotation_validity_days"?: number;
                 "finance\\.default_credit_days"?: number;
+                "purchasing\\.price_tolerance_bps"?: number;
+                "purchasing\\.quantity_tolerance_bps"?: number;
+                "purchasing\\.over_receipt_bps"?: number;
             };
         };
         /**
@@ -3369,6 +10639,10 @@ export interface components {
         UpdateProfileRequest: {
             name: string;
             phone?: string | null;
+        };
+        /** UpdateSupplierAccountRequest */
+        UpdateSupplierAccountRequest: {
+            internal_notes: string | null;
         };
         /** UserResource */
         UserResource: {
@@ -3404,6 +10678,7 @@ export interface components {
             /** @description Public id of the parent location, null at the top level. */
             parent_id?: string | null;
             is_active: boolean;
+            is_saleable: boolean;
         };
         /** WarehouseResource */
         WarehouseResource: {
@@ -3500,6 +10775,379 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    "v1.accounts-receivable.dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            as_of: string;
+                            total_receivables: string;
+                            overdue: string;
+                            current: string;
+                            partially_paid_invoices: number;
+                            unpaid_invoices: number;
+                            unallocated_advances: string;
+                            unallocated_credits: string;
+                            pending_bank_verification: {
+                                count: number;
+                                amount: string;
+                            };
+                            outstanding_cheques: {
+                                count: number;
+                                amount: string;
+                            };
+                            pending_credit_notes: {
+                                count: number;
+                                amount: string;
+                            };
+                            invoices_awaiting_posting: {
+                                count: number;
+                                amount: string;
+                            };
+                            todays_collections: {
+                                count: number;
+                                amount: string;
+                            };
+                            recent_payments: {
+                                id: string;
+                                number: string;
+                                method: string;
+                                amount: string;
+                                status: string;
+                                collection_date: string;
+                                customer_name: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.customers.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: unknown[];
+                        meta: {
+                            pagination: {
+                                current_page: unknown;
+                                per_page: unknown;
+                                total: number;
+                                last_page: unknown;
+                                from: null | number;
+                                to: unknown;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.customers.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer ulid */
+                customer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            customer_id: string;
+                            code: string;
+                            shop_name: string;
+                            owner_name: string;
+                            representative: string;
+                            status: string;
+                            currency_code: string;
+                            credit_limit: string;
+                            credit_period_days: number;
+                            total_invoiced: string;
+                            total_credited: string;
+                            total_collected: string;
+                            outstanding_balance: string;
+                            invoice_outstanding: string;
+                            unallocated_credit: string;
+                            overdue_balance: string;
+                            available_credit: string;
+                        } | null;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.customers.transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer ulid */
+                customer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            company: {
+                                name: string;
+                                address: string;
+                                phone: string | null;
+                                email: string | null;
+                            };
+                            customer: {
+                                id: string;
+                                code: string;
+                                shop_name: string;
+                                owner_name: string;
+                                address: string;
+                                phone: string;
+                                currency_code: string;
+                            };
+                            period: {
+                                from: string;
+                                to: string;
+                            };
+                            /** @constant */
+                            mode: "all";
+                            opening_balance: string;
+                            lines: {
+                                date: string;
+                                reference: string;
+                                type: string;
+                                description: string;
+                                debit: string | null;
+                                credit: string | null;
+                                balance: string;
+                                due_date: string;
+                            }[];
+                            outstanding_invoices: unknown[];
+                            total_debits: string;
+                            total_credits: string;
+                            closing_balance: string;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.customers.entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer ulid */
+                customer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.customers.invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer ulid */
+                customer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: unknown[];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.customers.statement": {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+                mode?: "all" | "outstanding" | null;
+            };
+            header?: never;
+            path: {
+                /** @description The customer ulid */
+                customer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            company: {
+                                name: string;
+                                address: string;
+                                phone: string | null;
+                                email: string | null;
+                            };
+                            customer: {
+                                id: string;
+                                code: string;
+                                shop_name: string;
+                                owner_name: string;
+                                address: string;
+                                phone: string;
+                                currency_code: string;
+                            };
+                            period: {
+                                from: string;
+                                to: string;
+                            };
+                            mode: string;
+                            opening_balance: string;
+                            lines: {
+                                date: string;
+                                reference: string;
+                                type: string;
+                                description: string;
+                                debit: string | null;
+                                credit: string | null;
+                                balance: string;
+                                due_date: string;
+                            }[];
+                            outstanding_invoices: unknown[];
+                            total_debits: string;
+                            total_credits: string;
+                            closing_balance: string;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.customers.ageing": {
+        parameters: {
+            query?: {
+                as_of?: string | null;
+            };
+            header?: never;
+            path: {
+                /** @description The customer ulid */
+                customer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            as_of: string;
+                            rows: unknown[];
+                            totals: unknown[];
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.audit-logs.index": {
         parameters: {
             query?: {
@@ -3852,6 +11500,378 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["BranchResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.categories.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CostCategoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostCategoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "v1.imports.categories.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                    name: string;
+                    cost_group: components["schemas"]["CostGroup"];
+                    capitalization_class: components["schemas"]["CapitalizationClass"];
+                    default_allocation_method: components["schemas"]["AllocationMethod"];
+                    is_active?: boolean | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CostCategoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostCategoryResource"];
+                    };
+                };
+            };
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.categories.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The category ulid */
+                category: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                    name: string;
+                    cost_group: components["schemas"]["CostGroup"];
+                    capitalization_class: components["schemas"]["CapitalizationClass"];
+                    default_allocation_method: components["schemas"]["AllocationMethod"];
+                    is_active?: boolean | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CostCategoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostCategoryResource"];
+                    };
+                };
+            };
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.costs.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CostResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CostResource"] & Record<string, never>)[];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.costs.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    category_id: string;
+                    description: string;
+                    vendor_name?: string | null;
+                    vendor_supplier_id?: string | null;
+                    supplier_invoice_id?: string | null;
+                    invoice_reference?: string | null;
+                    reference_document?: string | null;
+                    /** Format: date */
+                    cost_date: string;
+                    amount: string;
+                    currency_code: string;
+                    exchange_rate_id?: string | null;
+                    capitalization_class?: components["schemas"]["CapitalizationClass"] | null;
+                    allocation_method?: components["schemas"]["AllocationMethod"] | null;
+                    manual_allocations?: string[] | null;
+                    is_estimate?: boolean | null;
+                    assessment_reference?: string | null;
+                    notes?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CostResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.costs.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The cost ulid */
+                cost: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CostResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.costs.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The cost ulid */
+                cost: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    category_id: string;
+                    description: string;
+                    vendor_name?: string | null;
+                    vendor_supplier_id?: string | null;
+                    supplier_invoice_id?: string | null;
+                    invoice_reference?: string | null;
+                    reference_document?: string | null;
+                    /** Format: date */
+                    cost_date: string;
+                    amount: string;
+                    currency_code: string;
+                    exchange_rate_id?: string | null;
+                    capitalization_class?: components["schemas"]["CapitalizationClass"] | null;
+                    allocation_method?: components["schemas"]["AllocationMethod"] | null;
+                    manual_allocations?: string[] | null;
+                    is_estimate?: boolean | null;
+                    assessment_reference?: string | null;
+                    notes?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CostResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.costs.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The cost ulid */
+                cost: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CostResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.costs.review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The cost ulid */
+                cost: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    capitalization_class?: components["schemas"]["CapitalizationClass"] | null;
+                    note?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CostResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CostResource"] & Record<string, never>;
                     };
                 };
             };
@@ -4267,6 +12287,1466 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "v1.customer-returns.credit-notes.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `CustomerCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerCreditNoteResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.credit-notes.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCreditNoteRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.credit-notes.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer credit note ulid */
+                customerCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.credit-notes.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer credit note ulid */
+                customerCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.credit-notes.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer credit note ulid */
+                customerCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.credit-notes.issue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer credit note ulid */
+                customerCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.credit-notes.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer credit note ulid */
+                customerCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Invoices.";
+                        data: {
+                            invoices: {
+                                id: string;
+                                number: string;
+                                customer: string;
+                                invoice_date: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.eligible-lines": {
+        parameters: {
+            query: {
+                sales_invoice_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Eligible lines.";
+                        data: {
+                            invoice: {
+                                id: string;
+                                number: string;
+                                /** @enum {string} */
+                                status: "draft" | "issued" | "cancelled";
+                                customer: string;
+                            };
+                            lines: {
+                                id: string;
+                                line_no: number;
+                                part_number: string;
+                                description: string;
+                                unit_code: string;
+                                quantity_invoiced: string;
+                                quantity_returned: string;
+                                quantity_returnable: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveCustomerReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveCustomerReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.return-to-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceiveReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.inspect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.dispose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The customer return ulid */
+                customerReturn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CustomerReturnResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CustomerReturnResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.customer-returns.reports.dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            returns_draft: number;
+                            returns_pending_approval: number;
+                            returns_awaiting_receipt: number;
+                            returns_awaiting_inspection: number;
+                            returns_awaiting_disposal: number;
+                            returns_uncredited: number;
+                            credit_notes_draft: number;
+                            credit_notes_awaiting_receivables: number;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.pending-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.awaiting-receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.awaiting-inspection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.awaiting-disposal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.by-reason": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.by-customer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.by-product": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.monthly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.rejected-goods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.dispositions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.restocked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.quarantine-stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.scrap-write-offs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.uncredited": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.warranty-claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reports.return-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.imports.dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            total_shipments: number;
+                            draft: number;
+                            pending_approval: number;
+                            in_transit: number;
+                            arrived: number;
+                            pending_customs: number;
+                            customs_cleared: number;
+                            partially_received: number;
+                            fully_received: number;
+                            by_status: {
+                                [key: string]: unknown;
+                            };
+                            arrivals: unknown[][];
+                            recent: string[];
+                            pending_landed_cost_reviews: number;
+                            unposted_landed_cost: number;
+                            cost_overview: string[];
+                        };
+                    };
+                };
+            };
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
     "v1.dashboard.summary": {
         parameters: {
             query?: never;
@@ -4304,6 +13784,132 @@ export interface operations {
                 };
             };
             403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.imports.shipments.documents.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AttachmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["AttachmentResource"] & Record<string, never>)[];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.documents.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    file_id: string;
+                    document_type: components["schemas"]["ImportDocumentType"];
+                    cost_id?: string | null;
+                    notes?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `AttachmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttachmentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.documents.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The attachment ulid */
+                attachment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `AttachmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttachmentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.documents.download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The attachment ulid */
+                attachment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Transfer-Encoding": "chunked";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
         };
     };
     "v1.document-sequences.index": {
@@ -4359,6 +13965,138 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["DocumentSequenceResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.rates.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ExchangeRateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.imports.rates.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    currency_code: string;
+                    rate: string;
+                    /** Format: date */
+                    effective_date: string;
+                    rate_type: components["schemas"]["RateType"];
+                    source: string;
+                    reference?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ExchangeRateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.rates.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The rate ulid */
+                rate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ExchangeRateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.rates.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The rate ulid */
+                rate: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `ExchangeRateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"];
                     };
                 };
             };
@@ -4464,6 +14202,383 @@ export interface operations {
             };
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.grn.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveGoodsReceiptRequest"];
+            };
+        };
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.grn.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveGoodsReceiptRequest"];
+            };
+        };
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.grn.stock-impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Stock impact.";
+                        data: {
+                            /** @enum {string} */
+                            status: "draft" | "submitted" | "approved" | "posted" | "cancelled" | "reversed";
+                            lines: {
+                                purchase_order_line_id: string;
+                                product_id: string;
+                                part_number: string;
+                                quantity_to_add: string;
+                                quantity_not_stocked: string;
+                                on_hand_now: string;
+                                on_hand_after: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `StatusHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.grn.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.grn.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The goods received note ulid */
+                goodsReceivedNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `GoodsReceiptResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["GoodsReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.health.live": {
@@ -4903,6 +15018,359 @@ export interface operations {
                 };
             };
             403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.imports.landed-costs.all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "v1.imports.shipments.landed-costs.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CalculationResource"] & Record<string, never>)[];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.recalculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.landed-costs.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The calculation ulid */
+                calculation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `CalculationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CalculationResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.opening-stock.index": {
@@ -5422,6 +15890,1933 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
+    "v1.accounts-receivable.payments.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.payments.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    customer_id: string;
+                    method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                    amount: string;
+                    /** Format: date */
+                    collection_date: string;
+                    representative_id?: string | null;
+                    reference?: string | null;
+                    bank_name?: string | null;
+                    account_last4?: string | null;
+                    /** Format: date */
+                    transfer_date?: string | null;
+                    slip_file_id?: string | null;
+                    notes?: string | null;
+                    cheque?: {
+                        cheque_number?: string;
+                        bank_name?: string;
+                        bank_branch?: string | null;
+                        /** Format: date */
+                        cheque_date?: string;
+                    } | null;
+                    allocations?: {
+                        invoice_id?: string;
+                        amount?: string;
+                    }[] | null;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment recorded.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: string;
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.payments.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    amount?: string;
+                    /** Format: date */
+                    collection_date?: string;
+                    reference?: string | null;
+                    bank_name?: string | null;
+                    account_last4?: string | null;
+                    /** Format: date */
+                    transfer_date?: string | null;
+                    slip_file_id?: string | null;
+                    notes?: string | null;
+                    cheque?: {
+                        cheque_number?: string;
+                        bank_name?: string;
+                        bank_branch?: string | null;
+                        /** Format: date */
+                        cheque_date?: string;
+                    } | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment updated.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: Record<string, never>[];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.payments.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment submitted for verification.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.payments.verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    received_amount?: string | null;
+                    note?: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment verified.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment rejected.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment reversed.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.eligible-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: unknown[];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.payments.allocate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @enum {string|null} */
+                    strategy?: "oldest_due_first" | "oldest_invoice_first" | null;
+                    allocations?: {
+                        invoice_id?: string;
+                        amount?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Payment allocated.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.allocations.release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+                allocation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Allocation reversed.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            method: components["schemas"]["App.Modules.AccountsReceivable.Enums.PaymentMethod"];
+                            method_label: string;
+                            currency_code: string;
+                            amount: string;
+                            reported_amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            collection_date: string;
+                            reference: string | null;
+                            bank_name: string | null;
+                            account_reference: string | null;
+                            transfer_date: string | null;
+                            has_slip: boolean;
+                            status: components["schemas"]["PaymentStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            representative: unknown;
+                            created_at: string | null;
+                            submitted_at: string | null;
+                            verified_at: string | null;
+                            notes: string | null;
+                            slip_file_id: unknown;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            submitted_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            verified_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            cheque: {
+                                id: string;
+                                cheque_number: string;
+                                bank_name: string;
+                                bank_branch: string | null;
+                                cheque_date: string;
+                                received_date: string;
+                                amount: string;
+                                status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                deposit_account: string | null;
+                                deposit_reference: string | null;
+                                deposited_on: string | null;
+                                cleared_on: string | null;
+                                dishonoured_on: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                customer: {
+                                    name: unknown;
+                                };
+                            } | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                            discrepancy: {
+                                id: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string | null;
+                                payment: {
+                                    id: unknown;
+                                    number: unknown;
+                                };
+                                representative: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.payments.receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            receipt_number: string;
+                            void: boolean;
+                            company: {
+                                name: string;
+                                address: string;
+                                phone: string | null;
+                            };
+                            customer: {
+                                code: string;
+                                name: string;
+                                owner: string;
+                                address: string;
+                            };
+                            payment: {
+                                id: string;
+                                number: string;
+                                customer: {
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                };
+                                method: string;
+                                method_label: string;
+                                currency_code: string;
+                                amount: string;
+                                reported_amount: string;
+                                allocated_amount: string;
+                                unallocated_amount: string;
+                                collection_date: string;
+                                reference: string | null;
+                                bank_name: string | null;
+                                account_reference: string | null;
+                                transfer_date: string | null;
+                                has_slip: boolean;
+                                status: components["schemas"]["PaymentStatus"];
+                                status_label: string;
+                                status_reason: string | null;
+                                representative: unknown;
+                                created_at: string | null;
+                                submitted_at: string | null;
+                                verified_at: string | null;
+                                notes: string | null;
+                                slip_file_id: unknown;
+                                created_by: {
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                submitted_by: {
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                verified_by: {
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                cheque: {
+                                    id: string;
+                                    cheque_number: string;
+                                    bank_name: string;
+                                    bank_branch: string | null;
+                                    cheque_date: string;
+                                    received_date: string;
+                                    amount: string;
+                                    status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                                    status_label: string;
+                                    status_reason: string | null;
+                                    deposit_account: string | null;
+                                    deposit_reference: string | null;
+                                    deposited_on: string | null;
+                                    cleared_on: string | null;
+                                    dishonoured_on: string | null;
+                                    payment: {
+                                        id: unknown;
+                                        number: unknown;
+                                    };
+                                    customer: {
+                                        name: unknown;
+                                    };
+                                } | null;
+                                allocations: {
+                                    id: string;
+                                    amount: string;
+                                    status: string;
+                                    invoice: {
+                                        id: unknown;
+                                        number: string;
+                                    };
+                                    /** @enum {string} */
+                                    source: "payment" | "credit_note";
+                                    applied_at: string | null;
+                                    released_at: string | null;
+                                    release_reason: string;
+                                }[];
+                                discrepancy: {
+                                    id: string;
+                                    reported_amount: string;
+                                    received_amount: string;
+                                    difference: string;
+                                    status: string;
+                                    resolution: string | null;
+                                    payment: {
+                                        id: unknown;
+                                        number: unknown;
+                                    };
+                                    representative: unknown;
+                                } | null;
+                            };
+                            prints: number;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            /** @description An error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example A receipt exists only for verified payments.
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.payments.receipt.print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The payment ulid */
+                payment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            receipt_number: string;
+                            copy_no: number;
+                            reprint: boolean;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            /** @description An error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example A receipt exists only for verified payments.
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.bank-transfers.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.collections.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.discrepancies.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.discrepancies.resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The discrepancy ulid */
+                discrepancy: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Discrepancy resolved.";
+                        data: {
+                            id: string;
+                            reported_amount: string;
+                            received_amount: string;
+                            difference: string;
+                            status: string;
+                            resolution: string | null;
+                            payment: {
+                                id: unknown;
+                                number: unknown;
+                            };
+                            representative: unknown;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.cheques.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.cheques.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The cheque ulid */
+                cheque: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            id: string;
+                            cheque_number: string;
+                            bank_name: string;
+                            bank_branch: string;
+                            cheque_date: string;
+                            received_date: string;
+                            amount: string;
+                            status: string;
+                            status_label: string;
+                            status_reason: string;
+                            deposit_account: string;
+                            deposit_reference: string;
+                            deposited_on: string | null;
+                            cleared_on: string | null;
+                            dishonoured_on: string | null;
+                            payment: {
+                                id: unknown;
+                                number: unknown;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.cheques.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The cheque ulid */
+                cheque: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    cheque_number?: string;
+                    bank_name?: string;
+                    bank_branch?: string | null;
+                    /** Format: date */
+                    cheque_date?: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Cheque updated.";
+                        data: {
+                            id: string;
+                            cheque_number: string;
+                            bank_name: string;
+                            bank_branch: string | null;
+                            cheque_date: string;
+                            received_date: string;
+                            amount: string;
+                            status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            deposit_account: string | null;
+                            deposit_reference: string | null;
+                            deposited_on: string | null;
+                            cleared_on: string | null;
+                            dishonoured_on: string | null;
+                            payment: {
+                                id: unknown;
+                                number: unknown;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.cheques.deposit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The cheque ulid */
+                cheque: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    deposit_account: string;
+                    deposit_reference?: string | null;
+                    /** Format: date */
+                    deposited_on: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Cheque deposit recorded.";
+                        data: {
+                            id: string;
+                            cheque_number: string;
+                            bank_name: string;
+                            bank_branch: string | null;
+                            cheque_date: string;
+                            received_date: string;
+                            amount: string;
+                            status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            deposit_account: string | null;
+                            deposit_reference: string | null;
+                            deposited_on: string | null;
+                            cleared_on: string | null;
+                            dishonoured_on: string | null;
+                            payment: {
+                                id: unknown;
+                                number: unknown;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.cheques.clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The cheque ulid */
+                cheque: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: date */
+                    cleared_on: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Cheque cleared.";
+                        data: {
+                            id: string;
+                            cheque_number: string;
+                            bank_name: string;
+                            bank_branch: string | null;
+                            cheque_date: string;
+                            received_date: string;
+                            amount: string;
+                            status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            deposit_account: string | null;
+                            deposit_reference: string | null;
+                            deposited_on: string | null;
+                            cleared_on: string | null;
+                            dishonoured_on: string | null;
+                            payment: {
+                                id: unknown;
+                                number: unknown;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.cheques.dishonour": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The cheque ulid */
+                cheque: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                    /** Format: date */
+                    dishonoured_on: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Cheque dishonour recorded.";
+                        data: {
+                            id: string;
+                            cheque_number: string;
+                            bank_name: string;
+                            bank_branch: string | null;
+                            cheque_date: string;
+                            received_date: string;
+                            amount: string;
+                            status: components["schemas"]["App.Modules.AccountsReceivable.Enums.ChequeStatus"];
+                            status_label: string;
+                            status_reason: string | null;
+                            deposit_account: string | null;
+                            deposit_reference: string | null;
+                            deposited_on: string | null;
+                            cleared_on: string | null;
+                            dishonoured_on: string | null;
+                            payment: {
+                                id: unknown;
+                                number: unknown;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.permissions.index": {
         parameters: {
             query?: never;
@@ -5447,6 +17842,659 @@ export interface operations {
                 };
             };
             403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.accounts-receivable.pending-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                code: string;
+                                name: string;
+                            };
+                            invoice_date: string;
+                            due_date: string | null;
+                            total: string;
+                            currency_code: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.invoices.post-pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Pending invoices posted.";
+                        data: {
+                            posted: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.invoices.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Invoice posted to receivables.";
+                        data: {
+                            invoice_id: string;
+                            receivable_id: string;
+                            total: string;
+                            due_date: string;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.invoices.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Invoice posting reversed.";
+                        data: null;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.credit-notes.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.credit-notes.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The credit note ulid */
+                creditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Credit note posted to receivables.";
+                        data: {
+                            id: string;
+                            credit_note: {
+                                id: string;
+                                number: string;
+                            };
+                            invoice: {
+                                id: string;
+                                number: string;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                            currency_code: string;
+                            amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            status: string;
+                            status_reason: string | null;
+                            posted_at: string | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.credit-postings.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.credit-postings.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The posting ulid */
+                posting: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            id: string;
+                            credit_note: {
+                                id: string;
+                                number: string;
+                            };
+                            invoice: {
+                                id: string;
+                                number: string;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                            currency_code: string;
+                            amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            status: string;
+                            status_reason: string | null;
+                            posted_at: string | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.credit-postings.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The posting ulid */
+                posting: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Credit posting reversed.";
+                        data: {
+                            id: string;
+                            credit_note: {
+                                id: string;
+                                number: string;
+                            };
+                            invoice: {
+                                id: string;
+                                number: string;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                            currency_code: string;
+                            amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            status: string;
+                            status_reason: string | null;
+                            posted_at: string | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.credit-postings.allocate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The posting ulid */
+                posting: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    allocations: {
+                        invoice_id: string;
+                        amount: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Credit allocated.";
+                        data: {
+                            id: string;
+                            credit_note: {
+                                id: string;
+                                number: string;
+                            };
+                            invoice: {
+                                id: string;
+                                number: string;
+                            };
+                            customer: {
+                                name: unknown;
+                            };
+                            currency_code: string;
+                            amount: string;
+                            allocated_amount: string;
+                            unallocated_amount: string;
+                            status: string;
+                            status_reason: string | null;
+                            posted_at: string | null;
+                            allocations: {
+                                id: string;
+                                amount: string;
+                                status: string;
+                                invoice: {
+                                    id: unknown;
+                                    number: string;
+                                };
+                                /** @enum {string} */
+                                source: "payment" | "credit_note";
+                                applied_at: string | null;
+                                released_at: string | null;
+                                release_reason: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.adjustments.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.adjustments.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    customer_id: string;
+                    adjustment_type: components["schemas"]["AdjustmentType"];
+                    amount: string;
+                    /** Format: date */
+                    adjustment_date: string;
+                    reason: string;
+                    document_file_id?: string | null;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Adjustment requested.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            adjustment_type: components["schemas"]["AdjustmentType"];
+                            currency_code: string;
+                            amount: string;
+                            adjustment_date: string;
+                            reason: string;
+                            status: components["schemas"]["AdjustmentStatus"];
+                            status_reason: string | null;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            approved_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.adjustments.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The adjustment ulid */
+                adjustment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Adjustment approved and posted.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            adjustment_type: components["schemas"]["AdjustmentType"];
+                            currency_code: string;
+                            amount: string;
+                            adjustment_date: string;
+                            reason: string;
+                            status: components["schemas"]["AdjustmentStatus"];
+                            status_reason: string | null;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            approved_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.accounts-receivable.adjustments.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The adjustment ulid */
+                adjustment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Adjustment rejected.";
+                        data: {
+                            id: string;
+                            number: string;
+                            customer: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            adjustment_type: components["schemas"]["AdjustmentType"];
+                            currency_code: string;
+                            amount: string;
+                            adjustment_date: string;
+                            reason: string;
+                            status: components["schemas"]["AdjustmentStatus"];
+                            status_reason: string | null;
+                            created_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                            approved_by: {
+                                id: string;
+                                name: string;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.products.index": {
@@ -6062,6 +19110,1364 @@ export interface operations {
             };
         };
     };
+    "v1.purchasing.orders.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.orders.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavePurchaseOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavePurchaseOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `StatusHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.revisions.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `PurchaseOrderRevisionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderRevisionResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.revisions.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisionRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderRevisionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderRevisionResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.revisions.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+                /** @description The revision ulid */
+                revision: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.orders.revisions.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+                /** @description The revision ulid */
+                revision: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.orders.revisions.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The purchase order ulid */
+                purchaseOrder: string;
+                /** @description The revision ulid */
+                revision: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `PurchaseOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PurchaseOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.reports.dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            orders_pending_approval: number;
+                            orders_open: number;
+                            receipts_awaiting_posting: number;
+                            invoices_pending_approval: number;
+                            payments_awaiting_posting: number;
+                            credit_notes_pending_approval: number;
+                            overdue_invoices: number;
+                            uncleared_cheques: number;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.outstanding-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.pending-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.overdue-invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.ageing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.cheques": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.payables-by-supplier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.supplier-purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.price-variances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.rejected-goods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.reports.monthly-purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: string[];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                to: number | null;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.imports.reports.show": {
+        parameters: {
+            query?: {
+                "filter[date_from]"?: string | null;
+                "filter[date_to]"?: string | null;
+            };
+            header?: never;
+            path: {
+                report: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: unknown[][];
+                        meta: {
+                            report: string;
+                            financials_visible: boolean;
+                            totals: string;
+                            pagination: {
+                                current_page: number;
+                                per_page: number;
+                                total: number;
+                                last_page: number;
+                            };
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.accounts-receivable.reports.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: [
+                            "receivables-summary",
+                            "outstanding-invoices",
+                            "ageing",
+                            "payments-by-date",
+                            "payments-by-customer",
+                            "payments-by-representative",
+                            "payments-by-method",
+                            "cash-collections",
+                            "bank-transfer-collections",
+                            "cheque-collections",
+                            "pending-cheque-clearance",
+                            "dishonoured-cheques",
+                            "pending-bank-verification",
+                            "unallocated-payments",
+                            "customer-advances",
+                            "allocation-history",
+                            "credit-note-summary",
+                            "unallocated-credits",
+                            "collection-performance",
+                            "daily-collection-summary",
+                            "collection-discrepancies",
+                            "customer-adjustments",
+                            "overdue-balances",
+                            "credit-utilization"
+                        ];
+                    };
+                };
+            };
+        };
+    };
+    "v1.accounts-receivable.reports.show": {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+                as_of?: string | null;
+                customer_id?: string | null;
+                representative_id?: string | null;
+                method?: "cash" | "bank_transfer" | "cheque" | "other" | null;
+            };
+            header?: never;
+            path: {
+                report: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "";
+                        data: {
+                            name: string;
+                            rows: [
+                                {
+                                    customers: number;
+                                    total_invoiced: string;
+                                    total_credited: string;
+                                    total_collected: string;
+                                    outstanding_balance: string;
+                                    overdue_balance: string;
+                                    unallocated_credit: string;
+                                }
+                            ] | unknown[] | {
+                                date: string;
+                                count: string;
+                                amount: string;
+                                allocated: string;
+                                unallocated: string;
+                            }[] | {
+                                customer: string;
+                                count: string;
+                                amount: string;
+                                allocated: string;
+                                unallocated: string;
+                            }[] | {
+                                representative: string;
+                                count: string;
+                                amount: string;
+                                allocated: string;
+                                unallocated: string;
+                            }[] | {
+                                method: string;
+                                count: string;
+                                amount: string;
+                                allocated: string;
+                                unallocated: string;
+                            }[] | {
+                                id: string;
+                                number: string;
+                                method: string;
+                                status: string;
+                                customer_code: string;
+                                customer_name: string;
+                                representative: string;
+                                collection_date: string;
+                                reference: string;
+                                amount: string;
+                                reported_amount: string;
+                                allocated: string;
+                                unallocated: string;
+                            }[] | {
+                                id: string;
+                                payment_number: string;
+                                customer_name: string;
+                                bank_name: string;
+                                cheque_number: string;
+                                cheque_date: string;
+                                amount: string;
+                                status: string;
+                                reason: string;
+                                dishonoured_on: string;
+                            }[] | {
+                                id: string;
+                                customer_name: string;
+                                invoice_number: string;
+                                source: string | "credit note";
+                                amount: string;
+                                status: string;
+                                created_at: string;
+                                release_reason: string;
+                            }[] | {
+                                id: string;
+                                number: string;
+                                customer_name: string;
+                                credit_date: string;
+                                total: string;
+                                posting_status: string;
+                                posting_id: string;
+                                allocated: string;
+                                unallocated: string;
+                            }[] | {
+                                representative: string;
+                                count: string;
+                                reported: string;
+                                collected: string;
+                                pending: string;
+                            }[] | {
+                                id: string;
+                                payment_number: string;
+                                customer_name: string;
+                                representative: string;
+                                reported_amount: string;
+                                received_amount: string;
+                                difference: string;
+                                status: string;
+                                resolution: string;
+                            }[] | {
+                                id: string;
+                                number: string;
+                                customer_name: string;
+                                type: string;
+                                amount: string;
+                                date: string;
+                                reason: string;
+                                status: string;
+                            }[];
+                            totals: string;
+                        } | {
+                            name: string;
+                            rows: unknown[];
+                            totals: unknown[];
+                            as_of: string;
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.reasons.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ReturnReasonResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReturnReasonResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.customer-returns.reasons.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `ReturnReasonResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReturnReasonResource"];
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.customer-returns.reasons.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The reason ulid */
+                reason: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `ReturnReasonResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReturnReasonResource"];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.roles.index": {
         parameters: {
             query?: never;
@@ -6200,6 +20606,2472 @@ export interface operations {
             };
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.dispatches.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.dispatches.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveDispatchRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.dispatches.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.dispatches.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveDispatchRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.dispatches.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.dispatches.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.dispatches.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.dispatches.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.dispatches.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales dispatch ulid */
+                salesDispatch: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesDispatchResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesDispatchResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.invoices.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SalesInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesInvoiceResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.invoices.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSalesInvoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.invoices.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.invoices.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.invoices.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.invoices.issue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.invoices.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales invoice ulid */
+                salesInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Customers.";
+                        data: {
+                            customers: {
+                                id: string;
+                                code: string;
+                                shop_name: string;
+                                owner_name: string;
+                                phone: string;
+                                delivery_address: string;
+                                /** @enum {string} */
+                                status: "pending_approval" | "active" | "inactive" | "rejected";
+                                sales_representative: {
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                } | null;
+                                credit: {
+                                    credit_limit: string;
+                                    credit_period_days: number;
+                                    currency_code: string;
+                                    outstanding: string | null;
+                                    available: string | null;
+                                    /** @description False until Stage 2.8: outstanding, overdue and credit-period rules cannot be enforced. */
+                                    receivables_available: boolean;
+                                };
+                            }[];
+                            meta: {
+                                total: number;
+                                page: number;
+                                per_page: number;
+                            };
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.pricing": {
+        parameters: {
+            query: {
+                sales_channel: components["schemas"]["SalesChannel"];
+                payment_terms: components["schemas"]["PaymentTerms"];
+                "product_ids[]"?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Prices.";
+                        data: {
+                            prices: {
+                                product_id: string;
+                                part_number: string;
+                                price_type: string;
+                                unit_price: string | null;
+                                price_set: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.availability": {
+        parameters: {
+            query: {
+                warehouse_id: string;
+                search?: string | null;
+                product_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Availability.";
+                        data: {
+                            warehouse: {
+                                id: string;
+                                code: string;
+                            };
+                            products: {
+                                product_id: string;
+                                part_number: string;
+                                description: string;
+                                unit_code: string;
+                                on_hand: string;
+                                available: string;
+                            }[] | string;
+                        };
+                    };
+                };
+            };
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.orders.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSalesOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.orders.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSalesOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.orders.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.orders.revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Revisions.";
+                        data: {
+                            revisions: {
+                                id: string;
+                                revision_no: string;
+                                reason: string;
+                                created_at: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.orders.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SubmitSalesOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.orders.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.return-to-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviseSalesOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.reserve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReserveSalesOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.orders.release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales order ulid */
+                salesOrder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseReservationRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesOrderResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesOrderResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.picks.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SalesPickResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesPickResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.picks.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePickRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesPickResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesPickResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.picks.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales pick ulid */
+                salesPick: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesPickResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesPickResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.picks.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales pick ulid */
+                salesPick: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.picks.confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales pick ulid */
+                salesPick: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmPickRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesPickResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesPickResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.picks.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales pick ulid */
+                salesPick: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesPickResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesPickResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.quotations.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.quotations.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSalesQuotationRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.quotations.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSalesQuotationRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.quotations.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SalesHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.quotations.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.quotations.send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.expire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.quotations.revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SalesQuotationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SalesQuotationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.sales.quotations.convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The sales quotation ulid */
+                salesQuotation: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.sales.reports.dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            quotations_pending_approval: number;
+                            quotations_awaiting_customer: number;
+                            orders_pending_approval: number;
+                            orders_ready_to_reserve: number;
+                            orders_to_pick: number;
+                            orders_late: number;
+                            dispatches_draft: number;
+                            invoices_draft: number;
+                            invoices_awaiting_receivables: number;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.quotation-conversion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.pending-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.open-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.backorders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.reservations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.picking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.dispatches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.dispatched-not-invoiced": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.by-customer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.by-representative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.by-channel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.by-product": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.monthly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.price-overrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sales.reports.credit-overrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        data: {
+                            [key: string]: string;
+                        };
+                        meta: {
+                            pagination: {
+                                current_page: string;
+                                per_page: string;
+                                total: string;
+                                last_page: string;
+                                from: string;
+                                to: string;
+                            };
+                            totals: string;
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
         };
     };
     "v1.sales-representatives.index": {
@@ -6505,6 +23377,672 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["SalesRepresentativeResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.imports.shipments.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    supplier_id: string;
+                    destination_warehouse_id: string;
+                    shipment_type: components["schemas"]["ShipmentType"];
+                    shipping_method?: string | null;
+                    origin_country?: string | null;
+                    origin_port?: string | null;
+                    destination_country?: string | null;
+                    destination_port?: string | null;
+                    /** Format: date */
+                    booking_date?: string | null;
+                    /** Format: date */
+                    dispatch_date?: string | null;
+                    /** Format: date */
+                    estimated_arrival_date?: string | null;
+                    freight_forwarder?: string | null;
+                    shipping_agent?: string | null;
+                    tracking_reference?: string | null;
+                    bill_of_lading_number?: string | null;
+                    airway_bill_number?: string | null;
+                    container_number?: string | null;
+                    notes?: string | null;
+                    internal_remarks?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    supplier_id?: string;
+                    destination_warehouse_id?: string;
+                    shipment_type?: components["schemas"]["ShipmentType"];
+                    shipping_method?: string | null;
+                    origin_country?: string | null;
+                    origin_port?: string | null;
+                    destination_country?: string | null;
+                    destination_port?: string | null;
+                    /** Format: date */
+                    booking_date?: string | null;
+                    /** Format: date */
+                    dispatch_date?: string | null;
+                    /** Format: date */
+                    estimated_arrival_date?: string | null;
+                    freight_forwarder?: string | null;
+                    shipping_agent?: string | null;
+                    tracking_reference?: string | null;
+                    bill_of_lading_number?: string | null;
+                    airway_bill_number?: string | null;
+                    container_number?: string | null;
+                    notes?: string | null;
+                    internal_remarks?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ShipmentHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    status: components["schemas"]["ShipmentStatus"];
+                    reason?: string | null;
+                    /** Format: date */
+                    date?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.orders.link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    purchase_order_id: string;
+                    exchange_rate_id?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.orders.unlink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                order: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.invoices.link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    supplier_invoice_id: string;
+                    exchange_rate_id?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.invoices.unlink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                invoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.receipts.link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    goods_received_note_id: string;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.receipts.unlink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                receipt: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShipmentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.imports.shipments.items.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    purchase_order_line_id: string;
+                    quantity_shipped: string;
+                    supplier_invoice_id?: string | null;
+                    supplier_product_reference?: string | null;
+                    package_info?: string | null;
+                    weight_kg?: string | null;
+                    volume_cbm?: string | null;
+                    notes?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentItemResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.items.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The item ulid */
+                item: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    quantity_shipped: string;
+                    supplier_invoice_id?: string | null;
+                    supplier_product_reference?: string | null;
+                    package_info?: string | null;
+                    weight_kg?: string | null;
+                    volume_cbm?: string | null;
+                    notes?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `ShipmentItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShipmentItemResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.imports.shipments.items.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The shipment ulid */
+                shipment: string;
+                /** @description The item ulid */
+                item: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                        /** @constant */
+                        message: "Item removed.";
+                        data: null;
                     };
                 };
             };
@@ -7588,6 +25126,2558 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
             422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierReportRowResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierReportRowResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.approval-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierStatusHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierStatusHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.resubmit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.account.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.account.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSupplierAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.account.balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierBalanceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBalanceResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.account.transactions": {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierLedgerEntryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierLedgerEntryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                            available: boolean;
+                            /** @enum {string|null} */
+                            unavailable_reason: "Supplier balances become available when purchasing (Stage 2.3) starts posting invoices and payments. Nothing has been posted yet." | null;
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.account.statement": {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierStatementResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierStatementResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.bank-accounts.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SupplierBankAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBankAccountResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.bank-accounts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierBankAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierBankAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBankAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.bank-accounts.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The bank account ulid */
+                bankAccount: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierBankAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierBankAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBankAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.bank-accounts.default": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The bank account ulid */
+                bankAccount: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierBankAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBankAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.bank-accounts.activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The bank account ulid */
+                bankAccount: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierBankAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBankAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.bank-accounts.deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The bank account ulid */
+                bankAccount: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierBankAccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierBankAccountResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.contacts.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SupplierContactResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierContactResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.contacts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierContactRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierContactResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierContactResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.contacts.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The contact ulid */
+                contact: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierContactRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierContactResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierContactResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.contacts.primary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The contact ulid */
+                contact: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierContactResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierContactResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.contacts.activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The contact ulid */
+                contact: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierContactResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierContactResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.contacts.deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The contact ulid */
+                contact: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierContactResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierContactResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.credit-notes.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSupplierCreditNoteRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.credit-notes.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSupplierCreditNoteRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.credit-notes.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `StatusHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.credit-notes.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.credit-notes.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.credit-notes.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier credit note ulid */
+                supplierCreditNote: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierCreditNoteResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierCreditNoteResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.documents.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `SupplierDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierDocumentResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.documents.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachSupplierDocumentRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierDocumentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.documents.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The document ulid */
+                document: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierDocumentResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.documents.download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+                /** @description The document ulid */
+                document: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Transfer-Encoding": "chunked";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.invoices.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSupplierInvoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.invoices.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSupplierInvoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.invoices.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `StatusHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.rematch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    exception_reason?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.invoices.reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.invoices.dispute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.invoices.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.invoices.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.invoices.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier invoice ulid */
+                supplierInvoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.purchasing.payments.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSupplierPaymentRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSupplierPaymentRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `StatusHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusHistoryResource"][];
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecordHistoryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecordHistoryResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.allocate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AllocatePaymentRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.allocations.release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+                /** @description The allocation ulid */
+                allocation: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OptionalReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.cheque.deposit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.cheque.clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.purchasing.payments.cheque.bounce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.purchasing.payments.cheque.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier payment ulid */
+                supplierPayment: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierPaymentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierPaymentResource"] & Record<string, never>;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.reports.summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierReportRowResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierReportRowResource"];
+                    };
+                };
+            };
+        };
+    };
+    "v1.suppliers.reports.status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierReportRowResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierReportRowResource"];
+                    };
+                };
+            };
+        };
+    };
+    "v1.suppliers.reports.type-country": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierReportRowResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierReportRowResource"];
+                    };
+                };
+            };
+        };
+    };
+    "v1.suppliers.reports.listing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                            totals: {
+                                suppliers: number;
+                                by_status: {
+                                    [key: string]: number;
+                                };
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.terms.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SupplierTermsResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierTermsResource"];
+                        meta: {
+                            scheduled: unknown[];
+                        };
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.suppliers.terms.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeSupplierTermsRequest"];
+            };
+        };
+        responses: {
+            /** @description `SupplierTermsResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierTermsResource"];
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.suppliers.terms.history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The supplier ulid */
+                supplier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SupplierTermsResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupplierTermsResource"][];
+                        meta: {
+                            pagination: {
+                                current_page: number;
+                                /** @description Number of items shown per page. */
+                                per_page: number;
+                                /** @description Total number of items being paginated. */
+                                total: number;
+                                last_page: number;
+                                from: number | null;
+                                /** @description Number of the last item in the slice. */
+                                to: number | null;
+                            };
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
         };
     };
     "v1.units-of-measure.index": {

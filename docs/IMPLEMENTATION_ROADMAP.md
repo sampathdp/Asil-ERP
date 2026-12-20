@@ -31,6 +31,12 @@ Done and verified:
 - Design and approved decisions B1–B16: [STAGE2_INVENTORY.md](STAGE2_INVENTORY.md); ADR-027 to ADR-035.
 - Not included: reservations, stock counts (count sheets with variance posting), purchasing/supplier receipts, landed cost, sales dispatch and returns (movement types are reserved for them), per-warehouse costing.
 
+## Stage 2.2: Supplier management (delivered)
+
+- Supplier registration with a six-state lifecycle and approval history, contacts, private documents, effective-dated commercial terms, protected bank details, supplier account and payables sub-ledger foundation (no posting path yet), search, filters, reports and screens.
+- Design, permissions and open decisions: [STAGE2_SUPPLIERS.md](STAGE2_SUPPLIERS.md); ADR-036 to ADR-041.
+- Not included: purchase orders, goods received notes, supplier invoices and payments, imports, landed cost, supplier returns, opening balances, a general ledger. Stage 2.3 can start: it uses `SupplierDirectory` and the stored terms id.
+
 ## Before go-live (hardening tasks, any phase)
 
 1. CI pipeline (GitHub Actions or similar) running `scripts/dev-check.sh`, `composer audit`, `pnpm audit --prod`, with a MySQL 8.4 service.
@@ -70,7 +76,7 @@ Done and verified:
 
 ## Phase 5: Purchasing and imports
 
-- Suppliers, purchase orders, goods received notes, supplier invoices.
+- Suppliers (delivered in Stage 2.2), purchase orders, goods received notes, supplier invoices.
 - Import records (`import_record` sequence): shipments, landed cost allocation (freight, duty, clearing) into stock cost, foreign currency with exchange rates.
 
 ## Phase 6: Reporting and operations
@@ -86,3 +92,23 @@ Done and verified:
 - Accounting software or e-invoicing integrations as required by regulation.
 
 Each phase follows the same definition of done: migrations with explicit keys, actions with transactions and audit, policies with organisation scope, FormRequests, resources, OpenAPI regenerated, feature tests for permissions and business rules, UI screens with permission-aware actions, docs updated.
+
+## Stage 2.3: Purchasing
+
+Implemented: purchase orders with revisions, goods received notes posting stock, supplier invoices with three-way matching, supplier payments with allocation and cheque lifecycle, supplier credit notes, 15 reports, `/purchasing` frontend. Not implemented: document attachments through the Files module. Not run on the development database yet (see [STAGE2_PURCHASING.md](STAGE2_PURCHASING.md) section 12). Stage 2.4 (imports, landed cost) and 2.5 (supplier returns) build on the receipt cost and the invoice ledger entry.
+
+## Stage 2.4: Imports and landed cost
+
+Implemented: import shipments with lifecycle, items and receipt links, approved exchange-rate snapshots, configurable charges with reviewed classification, landed-cost calculation with exact rounding, maker-checker workflow, value-only posting to the cost pool and reversal, document attachments, 18 reports and the `/imports` frontend. Not run on the development database yet. See [STAGE2_IMPORTS.md](STAGE2_IMPORTS.md). Stage 2.5 (supplier returns) can start.
+
+## Stage 2.6: Sales orders and sales processing
+
+Implemented: quotations, sales orders with approval and revision, stock reservations, pick lists, dispatches posting stock through the ledger, sales invoices, 18 reports, `/sales` frontend, non-saleable locations. Not implemented: tax calculation, outstanding-balance credit control (Stage 2.8), walk-in customers. Not run on the development database yet. See [STAGE2_SALES.md](STAGE2_SALES.md).
+
+## Stage 2.7: Customer returns and credit notes
+
+Implemented: returns against issued invoices with approval, receipt, inspection, dispositions (restock, quarantine, damaged, scrap), posting at original cost, credit notes, 18 reports, `/customer-returns` frontend. Not implemented: reversal of a posted return, returns without an invoice, supplier returns, refunds and receivable application (Stage 2.8). Not run on the development database yet. See [STAGE2_CUSTOMER_RETURNS.md](STAGE2_CUSTOMER_RETURNS.md). Stage 2.8 (Accounts Receivable and collections) can start.
+
+## Stage 2.8: Accounts receivable and collections
+
+Implemented: append-only customer receivable ledger, invoice and credit-note posting, payments by cash, bank transfer, cheque and advance, verification and clearance, allocation with reversal, representative collections with discrepancies, adjustments, statements, receipts, 24 reports, credit control on the real balance, `/accounts-receivable` frontend. Not implemented: general ledger postings, write-off, advance refund, bank and cash account master, server-side PDF. Not run on the development database yet. See [STAGE2_ACCOUNTS_RECEIVABLE.md](STAGE2_ACCOUNTS_RECEIVABLE.md).

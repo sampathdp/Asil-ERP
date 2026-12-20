@@ -24,6 +24,11 @@ const contentSecurityPolicy = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Session guard is client-side (AppShell), so pages can't be validated for
+  // instant navigation; only validate segments that export `instant`.
+  experimental: {
+    instantInsights: { validationLevel: "manual-warning" },
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   turbopack: {

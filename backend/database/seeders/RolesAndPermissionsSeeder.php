@@ -16,6 +16,7 @@ use App\Modules\Pricing\PricingPermissions as PRC;
 use App\Modules\Products\ProductPermissions as PRD;
 use App\Modules\SalesRepresentatives\SalesRepresentativePermissions as REP;
 use App\Modules\Shared\Authorization\PermissionRegistry;
+use App\Modules\Suppliers\SupplierPermissions as SUP;
 use App\Modules\Warehouses\WarehousePermissions as WH;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\PermissionRegistrar;
@@ -47,6 +48,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 F::UPLOAD, F::VIEW, F::VIEW_SENSITIVE,
                 REP::VIEW, CUS::VIEW, PRD::VIEW, PRC::VIEW, WH::VIEW,
                 INV::VIEW, INV::VIEW_LEDGER, INV::VIEW_COSTS, INV::VIEW_REPORTS, INV::ADJUSTMENTS_VIEW, INV::TRANSFERS_VIEW,
+                // Read-only supplier access; approvals, terms, bank details and accounts are assigned explicitly by an administrator.
+                SUP::VIEW, SUP::VIEW_CONTACTS, SUP::VIEW_REPORTS,
             ],
             SystemRole::Cashier->value => [ID::DASHBOARD_VIEW, F::UPLOAD, F::VIEW, CUS::VIEW, PRD::VIEW, PRC::VIEW, INV::VIEW],
             SystemRole::SalesRepresentative->value => [ID::DASHBOARD_VIEW, F::UPLOAD, PRD::VIEW, PRC::VIEW, INV::VIEW],

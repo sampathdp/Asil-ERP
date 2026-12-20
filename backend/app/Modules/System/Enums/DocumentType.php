@@ -22,6 +22,21 @@ enum DocumentType: string
     case StockAdjustment = 'stock_adjustment';
     case StockTransfer = 'stock_transfer';
     case StockReversal = 'stock_reversal';
+    case SupplierReference = 'supplier_reference';
+    case PurchaseOrder = 'purchase_order';
+    case GoodsReceivedNote = 'goods_received_note';
+    case SupplierInvoice = 'supplier_invoice';
+    case SupplierPayment = 'supplier_payment';
+    case SupplierCreditNote = 'supplier_credit_note';
+    case ImportShipment = 'import_shipment';
+    case LandedCostCalculation = 'landed_cost_calculation';
+    case LandedCostAdjustment = 'landed_cost_adjustment';
+    case SalesPick = 'sales_pick';
+    case SalesDispatch = 'sales_dispatch';
+    case CustomerReturn = 'customer_return';
+    case CustomerCreditNote = 'customer_credit_note';
+    case CustomerPayment = 'customer_payment';
+    case CustomerAdjustment = 'customer_adjustment';
 
     public function label(): string
     {
@@ -40,6 +55,21 @@ enum DocumentType: string
             self::StockAdjustment => 'Stock adjustment',
             self::StockTransfer => 'Warehouse transfer',
             self::StockReversal => 'Stock reversal',
+            self::SupplierReference => 'Supplier reference',
+            self::PurchaseOrder => 'Purchase order',
+            self::GoodsReceivedNote => 'Goods received note',
+            self::SupplierInvoice => 'Supplier invoice (internal reference)',
+            self::SupplierPayment => 'Supplier payment',
+            self::SupplierCreditNote => 'Supplier credit note',
+            self::ImportShipment => 'Import shipment',
+            self::LandedCostCalculation => 'Landed cost calculation',
+            self::LandedCostAdjustment => 'Landed cost adjustment',
+            self::SalesPick => 'Picking list',
+            self::SalesDispatch => 'Sales dispatch',
+            self::CustomerReturn => 'Customer return',
+            self::CustomerCreditNote => 'Customer credit note',
+            self::CustomerPayment => 'Customer payment receipt',
+            self::CustomerAdjustment => 'Customer account adjustment',
         };
     }
 
@@ -63,6 +93,21 @@ enum DocumentType: string
             self::StockAdjustment => ['prefix' => 'ADJ', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 5, 'reset_period' => 'yearly'],
             self::StockTransfer => ['prefix' => 'TRF', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 5, 'reset_period' => 'yearly'],
             self::StockReversal => ['prefix' => 'REV', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 5, 'reset_period' => 'yearly'],
+            self::SupplierReference => ['prefix' => 'SUP', 'format' => '{PREFIX}-{SEQ}', 'padding' => 5, 'reset_period' => 'never'],
+            self::PurchaseOrder => ['prefix' => 'PO', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::GoodsReceivedNote => ['prefix' => 'GRN', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::SupplierInvoice => ['prefix' => 'SPI', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::SupplierPayment => ['prefix' => 'SPY', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::SupplierCreditNote => ['prefix' => 'SCN', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::ImportShipment => ['prefix' => 'IMP', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 5, 'reset_period' => 'yearly'],
+            self::LandedCostCalculation => ['prefix' => 'LCC', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 5, 'reset_period' => 'yearly'],
+            self::LandedCostAdjustment => ['prefix' => 'LCA', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 5, 'reset_period' => 'yearly'],
+            self::SalesPick => ['prefix' => 'PCK', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::SalesDispatch => ['prefix' => 'DSP', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::CustomerReturn => ['prefix' => 'RET', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::CustomerCreditNote => ['prefix' => 'CCN', 'format' => '{PREFIX}-{YYYY}-{SEQ}', 'padding' => 6, 'reset_period' => 'yearly'],
+            self::CustomerPayment => ['prefix' => 'RCT', 'format' => '{PREFIX}-{SEQ}', 'padding' => 6, 'reset_period' => 'never'],
+            self::CustomerAdjustment => ['prefix' => 'CADJ', 'format' => '{PREFIX}-{SEQ}', 'padding' => 6, 'reset_period' => 'never'],
         };
     }
 }

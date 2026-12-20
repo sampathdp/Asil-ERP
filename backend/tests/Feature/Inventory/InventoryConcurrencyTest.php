@@ -191,7 +191,7 @@ class InventoryConcurrencyTest extends TestCase
     {
         $actions = app(ManageStockAdjustments::class);
         $creator = $this->creator();
-        $adjustment = $actions->create($creator, $warehouse, now()->toDateString(), AdjustmentReason::CountVariance, null);
+        $adjustment = $actions->create($creator, $warehouse, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), AdjustmentReason::CountVariance, null);
         foreach ($products as $product) {
             $actions->addLine($adjustment, ['product_id' => $product->ulid, 'direction' => 'decrease', 'quantity' => $quantity]);
         }
@@ -206,7 +206,7 @@ class InventoryConcurrencyTest extends TestCase
     {
         $actions = app(ManageStockTransfers::class);
         $creator = $this->creator();
-        $transfer = $actions->create($creator, $source, $destination, now()->toDateString(), null);
+        $transfer = $actions->create($creator, $source, $destination, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), null);
         foreach ($products as $product) {
             $actions->addLine($transfer, ['product_id' => $product->ulid, 'quantity' => $quantity]);
         }

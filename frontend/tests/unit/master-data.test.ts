@@ -106,6 +106,7 @@ describe("warehouse location tree", () => {
     type_label: "Zone",
     parent_id,
     is_active: true,
+    is_saleable: true,
   });
 
   it("orders each parent before its children with depth", () => {

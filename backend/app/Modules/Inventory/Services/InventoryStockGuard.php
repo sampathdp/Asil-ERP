@@ -71,6 +71,18 @@ final class InventoryStockGuard implements ProductStockGuard, WarehouseStockGuar
         }
     }
 
+    /** Changing whether a location counts as sellable stock would silently change availability, so it needs an empty location. */
+    public function assertCanChangeSaleability(WarehouseLocation $location): void
+    {
+        if (StockBalance::query()->where('warehouse_location_id', $location->id)->where('quantity_on_hand', '>', 0)->exists()) {
+            throw new BusinessRuleViolation(
+                'The location still holds stock. Move or adjust the stock before changing whether it is saleable.',
+                'LOCATION_HAS_STOCK',
+                ['is_saleable' => ['The location still holds stock.']],
+            );
+        }
+    }
+
     public function assertCanDeactivateLocation(WarehouseLocation $location): void
     {
         if (StockBalance::query()->where('warehouse_location_id', $location->id)->where('quantity_on_hand', '>', 0)->exists()) {

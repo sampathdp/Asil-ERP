@@ -15,4 +15,6 @@ final class NoWarehouseStockGuard implements WarehouseStockGuard
     public function assertCanDeactivateWarehouse(Warehouse $warehouse): void {}
 
     public function assertCanDeactivateLocation(WarehouseLocation $location): void {}
+
+    public function assertCanChangeSaleability(WarehouseLocation $location): void {}
 }

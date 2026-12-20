@@ -48,6 +48,8 @@ class SaveWarehouseLocationRequest extends FormRequest
             /** Public id of the parent location in the same warehouse. */
             'parent_id' => ['nullable', 'string', 'size:26'],
             'is_active' => ['sometimes', 'boolean'],
+            /** False for quarantine and damaged-goods locations: stock there is never available to sell. */
+            'is_saleable' => ['sometimes', 'boolean'],
         ];
     }
 

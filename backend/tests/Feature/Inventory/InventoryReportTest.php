@@ -53,14 +53,14 @@ class InventoryReportTest extends TestCase
 
         $adjustments = app(ManageStockAdjustments::class);
         $creator = $this->inventoryUser([INV::ADJUSTMENTS_CREATE]);
-        $adjustment = $adjustments->create($creator, $this->main, now()->toDateString(), AdjustmentReason::Damaged, null);
+        $adjustment = $adjustments->create($creator, $this->main, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), AdjustmentReason::Damaged, null);
         $adjustments->addLine($adjustment, ['product_id' => $this->pads->ulid, 'direction' => 'decrease', 'quantity' => '4']);
         $adjustments->submit($creator, $adjustment);
         $adjustments->approve($this->inventoryUser([INV::ADJUSTMENTS_APPROVE]), $adjustment);
 
         $transfers = app(ManageStockTransfers::class);
         $user = $this->inventoryUser([INV::TRANSFERS_CREATE]);
-        $transfer = $transfers->create($user, $this->main, $this->second, now()->toDateString(), null);
+        $transfer = $transfers->create($user, $this->main, $this->second, \Illuminate\Support\Carbon::now('Asia/Colombo')->toDateString(), null);
         $line = $transfers->addLine($transfer, ['product_id' => $this->oil->ulid, 'quantity' => '3']);
         $transfers->submit($user, $transfer);
         $transfers->approve($user, $transfer);

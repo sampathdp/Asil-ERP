@@ -56,6 +56,9 @@ final class SaveWarehouseLocation
 
             $location->fill($this->attributes($validated));
             $location->parent_id = $this->resolveParent($location, $validated['parent_id'] ?? null);
+            if ($location->isDirty('is_saleable')) {
+                $this->stockGuard->assertCanChangeSaleability($location);
+            }
             if ($location->isDirty('is_active') && ! $location->is_active) {
                 $this->stockGuard->assertCanDeactivateLocation($location);
             }
@@ -78,6 +81,7 @@ final class SaveWarehouseLocation
             'name' => $validated['name'],
             'type' => $validated['type'],
             'is_active' => (bool) ($validated['is_active'] ?? true),
+            'is_saleable' => (bool) ($validated['is_saleable'] ?? true),
         ];
     }
 
