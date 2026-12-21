@@ -152,6 +152,7 @@ jobs:
   deploy-backend:
     name: Build & Deploy Backend (Laravel)
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     needs: [test-backend, test-frontend]
     steps:
       # fetch-depth: 0 so the "new migrations" step can diff the pushed commit range.
@@ -196,9 +197,16 @@ jobs:
           rsync -a \
             --exclude='public' --exclude='node_modules' --exclude='tests' --exclude='.git*' \
             --exclude='.env' --exclude='.env.*' --exclude='graft' --exclude='.claude' --exclude='.ai' \
+            --exclude='CLAUDE.md' --exclude='AGENTS.md' --exclude='README*' --exclude='.editorconfig' \
+            --exclude='.npmrc' --exclude='phpunit.xml' --exclude='phpstan*.neon' --exclude='phpstan-baseline*' \
+            --exclude='package.json' --exclude='package-lock.json' --exclude='vite.config.*' \
             --exclude='storage/logs/*' --exclude='storage/framework/cache/*' \
             --exclude='storage/framework/sessions/*' --exclude='storage/framework/views/*' \
             backend/ deploy/laravel/
+          # Trim vendor/: tests, docs and markdown are never used at runtime (cuts thousands of FTP uploads).
+          find deploy/laravel/vendor -type d \( -iname tests -o -iname test -o -iname docs -o -iname examples \) -prune -exec rm -rf {} +
+          find deploy/laravel/vendor -type f \( -iname '*.md' -o -iname 'phpunit*.xml*' -o -iname '.git*' \) -delete
+          echo "files to deploy: $(find deploy/laravel -type f | wc -l)"
 
       # index.php (and ops.php) reach the app through __DIR__.'/../'. On the server the app is
       # REMOTE_APP_DIR/backend, so rewrite that to the relative path from REMOTE_WEB_DIR/backend.
@@ -356,6 +364,7 @@ jobs:
   deploy-frontend:
     name: Build & Deploy Frontend (Next.js)
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     # After the backend, so the API a new frontend relies on is live first, and so the two jobs
     # never open concurrent FTP sessions against the same hosting account.
     needs: deploy-backend

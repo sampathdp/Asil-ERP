@@ -44,22 +44,42 @@ if [ -s "$work/upload" ]; then
   } > "$work/mkdir.lftp"
   lftp -f "$work/mkdir.lftp" || true
 
-  pids=()
-  for i in $(seq 0 $((parallel - 1))); do
-    {
-      echo "set cmd:fail-exit yes"
-      echo "$open"
-      awk -v r="$remote_dir" -v l="$local_dir" -v n="$parallel" -v i="$i" \
-        '(NR - 1) % n == i { d = $0; if (!sub(/\/[^\/]*$/, "", d)) d = ""; print "put -O \"" r (d == "" ? "" : "/" d) "\" \"" l "/" $0 "\"" }' \
-        "$work/upload"
-    } > "$work/put$i.lftp"
-    lftp -f "$work/put$i.lftp" &
-    pids+=($!)
+  # Upload in batches and save the manifest after each one, so a cancelled or failed run
+  # resumes where it stopped instead of re-uploading everything.
+  batch=${BATCH:-500}
+  mkdir "$work/batches"
+  split -l "$batch" -d -a 4 "$work/upload" "$work/batches/b"
+  : > "$work/uploaded"
+  total_batches=$(ls "$work/batches" | wc -l)
+  n=0
+  for bf in "$work"/batches/b*; do
+    n=$((n + 1))
+    pids=()
+    for i in $(seq 0 $((parallel - 1))); do
+      {
+        echo "set cmd:fail-exit yes"
+        echo "$open"
+        awk -v r="$remote_dir" -v l="$local_dir" -v n="$parallel" -v i="$i" \
+          '(NR - 1) % n == i { d = $0; if (!sub(/\/[^\/]*$/, "", d)) d = ""; print "put -O \"" r (d == "" ? "" : "/" d) "\" \"" l "/" $0 "\"" }' \
+          "$bf"
+      } > "$work/put$i.lftp"
+      lftp -f "$work/put$i.lftp" &
+      pids+=($!)
+    done
+    failed=0
+    for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+    [ "$failed" = 0 ] || { echo "::error::upload to $remote_dir failed in batch $n/$total_batches (re-run to resume)"; exit 1; }
+    cat "$bf" >> "$work/uploaded"
+    # Manifest = old entries for files not uploaded yet + new entries for files already uploaded.
+    awk -v up="$work/uploaded" -v oldf="$work/old" 'BEGIN {
+        while ((getline p < up) > 0) u[p] = 1
+        while ((getline l < oldf) > 0) if (!(substr(l, 69) in u)) print l
+      }
+      { if (substr($0, 69) in u) print }' "$work/new" | sort > "$work/partial"
+    lftp -c "$open; mkdir -p -f \"${remote_manifest%/*}\"; set cmd:fail-exit yes; put \"$work/partial\" -o \"$remote_manifest\"" \
+      || echo "::warning::could not save partial manifest"
+    echo "batch $n/$total_batches done"
   done
-  failed=0
-  for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
-  # The manifest stays as it was, so the next run retries these files.
-  [ "$failed" = 0 ] || { echo "::error::upload to $remote_dir failed"; exit 1; }
 fi
 
 if [ -s "$work/delete" ]; then
