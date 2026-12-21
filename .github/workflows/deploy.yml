@@ -417,6 +417,14 @@ jobs:
           [ -f frontend/scripts/cpanel-start.js ] || { echo "::error::frontend/scripts/cpanel-start.js missing"; exit 1; }
           mkdir -p deploy/frontend/app
           cp -rL frontend/.next/standalone/. deploy/frontend/app/
+          # pnpm keeps each package's deps as siblings under node_modules/.pnpm/<pkg>/node_modules/.
+          # Hoist them to the top level (Node resolves them from there on the server), then drop .pnpm.
+          nm=deploy/frontend/app/node_modules
+          if [ -d "$nm/.pnpm" ]; then
+            for d in "$nm"/.pnpm/*/node_modules/*; do cp -rn "$d" "$nm/" || true; done
+            rm -rf "$nm/.pnpm"
+          fi
+          [ -d "$nm/next" ] && [ -d "$nm/@swc/helpers" ] || { echo "::error::next or @swc/helpers missing from standalone node_modules"; exit 1; }
           mkdir -p deploy/frontend/app/.next
           cp -r frontend/.next/static deploy/frontend/app/.next/static
           if [ -d frontend/public ]; then cp -r frontend/public deploy/frontend/app/public; fi
