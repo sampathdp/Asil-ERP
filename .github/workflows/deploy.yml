@@ -416,7 +416,7 @@ jobs:
           [ -f frontend/.next/standalone/server.js ] || { echo "::error::frontend/.next/standalone/server.js missing (is output: 'standalone' set in next.config.ts?)"; exit 1; }
           [ -f frontend/scripts/cpanel-start.js ] || { echo "::error::frontend/scripts/cpanel-start.js missing"; exit 1; }
           mkdir -p deploy/frontend/app
-          cp -r frontend/.next/standalone/. deploy/frontend/app/
+          cp -rL frontend/.next/standalone/. deploy/frontend/app/
           mkdir -p deploy/frontend/app/.next
           cp -r frontend/.next/static deploy/frontend/app/.next/static
           if [ -d frontend/public ]; then cp -r frontend/public deploy/frontend/app/public; fi
