@@ -280,6 +280,11 @@ jobs:
             echo "$out" | sed '$d'
             code=$(echo "$out" | tail -n1)
             if [ "$code" != "200" ]; then
+              # reset clears the DB-backed cache; without tables it fails, which must not block the deploy.
+              if [ "$action" = "reset" ]; then
+                echo "::warning::ops.php?action=reset returned HTTP $code - cache not cleared, deploy continues"
+                continue
+              fi
               echo "::error::ops.php?action=$action returned HTTP $code (check OPS_TOKEN in the server .env and SITE_URL)"
               exit 1
             fi
