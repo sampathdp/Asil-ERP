@@ -258,6 +258,7 @@ jobs:
             mkdir -p -f $app/storage/framework/sessions;
             mkdir -p -f $app/storage/framework/views;
             mkdir -p -f $app/storage/logs;
+            mkdir -p -f $app/bootstrap/cache;
             bye;
           "
           bash .github/scripts/ftp-sync.sh deploy/laravel "$app" "${REMOTE_APP_DIR}/.deploy/laravel.sha256"
@@ -271,7 +272,10 @@ jobs:
         run: |
           sleep 3
           ops="$SITE_URL/$BACKEND_PATH/ops.php"
-          for action in fix-storage reset; do
+          # First install: the DB has no tables yet (cache store is the DB), so reset must wait for migrations.
+          actions="fix-storage reset"
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.first_install }}" = "true" ]; then actions="fix-storage"; fi
+          for action in $actions; do
             out=$(curl -sS --proto '=https' --tlsv1.2 -w $'\n%{http_code}' -X POST -H "X-Ops-Token: $OPS_TOKEN" "$ops?action=$action")
             echo "$out" | sed '$d'
             code=$(echo "$out" | tail -n1)
